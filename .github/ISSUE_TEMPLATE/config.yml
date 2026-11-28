@@ -1,0 +1,9 @@
+# Pas de signalement libre : chaque retour passe par un des deux formulaires
+blank_issues_enabled: false
+contact_links:
+  - name: Faille de sécurité (en privé)
+    url: https://github.com/Kuroi1998/BureauCache/security/advisories/new
+    about: Une faille ne doit jamais être publique. Ce lien l'envoie en privé au développeur.
+  - name: Erreurs confirmées et corrigées
+    url: https://kuroi1998.github.io/BureauCache/
+    about: Vérifie ici que ton problème n'est pas déjà connu.

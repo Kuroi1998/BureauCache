@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Le site ne charge que ses propres fichiers et l'API publique de GitHub (lecture seule, sans jeton) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>BureauCache · Suivi des retours</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="haut">
+  <div class="page">
+    <h1><img src="icone.svg" alt="" width="28" height="28"> BureauCache</h1>
+    <p class="sous-titre">Signalements, idées et suivi des erreurs confirmées.</p>
+    <nav class="actions">
+      <a class="bouton principal" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
+      <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml">Proposer une idée</a>
+      <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section class="resume" aria-live="polite">
+    <div class="chiffre"><span id="n-confirmes">–</span> erreurs confirmées en cours</div>
+    <div class="chiffre"><span id="n-corriges">–</span> erreurs corrigées</div>
+    <div class="chiffre"><span id="n-attente">–</span> retours en attente d'examen</div>
+  </section>
+
+  <p class="etat" id="etat">Chargement de la liste…</p>
+
+  <section>
+    <h2>Erreurs confirmées, correction en cours</h2>
+    <p class="aide">Reproduites par le développeur sur une vraie installation. Les plus graves d'abord. Tu peux suivre chaque fiche et y ajouter tes observations.</p>
+    <ul class="liste" id="confirmes"></ul>
+  </section>
+
+  <section>
+    <h2>Erreurs corrigées</h2>
+    <p class="aide">La version indiquée contient la correction. Mets BureauCache à jour depuis son menu.</p>
+    <ul class="liste" id="corriges"></ul>
+  </section>
+
+  <section>
+    <h2>Idées retenues</h2>
+    <ul class="liste" id="idees"></ul>
+  </section>
+
+  <section class="regles">
+    <h2>Comment ça marche</h2>
+    <ol>
+      <li>Tu envoies un signalement ou une idée avec le formulaire. Il faut un compte GitHub gratuit : ça évite le spam et permet de te répondre.</li>
+      <li>Le développeur essaie de reproduire le problème. S'il y arrive, la fiche passe « confirmée » et apparaît ici.</li>
+      <li>Une fois corrigée, la fiche indique la version qui contient la correction.</li>
+    </ol>
+    <p><strong>Faille de sécurité :</strong> ne la publie pas. <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Envoie-la en privé</a>.</p>
+    <p class="discret">Ce site ne dépose aucun cookie et ne collecte rien. Il lit la liste publique des fiches sur GitHub.</p>
+  </section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

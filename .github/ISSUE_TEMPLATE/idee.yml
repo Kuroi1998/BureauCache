@@ -1,0 +1,39 @@
+name: Proposer une amélioration
+description: Une idée pour rendre BureauCache plus utile ou plus agréable.
+title: "[Idée] "
+labels: ["idée", "à trier"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version de BureauCache
+      placeholder: "3.12"
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Le besoin
+      description: Qu'est-ce qui te manque ou te gêne aujourd'hui ? Dans quelle situation ?
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Ta proposition
+      description: Comment tu verrais la chose. Une maquette ou une capture aide beaucoup.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Ce que tu fais en attendant
+      description: Un autre logiciel, une astuce, rien ?
+  - type: dropdown
+    id: importance
+    attributes:
+      label: Importance pour toi
+      options:
+        - Indispensable, je l'utiliserais tous les jours
+        - Utile de temps en temps
+        - Un petit plus
+    validations:
+      required: true
