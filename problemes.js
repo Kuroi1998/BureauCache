@@ -39,6 +39,9 @@
     return 0;
   }
 
+  // Numéro GitHub : entier de 1 à 2 147 483 647 (« 1e21 » ou « 1.5 » donneraient une adresse fausse)
+  function entier(n) { return typeof n === "number" && n >= 1 && n <= 2147483647 && Math.floor(n) === n; }
+
   function charger() {
     return fetch("problemes.json", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("http " + r.status);
@@ -55,7 +58,9 @@
           qui: (p.trouve_par && p.trouve_par.length ? p.trouve_par : ["Équipe"]).map(function (q) { return texte(q, 30); }),
           version: p.version ? texte(String(p.version).replace(/^v/i, ""), 12) : null, ref: p.ref ? texte(p.ref, 12) : null,
           // Liens reconstruits ici depuis des numéros entiers : jamais d'adresse venue des données
-          fiches: (p.fiches || []).filter(function (n) { return typeof n === "number" && n > 0 && n % 1 === 0; })
+          fiches: (p.fiches || []).filter(entier),
+          // Fil d'entraide GitHub Discussions du problème (T-081)
+          discussion: entier(p.discussion) ? p.discussion : null
         };
       });
     });
@@ -125,6 +130,16 @@
       c.appendChild(span("En attendant : ", "fort"));
       c.appendChild(document.createTextNode(p.contournement));
       li.appendChild(c);
+    }
+    if (p.discussion) {
+      // Échanges de la communauté sur GitHub : le site n'en reprend aucun texte (T-079, T-081)
+      var a = document.createElement("a");
+      a.className = "discuter";
+      a.href = "https://github.com/" + DEPOT + "/discussions/" + p.discussion;
+      a.rel = "noopener";
+      a.textContent = "Discuter de ce problème";
+      a.setAttribute("aria-label", "Discuter de ce problème : " + p.titre);
+      li.appendChild(a);
     }
     return li;
   }

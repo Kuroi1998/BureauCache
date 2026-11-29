@@ -71,4 +71,7 @@ h2 { font-size: 1.2rem; margin: 30px 0 4px; }
 .detail { margin: 8px 0 0; }
 .contournement { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--fond); border-radius: 0 6px 6px 0; font-size: .95rem; }
 .fort { font-weight: 600; }
+.discuter { display: inline-block; margin-top: 10px; padding: 5px 12px; border: 1px solid var(--bord); border-radius: 8px; color: var(--texte); text-decoration: none; font-size: .9rem; font-weight: 600; }
+.discuter::before { content: "💬 "; }
+.discuter:hover, .discuter:focus-visible { border-color: var(--accent); color: var(--accent); }
 .ref { font-family: Consolas, ui-monospace, monospace; font-size: .82rem; }
