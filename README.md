@@ -8,6 +8,7 @@ Ce dépôt sert à **télécharger** BureauCache et à **envoyer tes retours**. 
 - [Signaler un problème](https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml)
 - [Proposer une amélioration](https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml)
 - [Erreurs confirmées et corrigées](https://kuroi1998.github.io/BureauCache/)
+- [Tous les problèmes connus, en cours et corrigés](https://kuroi1998.github.io/BureauCache/problemes.html)
 - [Faille de sécurité (en privé)](SECURITY.md)
 
 Depuis l'application : clic droit sur l'icône de BureauCache, puis **Signaler un problème** ou **Proposer une idée**. Les versions de BureauCache et de Windows sont remplies d'avance.
@@ -17,7 +18,7 @@ Depuis l'application : clic droit sur l'icône de BureauCache, puis **Signaler u
 | Étiquette | Sens |
 |---|---|
 | `à trier` | Reçu, pas encore examiné |
-| `confirmé` | Reproduit par le développeur : apparaît sur le site |
+| `confirmé` | Reproduit par le développeur : décrit par l'équipe dans la liste des problèmes connus |
 | `en cours` | Correction en préparation |
 | `corrigé` | Corrigé ; le jalon indique la version qui contient la correction |
 | `non reproduit` | Pas réussi à reproduire : des précisions sont demandées |

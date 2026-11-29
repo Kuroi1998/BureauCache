@@ -28,6 +28,8 @@ h1 { margin: 0; font-size: 1.7rem; display: flex; align-items: center; gap: 10px
 .bouton.principal { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
 .resume { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 24px 0 8px; }
 .chiffre { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 14px 16px; color: var(--doux); }
+a.chiffre { text-decoration: none; }
+a.chiffre:hover, a.chiffre:focus-visible { border-color: var(--accent); }
 .chiffre span { display: block; font-size: 1.8rem; font-weight: 700; color: var(--texte); }
 .etat { color: var(--doux); min-height: 1.5em; }
 h2 { font-size: 1.2rem; margin: 30px 0 4px; }
@@ -44,4 +46,29 @@ h2 { font-size: 1.2rem; margin: 30px 0 4px; }
 .badge.leger { color: var(--gris); }
 .badge.ok { color: var(--vert); }
 .regles { margin-bottom: 48px; }
-.regles ol { padding-left: 20px; }
+.regles ol, .regles ul { padding-left: 20px; }
+
+/* Menu des pages */
+.menu { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 2px; }
+.menu a { color: var(--doux); text-decoration: none; font-weight: 600; padding: 2px 0; border-bottom: 2px solid transparent; }
+.menu a:hover, .menu a:focus-visible { color: var(--texte); }
+.menu a[aria-current="page"] { color: var(--texte); border-bottom-color: var(--accent); }
+.lien-page { font-weight: 600; }
+
+/* Page « Problèmes connus » : onglets, filtres, fiches */
+.onglets { display: flex; flex-wrap: wrap; gap: 0; margin: 24px 0 0; border-bottom: 1px solid var(--bord); }
+.onglet { font: inherit; font-weight: 600; color: var(--doux); background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; cursor: pointer; margin-bottom: -1px; }
+.onglet:hover { color: var(--texte); }
+.onglet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.onglet[aria-selected="true"] { color: var(--texte); border-bottom-color: var(--accent); }
+.compte { display: inline-block; min-width: 1.6em; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--bord); color: var(--texte); font-size: .85rem; text-align: center; }
+.filtres { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 16px 0 4px; }
+.filtres label { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; color: var(--doux); flex: 1 1 180px; }
+.filtres input, .filtres select { font: inherit; color: var(--texte); background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; padding: 7px 10px; min-width: 0; }
+.filtres input:focus-visible, .filtres select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.resultat { color: var(--doux); font-size: .9rem; margin: 0 0 8px; min-height: 1.2em; }
+[role="tabpanel"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.detail { margin: 8px 0 0; }
+.contournement { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--fond); border-radius: 0 6px 6px 0; font-size: .95rem; }
+.fort { font-weight: 600; }
+.ref { font-family: Consolas, ui-monospace, monospace; font-size: .82rem; }

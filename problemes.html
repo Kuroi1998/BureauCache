@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Ne charge que les fichiers du site (dont problemes.json) et l'API publique de GitHub (lecture seule, sans jeton) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>BureauCache · Problèmes connus</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="haut">
+  <div class="page">
+    <h1><img src="icone.svg" alt="" width="28" height="28"> BureauCache</h1>
+    <nav class="menu" aria-label="Pages du site">
+      <a href="index.html">Accueil</a>
+      <a href="problemes.html" aria-current="page">Problèmes connus</a>
+    </nav>
+    <p class="sous-titre">Tous les problèmes connus : ceux que nous avons trouvés (développeur, Claude, ChatGPT, Gemini) et ceux que vous avez signalés et que nous avons reproduits. Chaque texte est rédigé par l'équipe et renvoie aux fiches de signalement liées.</p>
+    <nav class="actions">
+      <a class="bouton principal" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
+      <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Dernière version</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="onglets" role="tablist" aria-label="État des problèmes">
+    <button class="onglet" role="tab" id="onglet-ouverts" aria-controls="panneau-ouverts" aria-selected="true">En cours et connus <span class="compte" id="c-ouverts">–</span></button>
+    <button class="onglet" role="tab" id="onglet-corriges" aria-controls="panneau-corriges" aria-selected="false" tabindex="-1">Corrigés <span class="compte" id="c-corriges">–</span></button>
+  </div>
+
+  <div class="filtres">
+    <label>Rechercher <input type="search" id="f-texte" placeholder="luminosité, corbeille…" autocomplete="off"></label>
+    <label>Zone <select id="f-zone"><option value="">Toutes</option></select></label>
+    <label>Trouvé par <select id="f-qui"><option value="">Tout le monde</option></select></label>
+  </div>
+
+  <p class="etat" id="etat" role="status">Chargement…</p>
+  <p class="resultat" id="resultat" role="status" aria-live="polite"></p>
+
+  <section id="panneau-ouverts" role="tabpanel" aria-labelledby="onglet-ouverts" tabindex="0">
+    <p class="aide" id="aide-ouverts"></p>
+    <ul class="liste" id="liste-ouverts"></ul>
+  </section>
+  <section id="panneau-corriges" role="tabpanel" aria-labelledby="onglet-corriges" tabindex="0" hidden>
+    <p class="aide" id="aide-corriges"></p>
+    <ul class="liste" id="liste-corriges"></ul>
+  </section>
+
+  <section class="regles">
+    <h2>Lire cette page</h2>
+    <ul>
+      <li><strong>Connu</strong> : le problème est identifié, pas encore corrigé. Un contournement est indiqué quand il existe.</li>
+      <li><strong>En cours</strong> : une correction est en préparation, ou elle attend d'être confirmée sur du vrai matériel.</li>
+      <li><strong>Corrigé, à paraître</strong> : la correction est faite et sortira dans la prochaine version.</li>
+      <li><strong>Corrigé</strong> : la version indiquée contient la correction. Mets BureauCache à jour depuis son menu.</li>
+    </ul>
+    <p class="discret">Les failles de sécurité n'apparaissent ici qu'une fois corrigées et publiées. Pour en signaler une : <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">en privé</a>.</p>
+  </section>
+</main>
+<script src="problemes.js"></script>
+</body>
+</html>
