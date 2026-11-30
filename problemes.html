@@ -13,16 +13,31 @@
 <body>
 <header class="haut">
   <div class="page">
-    <h1><img src="icone.svg" alt="" width="28" height="28"> BureauCache</h1>
-    <nav class="menu" aria-label="Pages du site">
-      <a href="index.html">Accueil</a>
-      <a href="problemes.html" aria-current="page">Problèmes connus</a>
-    </nav>
-    <p class="sous-titre">Tous les problèmes connus : ceux que nous avons trouvés (développeur, Claude, ChatGPT, Gemini) et ceux que vous avez signalés et que nous avons reproduits. Chaque texte est rédigé par l'équipe et renvoie aux fiches de signalement liées.</p>
-    <nav class="actions">
-      <a class="bouton principal" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
-      <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Dernière version</a>
-    </nav>
+    <div class="barre-haut">
+      <a class="marque" href="index.html">
+        <img src="icone.svg" alt="" width="28" height="28">
+        <span>BureauCache</span>
+        <span class="pill-version">v4.1</span>
+      </a>
+      <div class="nav-droite">
+        <nav class="menu" aria-label="Pages du site">
+          <a href="index.html">Accueil</a>
+          <a href="guide.html">Guide &amp; raccourcis</a>
+          <a href="problemes.html" aria-current="page">Problèmes connus</a>
+        </nav>
+        <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème sombre</button>
+      </div>
+    </div>
+
+    <div class="haut-page">
+      <h1>Problèmes connus et corrigés</h1>
+      <p class="sous-titre">Tous les problèmes connus : ceux que nous avons trouvés (développeur, Claude, ChatGPT, Gemini) et ceux que vous avez signalés et que nous avons reproduits. Chaque texte est rédigé par l'équipe et renvoie aux fiches de signalement liées.</p>
+      <nav class="actions">
+        <a class="bouton principal" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
+        <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml">Proposer une idée</a>
+        <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Dernière version</a>
+      </nav>
+    </div>
   </div>
 </header>
 
@@ -50,7 +65,7 @@
     <ul class="liste" id="liste-corriges"></ul>
   </section>
 
-  <section class="regles">
+  <section class="regles carte">
     <h2>Lire cette page</h2>
     <ul>
       <li><strong>Connu</strong> : le problème est identifié, pas encore corrigé. Un contournement est indiqué quand il existe.</li>
@@ -61,6 +76,23 @@
     <p class="discret">Les failles de sécurité n'apparaissent ici qu'une fois corrigées et publiées. Pour en signaler une : <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">en privé</a>.</p>
   </section>
 </main>
+
+<footer class="pied">
+  <div class="page pied-grille">
+    <div>
+      <strong>BureauCache</strong> · Logiciel Windows sous licence MIT.
+      <div class="discret">Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.</div>
+    </div>
+    <nav class="pied-liens" aria-label="Liens utiles">
+      <a href="index.html">Accueil</a>
+      <a href="guide.html">Guide &amp; raccourcis</a>
+      <a href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions</a>
+      <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Sécurité</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="theme.js"></script>
 <script src="problemes.js"></script>
 </body>
 </html>

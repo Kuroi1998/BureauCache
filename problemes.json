@@ -1,12 +1,11 @@
 {
-  "maj": "2026-11-29",
+  "maj": "2026-11-30",
   "regles": "Seule source publiée par le site (T-079). Textes rédigés et validés par l'équipe, jamais repris automatiquement d'une fiche GitHub ; fiches : numéros des fiches GitHub liées à ce problème ; discussion : numéro du fil GitHub Discussions d’entraide, créé par outils/discussions.ps1 (T-081). Une faille de sécurité n'entre ici qu'une fois corrigée et publiée. statut : connu | en-cours | a-paraitre | corrige (version obligatoire, publiée) ; gravite : grave | moyen | leger ; trouve_par : Développeur | Claude | ChatGPT | Gemini | Utilisateur | Équipe (découvreur non établi).",
   "problemes": [
     {
-      "id": "P-001", "discussion": 1, "ref": "T-077", "statut": "en-cours", "gravite": "leger", "zone": "Paramètres", "trouve_par": ["Équipe"],
+      "id": "P-001", "discussion": 1, "ref": "T-077", "statut": "corrige", "version": "4.0", "gravite": "leger", "zone": "Paramètres", "trouve_par": ["Équipe"],
       "titre": "« Flou en direct » paraît éteint quand il ne peut pas agir",
-      "detail": "L'interrupteur reste grisé tant que l'effet verre et le masquage dans les captures ne sont pas activés, et un interrupteur grisé ressemble à un interrupteur éteint. Correction faite (il s'active d'un clic avec ce dont il a besoin), pas encore intégrée à une version.",
-      "contournement": "Activer d'abord l'effet verre et le masquage dans les captures, dans la même page des Paramètres."
+      "detail": "L'interrupteur reste désormais cliquable : il active d'un clic l'effet verre et le masquage dans les captures dont il a besoin, et prévient sous le réglage que le panneau sera aussi retiré des captures."
     },
     {
       "id": "P-002", "discussion": 2, "ref": "T-040", "statut": "en-cours", "gravite": "leger", "zone": "Paramètres rapides", "trouve_par": ["Équipe"],
@@ -20,26 +19,24 @@
       "detail": "L'échelle de l'affichage est lue au démarrage. Si le panneau ou les Paramètres passent sur un écran réglé à une autre échelle (100 % et 150 %, par exemple), les tailles ne sont pas réajustées."
     },
     {
-      "id": "P-004", "discussion": 4, "ref": "R-22", "statut": "connu", "gravite": "leger", "zone": "Rangement", "trouve_par": ["ChatGPT", "Claude"],
+      "id": "P-004", "discussion": 4, "ref": "R-22", "statut": "corrige", "version": "4.0", "gravite": "leger", "zone": "Rangement", "trouve_par": ["ChatGPT", "Claude"],
       "titre": "Un document seulement lu depuis l'Explorateur compte comme inutilisé",
-      "detail": "Le rangement automatique se base sur les modifications et les ouvertures depuis le panneau. La date de dernier accès de Windows n'est pas fiable (l'antivirus et la sauvegarde la changent), elle n'est donc pas utilisée.",
-      "contournement": "Ajouter le fichier aux favoris, ou l'ouvrir depuis le panneau."
+      "detail": "Le rangement automatique tient désormais compte des « éléments récents » de Windows (documents ouverts depuis l'Explorateur ou une boîte Ouvrir) et conserve le document en cas de doute. Un logiciel qui ouvre un fichier sans passer par Windows n'y laisse pas de trace : la détection reste liée à Windows."
     },
     {
-      "id": "P-005", "discussion": 5, "ref": "R-23", "statut": "connu", "gravite": "leger", "zone": "Rangement", "trouve_par": ["ChatGPT"],
+      "id": "P-005", "discussion": 5, "ref": "R-23", "statut": "corrige", "version": "4.0", "gravite": "leger", "zone": "Rangement", "trouve_par": ["ChatGPT"],
       "titre": "Le rangement travaille sur le fil de l'interface",
-      "detail": "Le rangement automatique (toutes les 6 h) et « Ranger maintenant » s'exécutent sur le fil de l'interface, pour ne jamais croiser une action de l'utilisateur. Leur durée sur un bureau très chargé ou sur un OneDrive hors connexion n'a pas encore été mesurée."
+      "detail": "L'analyse et les déplacements du rangement automatique et de « Ranger maintenant » s'exécutent désormais en arrière-plan : BureauCache reste utilisable même sur un bureau chargé ou OneDrive, et un rangement interrompu reste annulable au démarrage suivant."
     },
     {
-      "id": "P-006", "discussion": 6, "ref": "T-041", "statut": "connu", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["Équipe"],
+      "id": "P-006", "discussion": 6, "ref": "T-041", "statut": "corrige", "version": "4.0", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["Équipe"],
       "titre": "La pastille de Discord est un compteur approché",
-      "detail": "La pastille transmise par Discord n'est pas encore relayée par la barre BureauCache. En attendant, la barre compte les alertes reçues depuis la dernière activation de la fenêtre de Discord."
+      "detail": "Windows ne permettant pas de lire le vrai compteur d'une autre application, la barre n'affiche plus de nombre approché mais une pastille sans chiffre signalant une nouvelle activité, désormais active dans la version distribuée."
     },
     {
-      "id": "P-007", "discussion": 7, "ref": "CDX-22", "statut": "connu", "gravite": "moyen", "zone": "Mises à jour", "trouve_par": ["ChatGPT"],
+      "id": "P-007", "discussion": 7, "ref": "CDX-22", "statut": "corrige", "version": "4.0", "gravite": "moyen", "zone": "Mises à jour", "trouve_par": ["ChatGPT"],
       "titre": "Une nouvelle version qui s'arrête dès son lancement n'est pas toujours remplacée automatiquement",
-      "detail": "Si Windows refuse de lancer la nouvelle version, ou si elle plante après le début de son essai, l'ancienne est remise en place. Si elle s'arrête avant même d'avoir commencé son essai, ce retour automatique ne se déclenche pas.",
-      "contournement": "Télécharger et installer la dernière version signée depuis la page Télécharger."
+      "detail": "Le filet d'essai est armé avant le premier lancement et l'ancienne version surveille le démarrage : si la nouvelle version s'arrête ou se bloque dès son lancement, la version précédente est remise en place et la version retirée n'est plus proposée."
     },
 
     { "id": "P-008", "discussion": 8, "ref": "T-070", "statut": "corrige", "version": "3.12", "gravite": "moyen", "zone": "Paramètres rapides", "trouve_par": ["Équipe"],

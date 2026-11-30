@@ -14,7 +14,7 @@ body:
     attributes:
       label: Version de BureauCache
       description: Clic droit sur l'icône de BureauCache, première ligne du menu.
-      placeholder: "3.12"
+      placeholder: "4.1"
     validations:
       required: true
   - type: input
@@ -89,7 +89,7 @@ body:
     attributes:
       label: Journal
       description: |
-        Colle les dernières lignes de `%LOCALAPPDATA%\BureauCache\avertissements.log` si le fichier existe.
+        Colle les dernières lignes de `%APPDATA%\BureauCache\avertissements.log` si le fichier existe.
         Relis-les avant : retire tout nom ou chemin que tu ne veux pas rendre public.
       render: text
   - type: textarea

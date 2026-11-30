@@ -3,61 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BureauCache range les icônes du bureau Windows dans un panneau latéral élégant, avec recherche universelle, rangement automatique, outils rapides et barre des tâches optionnelle.">
 <!-- Le site ne charge que ses propres fichiers et l'API publique de GitHub (lecture seule, sans jeton) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>BureauCache · Suivi des retours</title>
+<title>BureauCache 4.1 · Ton bureau Windows, propre et toujours accessible</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="haut">
   <div class="page">
-    <h1><img src="icone.svg" alt="" width="28" height="28"> BureauCache</h1>
-    <nav class="menu" aria-label="Pages du site">
-      <a href="index.html" aria-current="page">Accueil</a>
-      <a href="problemes.html">Problèmes connus</a>
-    </nav>
-    <p class="sous-titre">Signalements, idées et suivi des erreurs confirmées.</p>
-    <nav class="actions">
-      <a class="bouton principal" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
-      <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml">Proposer une idée</a>
-      <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
-    </nav>
+    <div class="barre-haut">
+      <a class="marque" href="index.html">
+        <img src="icone.svg" alt="" width="28" height="28">
+        <span>BureauCache</span>
+        <span class="pill-version">v4.1</span>
+      </a>
+      <div class="nav-droite">
+        <nav class="menu" aria-label="Pages du site">
+          <a href="index.html" aria-current="page">Accueil</a>
+          <a href="guide.html">Guide &amp; raccourcis</a>
+          <a href="problemes.html">Problèmes connus</a>
+        </nav>
+        <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème sombre</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h1>Ton bureau Windows propre, rangé sur le côté de l'écran.</h1>
+        <p class="hero-lead">
+          BureauCache masque les icônes de ton bureau et les réaffiche dans un panneau fluide au toucher du bord de l'écran, par un bouton flottant ou avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>. Il sert aussi de lanceur universel, de range-bureau automatique et propose une barre des tâches optionnelle — sans modifier Explorer ni demander les droits administrateur.
+        </p>
+        <div class="actions">
+          <a class="bouton principal" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger BureauCache 4.1</a>
+          <a class="bouton" href="guide.html">Lire le guide complet</a>
+          <a class="bouton" href="#retours">Suivi &amp; retours</a>
+        </div>
+        <ul class="hero-meta">
+          <li>Windows 10 (1903+) &amp; Windows 11</li>
+          <li>Aucun droit administrateur</li>
+          <li>Français, English, Español</li>
+          <li>Open source (licence MIT)</li>
+        </ul>
+      </div>
+
+      <aside class="apercu-ecran" aria-label="Aperçu schématique du panneau BureauCache">
+        <div class="mock-panneau">
+          <div class="mock-entete">
+            <span class="mock-titre">
+              <img src="icone.svg" alt="" width="16" height="16">
+              BureauCache <span class="mock-nb">· 24 éléments</span>
+            </span>
+            <span class="mock-icone-bar" aria-hidden="true">📌 ⊞ ⚙ ✕</span>
+          </div>
+          <div class="mock-recherche">
+            <span>Rechercher, calculer, convertir…</span>
+            <span class="mock-pastilles"><span>=</span><span>?</span><span>&gt;</span></span>
+          </div>
+          <div class="mock-grille2">
+            <div class="mock-tuile"><strong>20:25</strong><span>lundi 30 novembre</span></div>
+            <div class="mock-tuile"><strong>14° · Lyon</strong><span>Éclaircies · 3 j</span></div>
+            <div class="mock-tuile"><strong>130 Go libres</strong><span>Nettoyage au clic droit</span></div>
+            <div class="mock-tuile"><strong>Corbeille</strong><span>3 éléments</span></div>
+          </div>
+          <div class="mock-section">Paramètres rapides</div>
+          <div class="mock-tuiles4">
+            <div class="mock-mini actif">Son<br>72 %</div>
+            <div class="mock-mini">Lum.<br>80 %</div>
+            <div class="mock-mini actif">Wi-Fi<br>Connecté</div>
+            <div class="mock-mini">Bluetooth<br>1 actif</div>
+          </div>
+          <div class="mock-section">Favoris &amp; Catégories</div>
+          <div class="mock-ligne"><span>📁 Projets en cours</span><small>Ctrl+1</small></div>
+          <div class="mock-ligne"><span>📄 Compte-rendu.pdf</span><small>Nouveau</small></div>
+          <div class="mock-ligne"><span>🎮 Lancer un jeu</span><small>Jeux</small></div>
+          <div class="mock-barre">
+            <span>Démarrer</span>
+            <span class="mock-barre-apps" aria-hidden="true">
+              <span class="mock-app"></span>
+              <span class="mock-app sec"></span>
+              <span class="mock-app sec"></span>
+            </span>
+            <span>🔔 20:25</span>
+          </div>
+        </div>
+      </aside>
+    </div>
   </div>
 </header>
 
 <main class="page">
-  <section class="resume" aria-live="polite">
-    <a class="chiffre" href="problemes.html#en-cours"><span id="n-ouverts">–</span> problèmes connus ou en cours</a>
-    <a class="chiffre" href="problemes.html#corriges"><span id="n-corriges">–</span> problèmes corrigés</a>
-    <div class="chiffre"><span id="n-attente">–</span> retours en attente d'examen</div>
+  <section class="bloc">
+    <div class="entete-section">
+      <h2>Démarrer en 1 minute</h2>
+      <a class="lien-page" href="guide.html">Voir le guide complet →</a>
+    </div>
+    <div class="grille-3">
+      <article class="carte">
+        <span class="etape-num">1</span>
+        <h3>Télécharger et lancer</h3>
+        <p>Télécharge l'unique fichier <code>BureauCache.exe</code> depuis GitHub Releases. Aucune dépendance à installer : <strong>.NET Framework 4.8</strong> est déjà présent dans Windows 10 (1903+) et Windows 11.</p>
+      </article>
+      <article class="carte">
+        <span class="etape-num">2</span>
+        <h3>Mode portable ou installé</h3>
+        <p>Tu peux l'utiliser tel quel, ou cliquer sur <strong>Installer</strong> dans <em>Paramètres → Général</em> pour l'installer dans ton profil utilisateur (<code>%LOCALAPPDATA%\Programs\BureauCache\</code>), sans droits administrateur.</p>
+      </article>
+      <article class="carte">
+        <span class="etape-num">3</span>
+        <h3>Piloter depuis l'horloge</h3>
+        <p>Une icône reste près de l'horloge Windows : <strong>clic gauche</strong> ouvre le panneau, <strong>double-clic</strong> ouvre les Paramètres, <strong>clic droit</strong> ouvre le menu. Un point <strong>orange</strong> annonce une mise à jour ; un point <strong>vert</strong> signale de nouveaux fichiers.</p>
+      </article>
+    </div>
   </section>
 
-  <p class="etat" id="etat" role="status">Chargement…</p>
-
-  <section>
-    <h2>Problèmes en cours et connus</h2>
-    <p class="aide">Les corrections en cours d'abord. <a class="lien-page" href="problemes.html">Voir la liste complète, les corrections et les filtres</a>.</p>
-    <ul class="liste" id="ouverts"></ul>
+  <section class="bloc">
+    <div class="entete-section">
+      <h2>Nouveautés de la version 4.1</h2>
+      <a class="lien-page" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Notes de version GitHub →</a>
+    </div>
+    <div class="grille-2">
+      <article class="carte">
+        <span class="tag">Nouveau · Ouverture &amp; Barre</span>
+        <h3>Bouton flottant, barre fluide et Menu Démarrer centré</h3>
+        <ul>
+          <li><strong>Bouton flottant sur le bureau</strong> : ouvre/ferme le panneau au clic, se déplace par glisser-déposer et remplace l'ouverture par le bord pour éviter les déclenchements accidentels (se cache en plein écran).</li>
+          <li><strong>Barre auto-masquée fluide</strong> : la barre BureauCache glisse doucement vers son bord puis revient au survol.</li>
+          <li><strong>Menu Démarrer centré</strong> : quand les icônes de la barre sont centrées, le menu s'aligne au centre façon Windows 11 avec grille uniforme et actions de session.</li>
+        </ul>
+      </article>
+      <article class="carte">
+        <span class="tag">Nouveau · Outils &amp; Productivité</span>
+        <h3>Outils inspirés de PowerToys, sans dépendance</h3>
+        <ul>
+          <li><strong>Nouveau depuis un modèle</strong> : crée sur le bureau un dossier, un fichier texte ou une copie de tes propres modèles placés dans <code>modeles\</code> (toast <em>Annuler</em> inclus).</li>
+          <li><strong>Pipette de couleur</strong> : capture n'importe quel pixel avec loupe (<code>#RRGGBB</code> au clic gauche, <code>rgb(r, g, b)</code> au clic droit).</li>
+          <li><strong>Qui utilise ce fichier ?</strong> : identifie les programmes qui verrouillent un fichier ou dossier, avec fermeture polie ou arrêt sécurisé.</li>
+          <li><strong>Garder au premier plan</strong> (<kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd>), <strong>Empêcher la mise en veille</strong>, <strong>fenêtres ouvertes et conversions d'unités</strong> dans la recherche, et <strong>collage nettoyé / une ligne</strong> depuis l'historique.</li>
+        </ul>
+      </article>
+    </div>
   </section>
 
-  <section>
-    <h2>Idées retenues</h2>
-    <ul class="liste" id="idees"></ul>
+  <section class="bloc">
+    <div class="entete-section">
+      <h2>Tout ce que BureauCache fait pour toi</h2>
+      <a class="lien-page" href="guide.html#raccourcis">Raccourcis et syntaxes →</a>
+    </div>
+    <div class="grille-3">
+      <article class="carte">
+        <h3>Panneau au bord de l'écran</h3>
+        <p>S'ouvre à gauche ou à droite (tout le bord ou une zone précise, délai réglable de 0 à 1000 ms, désactivé pendant les jeux plein écran), ou via le bouton flottant.</p>
+        <ul>
+          <li>Épingle (<kbd>Ctrl</kbd>+<kbd>P</kbd>) pour réserver l'espace écran</li>
+          <li>Vue Liste ou Grille (<kbd>Ctrl</kbd>+<kbd>G</kbd>), largeur 260 à 560 px</li>
+          <li>Aperçu au survol : images, PDF et vidéos</li>
+        </ul>
+      </article>
+
+      <article class="carte">
+        <h3>Recherche universelle</h3>
+        <p>Tolérante aux fautes de frappe (ex. <code>asasin</code> trouve <em>Assassin's Creed</em>) dans le bureau, les applications Démarrer/Store, les récents, les paramètres Windows et les fenêtres ouvertes.</p>
+        <ul>
+          <li><code>= 12*7</code> : calculatrice (<kbd>Entrée</kbd> copie)</li>
+          <li><code>5 km en miles</code>, <code>30 °C en F</code>, <code>2 Go en Mo</code> : conversions</li>
+          <li><code>? requête</code> : recherche web · <code>&gt;</code> : commandes système</li>
+          <li>Index Windows Search : cherche dans le texte des documents</li>
+        </ul>
+      </article>
+
+      <article class="carte">
+        <h3>Organisation &amp; Rangement auto</h3>
+        <p>Classement automatique (Dossiers, Jeux, Applications, Fichiers) plus tes propres catégories avec icône et couleur, favoris (<kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd>) et badge <em>Nouveau</em> (1, 3 ou 7 jours).</p>
+        <ul>
+          <li>Rangement automatique (30 à 180 j) vers <code>Archive du bureau</code></li>
+          <li>Règles sur mesure par extension ou mot du nom</li>
+          <li>Protège favoris, raccourcis, fichiers ouverts et récents Windows</li>
+          <li>Journal d'annulation complet pour tout remettre sur le bureau</li>
+        </ul>
+      </article>
+
+      <article class="carte">
+        <h3>Widgets, Météo &amp; Nettoyage</h3>
+        <p>Tuiles Horloge/Date, Météo (données <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>, prévisions sur 3 jours), Disque et Corbeille directement en haut du panneau.</p>
+        <ul>
+          <li>Sections repliables <em>Paramètres rapides</em> et <em>Outils</em></li>
+          <li>Réglage volume/luminosité à la molette sur les tuiles</li>
+          <li>Nettoyage rapide ciblé : fichiers temporaires (&gt; 24 h), caches navigateurs et apps (sans toucher aux mots de passe)</li>
+        </ul>
+      </article>
+
+      <article class="carte">
+        <h3>Barre des tâches optionnelle</h3>
+        <p>Remplace la barre Windows sur le bord de ton choix (<strong>bas, haut, gauche ou droite</strong>) sans jamais modifier ni injecter <code>explorer.exe</code>.</p>
+        <ul>
+          <li>Épingles, réorganisation par glisser-déposer et vignettes DWM</li>
+          <li>Icône de dossier dynamique sur les fenêtres Explorateur</li>
+          <li>Panneaux assortis : Démarrer, Paramètres rapides (Wi-Fi, Bluetooth, média, Éveil), Notifications, Calendrier et zone <code>^</code></li>
+        </ul>
+      </article>
+
+      <article class="carte">
+        <h3>Personnalisation &amp; Accessibilité</h3>
+        <p>Adapte chaque détail avec aperçu en direct et boutons <em>OK / Annuler / Appliquer</em> ou <em>Réinitialiser</em> dans les Paramètres.</p>
+        <ul>
+          <li>6 thèmes prêts (Classique, Minuit, Forêt, Prune, Ambre, Ardoise)</li>
+          <li>Teinte personnalisée, image de fond, opacité, coins et police</li>
+          <li>12 icônes personnalisables (PNG, ICO, JPG, BMP)</li>
+          <li>Contraste préservé automatiquement, Contraste élevé Windows et lecteurs d'écran</li>
+        </ul>
+      </article>
+    </div>
   </section>
 
-  <section class="regles">
-    <h2>Comment ça marche</h2>
-    <ol>
-      <li>Tu envoies un signalement ou une idée avec le formulaire. Il faut un compte GitHub gratuit : ça évite le spam et permet de te répondre.</li>
-      <li>Le développeur essaie de reproduire le problème. S'il y arrive, il le décrit dans la <a href="problemes.html">liste des problèmes connus</a>, avec un lien vers ta fiche.</li>
-      <li>Une fois corrigé, le problème passe dans « Corrigés » avec la version qui contient la correction.</li>
-    </ol>
-    <p><strong>Faille de sécurité :</strong> ne la publie pas. <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Envoie-la en privé</a>.</p>
-    <p class="discret">Ce site ne dépose aucun cookie et ne collecte rien. Il lit la liste des problèmes publiée par l'équipe, et sur GitHub seulement le nombre de retours en attente.</p>
+  <section class="bloc">
+    <h2>Sécurité, confidentialité et récupération</h2>
+    <div class="grille-2">
+      <article class="carte">
+        <h3>Protection du système et des données</h3>
+        <ul>
+          <li><strong>Aucune modification d'Explorer ni de HKLM</strong> : tout vit dans ton profil utilisateur (<code>%APPDATA%\BureauCache\</code>).</li>
+          <li><strong>Surveillance anti-blocage (Watchdog)</strong> : si le programme s'arrête brutalement, un processus gardien réaffiche immédiatement les icônes du bureau et la barre Windows.</li>
+          <li><strong>Sauvegardes automatiques</strong> : une copie quotidienne de <code>settings.ini</code> conservée pendant 7 jours, plus Export/Import manuel.</li>
+          <li><strong>Mises à jour signées</strong> : vérifiées par SHA-256 et signature <strong>RSA-3072</strong> (clé privée hors GitHub), avec essai au lancement et retour arrière automatique en cas d'échec.</li>
+        </ul>
+      </article>
+      <article class="carte">
+        <h3>Respect de ta vie privée</h3>
+        <ul>
+          <li><strong>Presse-papiers en mémoire uniquement</strong> : option désactivée par défaut, limitée aux 20 derniers textes, jamais écrite sur disque et vidée à la fermeture ; les copies privées des gestionnaires de mots de passe sont ignorées.</li>
+          <li><strong>Notifications jamais stockées</strong> : lues uniquement pour l'affichage dans le panneau, jamais écrites ni envoyées.</li>
+          <li><strong>Partage d'écran maîtrisé</strong> : le panneau peut être masqué des captures (ou rendu visible en laissant l'option décochée dans <em>Apparence</em>).</li>
+          <li><strong>Ce site est 100 % statique</strong> : aucun cookie, aucun traceur, aucune pub.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="bloc" id="retours">
+    <div class="entete-section">
+      <h2>Suivi des retours et problèmes connus</h2>
+      <a class="lien-page" href="problemes.html">Liste complète, filtres et Discussions →</a>
+    </div>
+    <div class="actions">
+      <a class="bouton principal" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
+      <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml">Proposer une idée</a>
+      <a class="bouton" href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions d'entraide</a>
+    </div>
+
+    <div class="resume" aria-live="polite">
+      <a class="chiffre" href="problemes.html#en-cours"><span id="n-ouverts">–</span> problèmes connus ou en cours</a>
+      <a class="chiffre" href="problemes.html#corriges"><span id="n-corriges">–</span> problèmes corrigés</a>
+      <div class="chiffre"><span id="n-attente">–</span> retours en attente d'examen</div>
+    </div>
+    <p class="etat" id="etat" role="status">Chargement…</p>
+    <p class="discret" id="maj-liste"></p>
+
+    <div class="grille-2">
+      <div>
+        <h3>Problèmes en cours et connus</h3>
+        <p class="aide">Les corrections en cours d'abord. <a class="lien-page" href="problemes.html">Voir toute la liste</a>.</p>
+        <ul class="liste" id="ouverts"></ul>
+      </div>
+      <div>
+        <h3>Idées retenues</h3>
+        <p class="aide">Propositions validées pour les prochaines versions.</p>
+        <ul class="liste" id="idees"></ul>
+      </div>
+    </div>
+
+    <div class="regles carte">
+      <h3>Comment fonctionne le suivi ?</h3>
+      <ol>
+        <li>Tu envoies un signalement ou une idée avec le formulaire (un compte GitHub gratuit évite le spam et permet de te répondre). Depuis BureauCache : clic droit sur l'icône près de l'horloge → <strong>Aide et retours</strong> (les versions sont pré-remplies).</li>
+        <li>Le développeur vérifie et tente de reproduire le souci. S'il est confirmé, il apparaît dans la <a href="problemes.html">liste des problèmes connus</a> avec un fil dédié dans GitHub Discussions.</li>
+        <li>Une fois le correctif publié, il passe dans l'onglet <strong>Corrigés</strong> avec le numéro de version correspondant.</li>
+      </ol>
+      <p><strong>Faille de sécurité :</strong> ne la publie jamais dans une fiche publique. <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Signale-la en privé</a>.</p>
+    </div>
   </section>
 </main>
+
+<footer class="pied">
+  <div class="page pied-grille">
+    <div>
+      <strong>BureauCache</strong> · Logiciel Windows sous licence MIT.
+      <div class="discret">Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.</div>
+    </div>
+    <nav class="pied-liens" aria-label="Liens utiles">
+      <a href="guide.html">Guide &amp; raccourcis</a>
+      <a href="problemes.html">Problèmes connus</a>
+      <a href="https://github.com/Kuroi1998/BureauCache/releases/latest">Téléchargements</a>
+      <a href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions</a>
+      <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Sécurité</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="theme.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

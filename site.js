@@ -67,6 +67,7 @@
     ouverts.sort(function (a, b) { return ORDRE[a.statut] - ORDRE[b.statut] || (GRAVITE[a.gravite] || 2) - (GRAVITE[b.gravite] || 2); });
     el("n-ouverts").textContent = ouverts.length;
     el("n-corriges").textContent = corriges.length;
+    if (d.maj && el("maj-liste")) el("maj-liste").textContent = "Liste mise à jour le " + texte(d.maj, 20) + ".";
     liste("ouverts", ouverts.slice(0, 5), ligne, "Aucun problème connu en ce moment.");
     liste("idees", (d.idees || []).filter(function (i) { return i && i.titre; }), idee, "Aucune pour l'instant.");
     el("etat").textContent = "";
