@@ -26,7 +26,7 @@
   function texte(v, max) { v = String(v == null ? "" : v); return max && v.length > max ? v.slice(0, max) + "…" : v; }
 
   // Recherche insensible aux accents et à la casse : « luminosite » trouve « luminosité »
-  function plat(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function plat(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 
   // « 3.10.2 » > « 3.9 » : comparaison par composants numériques, « v » facultatif
   function versionCle(v) { return String(v || "").replace(/^v/i, "").split(".").map(function (n) { return parseInt(n, 10) || 0; }); }

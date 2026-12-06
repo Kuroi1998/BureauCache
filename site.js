@@ -1,5 +1,5 @@
-// Accueil du site des retours. Tout le texte affiché vient de problemes.json, rédigé et validé par l'équipe
-// (revue Codex T079-01) ; de GitHub, seul le NOMBRE de fiches en attente d'examen est lu, jamais leur texte.
+// Accueil BureauCache 4.1 : suivi problemes.json, compteur GitHub « à trier », simulateur interactif et vitrine à 7 tuiles.
+// Tout texte issu de problemes.json est inséré avec textContent ; aucune ressource ou police externe n'est chargée.
 (function () {
   "use strict";
   var DEPOT = "Kuroi1998/BureauCache";
@@ -25,6 +25,7 @@
 
   function liste(id, elements, rendu, siVide) {
     var ul = el(id);
+    if (!ul) return;
     ul.textContent = "";
     if (!elements.length) vide(ul, siVide);
     else elements.forEach(function (x) { ul.appendChild(rendu(x)); });
@@ -57,6 +58,7 @@
     return li;
   }
 
+  // Chargement de problemes.json (rédigé et validé par l'équipe)
   fetch("problemes.json", { cache: "no-cache" }).then(function (r) {
     if (!r.ok) throw new Error("http " + r.status);
     return r.json();
@@ -65,20 +67,382 @@
     var ouverts = probs.filter(function (p) { return ORDRE.hasOwnProperty(p.statut); });
     var corriges = probs.filter(function (p) { return p.statut === "corrige" || p.statut === "a-paraitre"; });
     ouverts.sort(function (a, b) { return ORDRE[a.statut] - ORDRE[b.statut] || (GRAVITE[a.gravite] || 2) - (GRAVITE[b.gravite] || 2); });
-    el("n-ouverts").textContent = ouverts.length;
-    el("n-corriges").textContent = corriges.length;
+    if (el("n-ouverts")) el("n-ouverts").textContent = ouverts.length;
+    if (el("n-corriges")) el("n-corriges").textContent = corriges.length;
     if (d.maj && el("maj-liste")) el("maj-liste").textContent = "Liste mise à jour le " + texte(d.maj, 20) + ".";
     liste("ouverts", ouverts.slice(0, 5), ligne, "Aucun problème connu en ce moment.");
     liste("idees", (d.idees || []).filter(function (i) { return i && i.titre; }), idee, "Aucune pour l'instant.");
-    el("etat").textContent = "";
+    if (el("etat")) el("etat").textContent = "";
   }).catch(function () {
-    el("etat").textContent = "Impossible de charger la liste pour l'instant. Réessaie dans quelques minutes.";
+    if (el("etat")) el("etat").textContent = "Impossible de charger la liste pour l'instant. Réessaie dans quelques minutes.";
   });
 
-  // Un seul appel, sans texte : le total des fiches « à trier » ouvertes
+  // Un seul appel API GitHub, sans texte : le total des fiches « à trier » ouvertes
   var q = encodeURIComponent("repo:" + DEPOT + " is:issue is:open label:\"à trier\"");
   fetch("https://api.github.com/search/issues?per_page=1&q=" + q, { headers: { Accept: "application/vnd.github+json" } })
     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-    .then(function (d) { el("n-attente").textContent = typeof d.total_count === "number" ? d.total_count : "–"; })
-    .catch(function () { el("n-attente").textContent = "–"; });
+    .then(function (d) { if (el("n-attente")) el("n-attente").textContent = typeof d.total_count === "number" ? d.total_count : "–"; })
+    .catch(function () { if (el("n-attente")) el("n-attente").textContent = "–"; });
+
+  // ---------- Vitrine 7 tuiles ----------
+  var tablist = el("vitrine-tabs");
+  if (tablist) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll("#vitrine-panels > [role='tabpanel']"));
+
+    function activerOnglet(index, focus) {
+      tabs.forEach(function (t, i) {
+        var actif = i === index;
+        t.setAttribute("aria-selected", actif ? "true" : "false");
+        t.tabIndex = actif ? 0 : -1;
+        if (actif && focus) t.focus();
+      });
+      panels.forEach(function (p, i) { p.hidden = i !== index; });
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { activerOnglet(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var cible = null;
+        if (e.key === "ArrowRight") cible = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") cible = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") cible = 0;
+        else if (e.key === "End") cible = tabs.length - 1;
+        if (cible !== null) { e.preventDefault(); activerOnglet(cible, true); }
+      });
+    });
+  }
+
+  // ---------- Simulateur interactif BureauCache ----------
+  var searchInput = el("demo-search");
+  var listWrap = el("demo-list");
+  var spotK = el("demo-spot-k");
+  var spotTitle = el("demo-spot-title");
+  var spotDesc = el("demo-spot-desc");
+  var spotDl = el("demo-spot-dl");
+  var pinBtn = el("demo-pin");
+  var viewBtn = el("demo-view");
+  var floatBtn = el("demo-float-btn");
+  var liveLabel = el("demo-live-label");
+  if (!searchInput || !listWrap) return;
+
+  var ITEMS = [
+    {
+      id: "projets", label: "📁 Projets en cours", tag: "Ctrl+1", norm: "projets en cours dossier",
+      k: "Favori · Dossier du bureau", title: "Projets en cours",
+      desc: "Épinglé dans les favoris (Ctrl+1) et protégé du rangement automatique. Double-clic ouvre le dossier, Ctrl+Entrée l'affiche dans l'Explorateur.",
+      facts: [["Catégorie", "Dossiers (Favori)"], ["Raccourci", "Ctrl + 1"], ["Protection", "Jamais déplacé"], ["Action Entrée", "Ouvrir le dossier"]]
+    },
+    {
+      id: "pdf", label: "📄 Compte-rendu.pdf", tag: "Nouveau", norm: "compte rendu pdf document",
+      k: "Badge « Nouveau » · Aperçu au survol", title: "Compte-rendu.pdf",
+      desc: "Signalé par le badge Nouveau pendant 1, 3 ou 7 jours tant que tu ne l'as pas ouvert. Le menu contextuel inclut « Qui utilise ce fichier ? » (4.1).",
+      facts: [["Type", "Document PDF"], ["Aperçu", "Au survol du panneau"], ["Outil 4.1", "Qui utilise ce fichier ?"], ["Indexation", "Contenu cherchable"]]
+    },
+    {
+      id: "assassin", label: "🎮 Assassin's Creed", tag: "Jeux", norm: "assassins creed jeu launcher asasin",
+      k: "Recherche tolérante aux fautes", title: "Assassin's Creed",
+      desc: "Trouvé même en tapant « asasin ». BureauCache regroupe automatiquement tes raccourcis de jeux dans la catégorie Jeux.",
+      facts: [["Catégorie", "Jeux"], ["Recherche", "Tolère les fautes"], ["Plein écran", "Panneau coupé en jeu"], ["Lancement", "Entrée · Admin : Ctrl+Maj+Entrée"]]
+    },
+    {
+      id: "son", label: "⚙ Paramètres Windows — Son", tag: "Système", norm: "parametres windows son audio",
+      k: "Catalogue système intégré", title: "Paramètres Windows — Son",
+      desc: "Accès direct aux pages Paramètres de Windows sans quitter le clavier. La molette sur la tuile Volume règle aussi le son en direct.",
+      facts: [["Source", "Catalogue système"], ["Molette", "Règle le volume"], ["Clic tuile", "Coupe / remet le son"], ["Raccourci", "Taper « son »"]]
+    }
+  ];
+
+  var COMMANDES = [
+    { label: "🔒 Verrouiller la session", tag: ">", desc: "Verrouille immédiatement ton PC Windows.", norm: "verrouiller" },
+    { label: "🌙 Mettre en veille", tag: ">", desc: "Passe le PC en veille (compatible veille moderne).", norm: "veille mettre en veille" },
+    { label: "🔄 Redémarrer", tag: ">", desc: "Demande confirmation puis redémarre Windows.", norm: "redemarrer" },
+    { label: "🗑 Vider la corbeille", tag: ">", desc: "Vide la corbeille Windows après confirmation.", norm: "corbeille vider" }
+  ];
+
+  function plat(s) {
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  // Évaluateur arithmétique sûr (sans eval) pour l'aperçu "= expression"
+  function calcExpression(expr) {
+    var s = expr.replace(/,/g, ".").replace(/\s+/g, "");
+    if (!/^[0-9+\-*/().]+$/.test(s)) return null;
+    var pos = 0;
+    function parseExpr() {
+      var v = parseTerm();
+      while (pos < s.length && (s[pos] === "+" || s[pos] === "-")) {
+        var op = s[pos++];
+        var r = parseTerm();
+        v = op === "+" ? v + r : v - r;
+      }
+      return v;
+    }
+    function parseTerm() {
+      var v = parseFactor();
+      while (pos < s.length && (s[pos] === "*" || s[pos] === "/")) {
+        var op = s[pos++];
+        var r = parseFactor();
+        if (op === "/" && r === 0) throw new Error("div0");
+        v = op === "*" ? v * r : v / r;
+      }
+      return v;
+    }
+    function parseFactor() {
+      if (s[pos] === "+") { pos++; return parseFactor(); }
+      if (s[pos] === "-") { pos++; return -parseFactor(); }
+      if (s[pos] === "(") {
+        pos++;
+        var v = parseExpr();
+        if (s[pos] !== ")") throw new Error("paren");
+        pos++;
+        return v;
+      }
+      var m = /^(\d+(?:\.\d+)?)/.exec(s.slice(pos));
+      if (!m) throw new Error("num");
+      pos += m[1].length;
+      return parseFloat(m[1]);
+    }
+    try {
+      var out = parseExpr();
+      if (pos !== s.length || !isFinite(out)) return null;
+      return Number(out.toPrecision(10)).toString().replace(".", ",");
+    } catch (e) { return null; }
+  }
+
+  function fmt6(n, unit) {
+    return Number(n.toPrecision(6)).toString().replace(".", ",") + " " + unit;
+  }
+
+  function convertDemo(q) {
+    var m = /^(-?\d+(?:[.,]\d+)?)\s*(km|m|mi|miles|°?c|°?f|go|mo|gio|mio|km\/h|mph)\s+(?:en|in|to|->)\s+(km|m|mi|miles|°?c|°?f|go|mo|gio|mio|km\/h|mph)$/i.exec(q.trim());
+    if (!m) return null;
+    var val = parseFloat(m[1].replace(",", "."));
+    var u1 = m[2].toLowerCase().replace("°", "");
+    var u2 = m[3].toLowerCase().replace("°", "");
+    var milePerKm = 1000 / 1609.344;
+    if (u1 === "km" && (u2 === "mi" || u2 === "miles")) return fmt6(val * milePerKm, "miles");
+    if ((u1 === "mi" || u1 === "miles") && u2 === "km") return fmt6(val / milePerKm, "km");
+    if (u1 === "km" && u2 === "m") return fmt6(val * 1000, "m");
+    if (u1 === "c" && u2 === "f") return fmt6((val * 9 / 5) + 32, "°F");
+    if (u1 === "f" && u2 === "c") return fmt6((val - 32) * 5 / 9, "°C");
+    if (u1 === "go" && u2 === "mo") return fmt6(val * 1000, "Mo");
+    if (u1 === "gio" && u2 === "mio") return fmt6(val * 1024, "Mio");
+    if (u1 === "km/h" && u2 === "mph") return fmt6(val * milePerKm, "mph");
+    return null;
+  }
+
+  function renderSpotlight(k, title, desc, facts) {
+    spotK.textContent = k;
+    spotTitle.textContent = title;
+    spotDesc.textContent = desc;
+    spotDl.textContent = "";
+    facts.forEach(function (pair) {
+      var box = document.createElement("div");
+      var dt = document.createElement("dt");
+      dt.textContent = pair[0];
+      var dd = document.createElement("dd");
+      dd.textContent = pair[1];
+      box.appendChild(dt);
+      box.appendChild(dd);
+      spotDl.appendChild(box);
+    });
+  }
+
+  function renderEntries(entries) {
+    listWrap.textContent = "";
+    entries.forEach(function (entry, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "demo-item";
+      btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+      var nameSpan = document.createElement("span");
+      nameSpan.textContent = entry.label;
+      var tagSmall = document.createElement("small");
+      tagSmall.textContent = entry.tag;
+      btn.appendChild(nameSpan);
+      btn.appendChild(tagSmall);
+      btn.addEventListener("click", function () {
+        Array.prototype.slice.call(listWrap.querySelectorAll(".demo-item")).forEach(function (b) {
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.setAttribute("aria-selected", "true");
+        renderSpotlight(entry.k, entry.title, entry.desc, entry.facts);
+      });
+      listWrap.appendChild(btn);
+    });
+    if (entries.length) {
+      renderSpotlight(entries[0].k, entries[0].title, entries[0].desc, entries[0].facts);
+    }
+  }
+
+  function updateSearch() {
+    var raw = searchInput.value.trim();
+    if (!raw) {
+      renderEntries(ITEMS);
+      return;
+    }
+    if (raw.charAt(0) === "=") {
+      var calc = calcExpression(raw.slice(1));
+      renderEntries([{
+        label: calc !== null ? "🧮 = " + calc : "🧮 Tape une expression (ex. = 12*7)",
+        tag: "Entrée copie",
+        k: "Calculatrice instantanée (=)",
+        title: calc !== null ? raw + " → " + calc : "Calculatrice BureauCache",
+        desc: "Évalue tes expressions arithmétiques sans ouvrir de fenêtre séparée. Appuie sur Entrée pour copier directement le résultat.",
+        facts: [["Préfixe", "="], ["Résultat", calc !== null ? calc : "En attente"], ["Action Entrée", "Copie presse-papiers"], ["Séparateur", "Virgule ou point"]]
+      }]);
+      return;
+    }
+    if (raw.charAt(0) === "?") {
+      var requete = raw.slice(1).trim() || "météo lyon";
+      renderEntries([{
+        label: "🌐 Rechercher « " + texte(requete, 26) + " »",
+        tag: "Web",
+        k: "Recherche web (?)",
+        title: "Rechercher : " + requete,
+        desc: "Ouvre la requête dans ton moteur configuré (Google, Bing ou DuckDuckGo dans Paramètres → Recherche).",
+        facts: [["Préfixe", "?"], ["Moteur", "Google / Bing / DDG"], ["Action Entrée", "Ouvre le navigateur"], ["Historique", "Non conservé"]]
+      }]);
+      return;
+    }
+    if (raw.charAt(0) === ">") {
+      var needle = plat(raw.slice(1));
+      var cmds = COMMANDES.filter(function (c) { return !needle || c.norm.indexOf(needle) >= 0; });
+      if (!cmds.length) cmds = COMMANDES;
+      renderEntries(cmds.map(function (c) {
+        return {
+          label: c.label, tag: "Commande",
+          k: "Commandes système (>)", title: c.label, desc: c.desc,
+          facts: [["Préfixe", ">"], ["Portée", "Session Windows"], ["Confirmation", "Pour actions critiques"], ["Clavier", "Entrée exécute"]]
+        };
+      }));
+      return;
+    }
+    var conv = convertDemo(raw);
+    if (conv) {
+      renderEntries([{
+        label: "📐 " + conv,
+        tag: "Entrée copie",
+        k: "Convertisseur d'unités (4.1)",
+        title: raw + " = " + conv,
+        desc: "Conversions hors ligne sur 8 dimensions : longueur, masse, volume, surface, vitesse, durée, données et température (6 chiffres significatifs).",
+        facts: [["Dimensions", "8 grandeurs"], ["Précision", "6 chiffres signif."], ["Mots-clés", "en / in / to / ->"], ["Action Entrée", "Copie le résultat"]]
+      }]);
+      return;
+    }
+    var qNorm = plat(raw);
+    var hits = ITEMS.filter(function (it) {
+      return it.norm.indexOf(qNorm) >= 0 || (qNorm.indexOf("asasin") >= 0 && it.id === "assassin");
+    });
+    if (!hits.length) {
+      renderEntries([{
+        label: "🔎 Chercher « " + texte(raw, 24) + " » dans les documents",
+        tag: "Windows Search",
+        k: "Recherche dans le contenu",
+        title: "Index Windows Search (bureau)",
+        desc: "Après 300 ms, BureauCache interroge l'index Windows Search sur les fichiers du bureau (texte, PDF, Office) et ajoute la section « Dans le contenu ».",
+        facts: [["Déclenchement", "3+ caractères (300 ms)"], ["Portée", "Bureau uniquement"], ["Tolérance", "Accents et fautes"], ["Fallback", "? pour le web"]]
+      }]);
+      return;
+    }
+    renderEntries(hits);
+  }
+
+  searchInput.addEventListener("input", updateSearch);
+
+  Array.prototype.slice.call(document.querySelectorAll(".demo-chip")).forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      searchInput.value = chip.getAttribute("data-q") || "";
+      updateSearch();
+      searchInput.focus();
+    });
+  });
+
+  if (pinBtn) {
+    pinBtn.addEventListener("click", function () {
+      var pinned = pinBtn.getAttribute("aria-pressed") === "true";
+      pinBtn.setAttribute("aria-pressed", pinned ? "false" : "true");
+      pinBtn.textContent = pinned ? "Épingler" : "Épinglé";
+      if (liveLabel) liveLabel.textContent = pinned ? "Panneau fluide · Ctrl+Alt+B" : "Épinglé · espace écran réservé";
+    });
+  }
+
+  if (viewBtn) {
+    viewBtn.addEventListener("click", function () {
+      var grid = viewBtn.getAttribute("aria-pressed") === "true";
+      viewBtn.setAttribute("aria-pressed", grid ? "false" : "true");
+      viewBtn.textContent = grid ? "Liste" : "Grille";
+      listWrap.classList.toggle("grid-mode", !grid);
+    });
+  }
+
+  if (floatBtn) {
+    floatBtn.addEventListener("click", function () {
+      if (liveLabel) liveLabel.textContent = "Bouton flottant · ouverture au clic";
+      renderSpotlight(
+        "Nouveauté 4.1 · Ouverture à la demande",
+        "Bouton flottant sur le bureau",
+        "Remplace l'ouverture au bord de l'écran pour éviter tout déclenchement accidentel. Déplaçable au glisser-déposer, masqué en plein écran et toujours accessible.",
+        [["Activation", "Paramètres → Ouverture"], ["Déplacement", "Glisser-déposer libre"], ["Fermeture auto", "5 s sans la souris"], ["Plein écran", "Caché automatiquement"]]
+      );
+      searchInput.focus();
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll(".demo-qtile")).forEach(function (tile) {
+    tile.addEventListener("click", function () {
+      var on = tile.getAttribute("aria-pressed") === "true";
+      tile.setAttribute("aria-pressed", on ? "false" : "true");
+      var titre = tile.getAttribute("data-title") || "Paramètre rapide";
+      renderSpotlight(
+        "Paramètres rapides · en direct",
+        titre + (on ? " désactivé" : " activé"),
+        "Les tuiles rapides lisent l'état réel de Windows. La molette règle le volume ou la luminosité directement sur la tuile.",
+        [["Contrôle", titre], ["Interaction", "Clic + molette"], ["Synchronisation", "Temps réel (15 s)"], ["Barre", "Ouvre la liste Wi-Fi / BT"]]
+      );
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll(".mode-pill")).forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      Array.prototype.slice.call(document.querySelectorAll(".mode-pill")).forEach(function (p) {
+        p.setAttribute("aria-pressed", "false");
+      });
+      pill.setAttribute("aria-pressed", "true");
+      if (liveLabel && pinBtn) {
+        liveLabel.textContent = pinBtn.getAttribute("aria-pressed") === "true"
+          ? "Épinglé · espace écran réservé"
+          : "Panneau fluide · Ctrl+Alt+B";
+      }
+      var mode = pill.getAttribute("data-mode");
+      if (mode === "recherche") {
+        searchInput.value = "5 km en miles";
+        updateSearch();
+      } else if (mode === "outils") {
+        searchInput.value = "";
+        renderEntries(ITEMS);
+        renderSpotlight(
+          "Nouveautés 4.1 · Outils intégrés",
+          "Nouveau, Pipette, Locksmith & Éveil",
+          "Crée depuis tes modèles (modeles\\), capture n'importe quel pixel avec loupe (#RRGGBB / rgb), identifie qui verrouille un fichier ou empêche la mise en veille.",
+          [["Nouveau", "Dossier, .txt ou modèles"], ["Pipette", "Loupe #hex / rgb()"], ["Locksmith", "Fermer ou Arrêter"], ["Premier plan", "Win+Ctrl+T"]]
+        );
+      } else if (mode === "barre") {
+        searchInput.value = "";
+        renderEntries(ITEMS);
+        renderSpotlight(
+          "Barre des tâches optionnelle (4 bords)",
+          "Bas, haut, gauche ou droite — sans toucher Explorer",
+          "Masque la barre Windows de façon réversible, ajoute des vignettes DWM en direct, un Menu Démarrer centré (4.1) et un glissement auto-masqué fluide.",
+          [["Position", "4 bords (opposé panneau)"], ["Menu Démarrer", "Gauche ou centré (4.1)"], ["Panneaux", "Rapides, Notifs, Calendrier"], ["Récupération", "Watchdog + --restore"]]
+        );
+      } else {
+        searchInput.value = "";
+        renderEntries(ITEMS);
+      }
+    });
+  });
+
+  renderEntries(ITEMS);
 })();

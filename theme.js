@@ -1,43 +1,39 @@
-// Bascule thème clair / sombre sans cookie ni ressource externe (CSP strict)
+// Bascule thème sombre (par défaut façon Flux) / thème clair, sans cookie ni ressource externe
 (function () {
   "use strict";
   var CLE = "bc_theme";
   var btn = document.getElementById("theme-btn");
   var root = document.documentElement;
 
-  function themeSysteme() {
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
   function themeActuel() {
-    var attr = root.getAttribute("data-theme");
-    return attr === "dark" || attr === "light" ? attr : themeSysteme();
+    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
   }
 
   function appliquer(t, enregistrer) {
-    if (t === "dark" || t === "light") {
-      root.setAttribute("data-theme", t);
-      if (enregistrer) { try { localStorage.setItem(CLE, t); } catch (e) {} }
+    if (t === "light") root.setAttribute("data-theme", "light");
+    else root.setAttribute("data-theme", "dark");
+    if (enregistrer) {
+      try { localStorage.setItem(CLE, t === "light" ? "light" : "dark"); } catch (e) {}
     }
     majBouton();
   }
 
   function majBouton() {
     if (!btn) return;
-    var sombre = themeActuel() === "dark";
-    btn.textContent = sombre ? "Thème clair" : "Thème sombre";
-    btn.setAttribute("aria-pressed", sombre ? "true" : "false");
+    var clair = themeActuel() === "light";
+    btn.textContent = clair ? "Thème sombre" : "Thème clair";
+    btn.setAttribute("aria-pressed", clair ? "true" : "false");
   }
 
   try {
     var sauve = localStorage.getItem(CLE);
-    if (sauve === "dark" || sauve === "light") root.setAttribute("data-theme", sauve);
+    if (sauve === "light" || sauve === "dark") root.setAttribute("data-theme", sauve);
   } catch (e) {}
 
   majBouton();
   if (btn) {
     btn.addEventListener("click", function () {
-      appliquer(themeActuel() === "dark" ? "light" : "dark", true);
+      appliquer(themeActuel() === "light" ? "dark" : "light", true);
     });
   }
 })();

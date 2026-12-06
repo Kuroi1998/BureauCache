@@ -6,41 +6,51 @@
 <meta name="description" content="Guide complet de BureauCache 4.1 : modes d'ouverture, tous les raccourcis clavier, recherche universelle, conversions, rangement automatique, barre des tâches et FAQ.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>BureauCache · Guide complet et raccourcis</title>
+<title>BureauCache 4.1 · Guide complet et raccourcis</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261130b">
+<link rel="stylesheet" href="site.css?v=20261206a">
 </head>
 <body>
-<header class="haut">
-  <div class="page">
-    <div class="barre-haut">
-      <a class="marque" href="index.html">
-        <img src="icone.svg" alt="" width="28" height="28">
-        <span>BureauCache</span>
-        <span class="pill-version">v4.1</span>
-      </a>
-      <div class="nav-droite">
-        <nav class="menu" aria-label="Pages du site">
-          <a href="index.html">Accueil</a>
-          <a href="guide.html" aria-current="page">Guide &amp; raccourcis</a>
-          <a href="problemes.html">Problèmes connus</a>
-        </nav>
-        <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème sombre</button>
-      </div>
-    </div>
+<div class="glow" aria-hidden="true"></div>
 
-    <div class="haut-page">
-      <h1>Guide complet de BureauCache</h1>
-      <p class="sous-titre">Toutes les fonctions, les raccourcis clavier, les syntaxes de recherche et les réponses aux questions courantes.</p>
-      <div class="actions">
-        <a class="bouton principal" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger la 4.1</a>
-        <a class="bouton" href="problemes.html">Problèmes connus</a>
-      </div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="icone.svg" alt="" width="28" height="28">
+      <span>BureauCache</span>
+      <span class="pill-version">4.1</span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#vitrine">Vitrine</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="problemes.html">Problèmes connus</a>
+      <a href="index.html#retours">Retours</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
+      <a class="support-circle" href="https://github.com/sponsors/Kuroi1998" title="Soutenir BureauCache sur GitHub Sponsors" aria-label="Soutenir BureauCache sur GitHub Sponsors">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </a>
+      <a class="cta-primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
     </div>
   </div>
 </header>
 
-<main class="page">
+<main class="wrap">
+  <section class="haut-page">
+    <p class="section-kicker">Documentation · Version 4.1</p>
+    <h1>Guide complet &amp; <span class="sky">raccourcis</span></h1>
+    <p class="sous-titre">Toutes les fonctions de BureauCache 4.1, les raccourcis clavier, les syntaxes de recherche et les réponses aux questions courantes.</p>
+    <div class="actions">
+      <a class="cta-primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger 4.1</a>
+      <a class="ghost" href="problemes.html">Problèmes connus</a>
+      <a class="ghost" href="index.html">Retour à l'accueil</a>
+    </div>
+  </section>
+
   <nav class="sommaire" aria-label="Sommaire du guide">
     <a href="#ouverture">Ouverture &amp; bouton flottant</a>
     <a href="#raccourcis">Raccourcis clavier</a>
@@ -53,8 +63,9 @@
     <a href="#faq">FAQ &amp; dépannage</a>
   </nav>
 
-  <section class="bloc" id="ouverture">
-    <h2>1. Ouverture du panneau et bouton flottant</h2>
+  <section class="section" id="ouverture">
+    <p class="section-kicker">Chapitre 1</p>
+    <h2 class="section-head">Ouverture du panneau &amp; <span class="sky">bouton flottant</span></h2>
     <div class="grille-2">
       <article class="carte">
         <h3>Quatre façons d'ouvrir le panneau</h3>
@@ -77,8 +88,9 @@
     </div>
   </section>
 
-  <section class="bloc" id="raccourcis">
-    <h2>2. Tous les raccourcis clavier</h2>
+  <section class="section" id="raccourcis">
+    <p class="section-kicker">Chapitre 2</p>
+    <h2 class="section-head">Tous les raccourcis <span class="sky">clavier</span></h2>
     <p class="aide">Dans le panneau, appuie à tout moment sur <kbd>F1</kbd> pour afficher l'aide interactive des raccourcis.</p>
     <div class="tableau-wrap">
       <table>
@@ -115,8 +127,9 @@
     </div>
   </section>
 
-  <section class="bloc" id="recherche">
-    <h2>3. Maîtriser la recherche, la calculatrice et les conversions</h2>
+  <section class="section" id="recherche">
+    <p class="section-kicker">Chapitre 3</p>
+    <h2 class="section-head">Recherche, calculatrice &amp; <span class="sky">conversions</span></h2>
     <p class="aide">Dès l'ouverture du panneau, tape directement au clavier. Les fautes de frappe et accents sont tolérés.</p>
     <div class="tableau-wrap">
       <table>
@@ -163,8 +176,9 @@
     </div>
   </section>
 
-  <section class="bloc" id="organisation">
-    <h2>4. Organisation, catégories et rangement automatique</h2>
+  <section class="section" id="organisation">
+    <p class="section-kicker">Chapitre 4</p>
+    <h2 class="section-head">Organisation &amp; <span class="sky">rangement auto</span></h2>
     <div class="grille-2">
       <article class="carte">
         <h3>Favoris, catégories et glisser-déposer</h3>
@@ -186,8 +200,9 @@
     </div>
   </section>
 
-  <section class="bloc" id="outils">
-    <h2>5. Outils intégrés, Nettoyage et Presse-papiers</h2>
+  <section class="section" id="outils">
+    <p class="section-kicker">Chapitre 5</p>
+    <h2 class="section-head">Outils intégrés, nettoyage &amp; <span class="sky">presse-papiers</span></h2>
     <div class="grille-2">
       <article class="carte">
         <h3>Les 6 outils du panneau + menus contextuels</h3>
@@ -212,8 +227,9 @@
     </div>
   </section>
 
-  <section class="bloc" id="barre">
-    <h2>6. La barre des tâches BureauCache (optionnelle)</h2>
+  <section class="section" id="barre">
+    <p class="section-kicker">Chapitre 6</p>
+    <h2 class="section-head">La barre des tâches <span class="sky">BureauCache</span></h2>
     <div class="carte">
       <p>Active-la dans <em>Paramètres → Général</em>. BureauCache masque la barre Windows de façon réversible sans toucher aux fichiers d'Explorer.</p>
       <ul>
@@ -226,8 +242,9 @@
     </div>
   </section>
 
-  <section class="bloc" id="personnalisation">
-    <h2>7. Personnalisation, contraste et langues</h2>
+  <section class="section" id="personnalisation">
+    <p class="section-kicker">Chapitre 7</p>
+    <h2 class="section-head">Personnalisation, contraste &amp; <span class="sky">langues</span></h2>
     <div class="carte">
       <ul>
         <li><strong>Thèmes &amp; couleurs</strong> : 6 thèmes prêts (Classique, Minuit, Forêt, Prune, Ambre, Ardoise), mode Système/Sombre/Clair, accent libre ou suivi de l'accent Windows, teinte personnalisée sur les fonds. BureauCache ajuste automatiquement la teinte et le voile pour garantir la lisibilité du texte (contraste minimum <code>7:1</code> et <code>4,5:1</code>).</li>
@@ -238,8 +255,9 @@
     </div>
   </section>
 
-  <section class="bloc" id="partage-ecran">
-    <h2>8. Partage d'écran et captures</h2>
+  <section class="section" id="partage-ecran">
+    <p class="section-kicker">Chapitre 8</p>
+    <h2 class="section-head">Partage d'écran &amp; <span class="sky">captures</span></h2>
     <div class="encadre">
       <p><strong>Tu veux montrer le panneau pendant un appel vidéo ou une capture ?</strong><br>
       Partage l'<strong>écran entier</strong>, puis dans <em>Paramètres → Apparence → Thème</em>, désactive <strong>Masquer le panneau dans les captures</strong>. L'effet verre utilisera alors une image du fond prise à l'ouverture.<br>
@@ -247,8 +265,9 @@
     </div>
   </section>
 
-  <section class="bloc" id="faq">
-    <h2>9. Questions fréquentes et dépannage</h2>
+  <section class="section" id="faq">
+    <p class="section-kicker">Chapitre 9</p>
+    <h2 class="section-head">Questions fréquentes &amp; <span class="sky">dépannage</span></h2>
     <div class="faq">
       <details class="faq-item">
         <summary>Comment retrouver immédiatement mes icônes ou la barre Windows ?</summary>
@@ -281,20 +300,23 @@
 </main>
 
 <footer class="pied">
-  <div class="page pied-grille">
+  <div class="wrap pied-inner">
     <div>
-      <strong>BureauCache</strong> · Logiciel Windows sous licence MIT.
-      <div class="discret">Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.</div>
+      <strong>BureauCache</strong>
+      <div class="pied-liens">
+        <a href="index.html">Accueil</a>
+        <a href="problemes.html">Problèmes connus</a>
+        <a href="https://github.com/Kuroi1998/BureauCache/releases/latest">Téléchargements</a>
+        <a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
+        <a href="https://github.com/sponsors/Kuroi1998">Soutenir le projet</a>
+      </div>
     </div>
-    <nav class="pied-liens" aria-label="Liens utiles">
-      <a href="index.html">Accueil</a>
-      <a href="problemes.html">Problèmes connus</a>
-      <a href="https://github.com/Kuroi1998/BureauCache/releases/latest">Téléchargements</a>
-      <a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
-    </nav>
+    <div class="pied-legal">
+      Logiciel Windows gratuit et open source sous licence MIT. Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.
+    </div>
   </div>
 </footer>
 
-<script src="theme.js?v=20261130b"></script>
+<script src="theme.js?v=20261206a"></script>
 </body>
 </html>
