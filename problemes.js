@@ -150,7 +150,7 @@
     var liste = deLaVue.filter(function (p) {
       if (zone && p.zone !== zone) return false;
       if (qui && p.qui.indexOf(qui) < 0) return false;
-      if (q && plat([p.titre, p.detail, p.contournement || "", p.ref || "", p.zone].join(" ")).indexOf(q) < 0) return false;
+      if (q && plat([p.id || "", p.titre, p.detail, p.contournement || "", p.ref || "", p.zone, p.version || "", p.fiches.join(" ")].join(" ")).indexOf(q) < 0) return false;
       return true;
     });
     liste.sort(function (a, b) {
@@ -208,6 +208,10 @@
     el("f-texte").addEventListener("input", afficher);
     el("f-zone").addEventListener("change", afficher);
     el("f-qui").addEventListener("change", afficher);
+    window.addEventListener("hashchange", function () {
+      var cible = location.hash === "#corriges" ? "corriges" : "ouverts";
+      if (cible !== vue) choisirVue(cible, false);
+    });
   }
 
   // L'onglet demandé par l'adresse (#corriges) est choisi avant le chargement

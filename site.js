@@ -81,7 +81,7 @@
   var q = encodeURIComponent("repo:" + DEPOT + " is:issue is:open label:\"à trier\"");
   fetch("https://api.github.com/search/issues?per_page=1&q=" + q, { headers: { Accept: "application/vnd.github+json" } })
     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-    .then(function (d) { if (el("n-attente")) el("n-attente").textContent = typeof d.total_count === "number" ? d.total_count : "–"; })
+    .then(function (d) { if (el("n-attente")) el("n-attente").textContent = d && typeof d.total_count === "number" ? d.total_count : "–"; })
     .catch(function () { if (el("n-attente")) el("n-attente").textContent = "–"; });
 
   // ---------- Vitrine 7 tuiles ----------
@@ -140,7 +140,7 @@
       facts: [["Type", "Document PDF"], ["Aperçu", "Au survol du panneau"], ["Outil 4.1", "Qui utilise ce fichier ?"], ["Indexation", "Contenu cherchable"]]
     },
     {
-      id: "assassin", label: "🎮 Assassin's Creed", tag: "Jeux", norm: "assassins creed jeu launcher asasin",
+      id: "assassin", label: "🎮 Assassin's Creed", tag: "Jeux", norm: "assassin assassins creed jeu launcher",
       k: "Recherche tolérante aux fautes", title: "Assassin's Creed",
       desc: "Trouvé même en tapant « asasin ». BureauCache regroupe automatiquement tes raccourcis de jeux dans la catégorie Jeux.",
       facts: [["Catégorie", "Jeux"], ["Recherche", "Tolère les fautes"], ["Plein écran", "Panneau coupé en jeu"], ["Lancement", "Entrée · Admin : Ctrl+Maj+Entrée"]]
@@ -164,10 +164,34 @@
     return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   }
 
-  // Évaluateur arithmétique sûr (sans eval) pour l'aperçu "= expression"
+  function editDist(a, b) {
+    var m = a.length, n = b.length, dp = [], i, j;
+    for (j = 0; j <= n; j++) dp[j] = j;
+    for (i = 1; i <= m; i++) {
+      var prev = dp[0];
+      dp[0] = i;
+      for (j = 1; j <= n; j++) {
+        var cur = dp[j];
+        dp[j] = a.charAt(i - 1) === b.charAt(j - 1) ? prev : 1 + Math.min(prev, dp[j], dp[j - 1]);
+        prev = cur;
+      }
+    }
+    return dp[n];
+  }
+
+  function fuzzyMatch(q, target) {
+    if (target.indexOf(q) >= 0) return true;
+    if (q.length < 3) return false;
+    var maxErr = q.length >= 6 ? 2 : 1;
+    return target.split(/\s+/).some(function (w) {
+      return Math.abs(w.length - q.length) <= maxErr && editDist(q, w) <= maxErr;
+    });
+  }
+
+  // Évaluateur arithmétique sûr (sans eval) pour "= expression" ou expressions directes
   function calcExpression(expr) {
-    var s = expr.replace(/,/g, ".").replace(/\s+/g, "");
-    if (!/^[0-9+\-*/().]+$/.test(s)) return null;
+    var s = expr.replace(/,/g, ".").replace(/×/g, "*").replace(/÷/g, "/").replace(/\s+/g, "");
+    if (!s || !/^[0-9+\-*/().]+$/.test(s)) return null;
     var pos = 0;
     function parseExpr() {
       var v = parseTerm();
@@ -198,7 +222,7 @@
         pos++;
         return v;
       }
-      var m = /^(\d+(?:\.\d+)?)/.exec(s.slice(pos));
+      var m = /^((?:\d+(?:\.\d+)?|\.\d+))/.exec(s.slice(pos));
       if (!m) throw new Error("num");
       pos += m[1].length;
       return parseFloat(m[1]);
@@ -214,22 +238,33 @@
     return Number(n.toPrecision(6)).toString().replace(".", ",") + " " + unit;
   }
 
+  var UNITS = {
+    mm: ["L", 0.001, "mm"], cm: ["L", 0.01, "cm"], m: ["L", 1, "m"], km: ["L", 1000, "km"],
+    "in": ["L", 0.0254, "in"], pouce: ["L", 0.0254, "in"], pouces: ["L", 0.0254, "in"],
+    ft: ["L", 0.3048, "ft"], pied: ["L", 0.3048, "ft"], pieds: ["L", 0.3048, "ft"],
+    yd: ["L", 0.9144, "yd"], mi: ["L", 1609.344, "mi"], mile: ["L", 1609.344, "miles"], miles: ["L", 1609.344, "miles"],
+    mg: ["M", 1e-6, "mg"], g: ["M", 0.001, "g"], kg: ["M", 1, "kg"], kilo: ["M", 1, "kg"], kilos: ["M", 1, "kg"],
+    t: ["M", 1000, "t"], lb: ["M", 0.45359237, "lb"], lbs: ["M", 0.45359237, "lb"], oz: ["M", 0.028349523125, "oz"],
+    ml: ["V", 0.001, "ml"], cl: ["V", 0.01, "cl"], dl: ["V", 0.1, "dl"], l: ["V", 1, "l"], gal: ["V", 3.785411784, "gal"],
+    "m/s": ["S", 1, "m/s"], "km/h": ["S", 1 / 3.6, "km/h"], kmh: ["S", 1 / 3.6, "km/h"], mph: ["S", 0.44704, "mph"],
+    ms: ["T", 0.001, "ms"], s: ["T", 1, "s"], sec: ["T", 1, "s"], min: ["T", 60, "min"], h: ["T", 3600, "h"], j: ["T", 86400, "j"],
+    o: ["D", 1, "o"], ko: ["D", 1e3, "ko"], mo: ["D", 1e6, "Mo"], go: ["D", 1e9, "Go"], to: ["D", 1e12, "To"],
+    kio: ["D", 1024, "Kio"], mio: ["D", 1048576, "Mio"], gio: ["D", 1073741824, "Gio"], tio: ["D", 1099511627776, "Tio"],
+    c: ["K", 1, "°C", 273.15], celsius: ["K", 1, "°C", 273.15],
+    f: ["K", 5 / 9, "°F", 273.15 - 32 * 5 / 9], fahrenheit: ["K", 5 / 9, "°F", 273.15 - 32 * 5 / 9],
+    k: ["K", 1, "K", 0]
+  };
+
   function convertDemo(q) {
-    var m = /^(-?\d+(?:[.,]\d+)?)\s*(km|m|mi|miles|°?c|°?f|go|mo|gio|mio|km\/h|mph)\s+(?:en|in|to|->)\s+(km|m|mi|miles|°?c|°?f|go|mo|gio|mio|km\/h|mph)$/i.exec(q.trim());
+    var m = /^\s*([+\-]?\d+(?:[.,]\d+)?)\s*([a-zA-Z°/]+)\s+(?:en|in|to|a|à|->|=>|vers)\s+([a-zA-Z°/]+)\s*$/i.exec(q);
     if (!m) return null;
     var val = parseFloat(m[1].replace(",", "."));
-    var u1 = m[2].toLowerCase().replace("°", "");
-    var u2 = m[3].toLowerCase().replace("°", "");
-    var milePerKm = 1000 / 1609.344;
-    if (u1 === "km" && (u2 === "mi" || u2 === "miles")) return fmt6(val * milePerKm, "miles");
-    if ((u1 === "mi" || u1 === "miles") && u2 === "km") return fmt6(val / milePerKm, "km");
-    if (u1 === "km" && u2 === "m") return fmt6(val * 1000, "m");
-    if (u1 === "c" && u2 === "f") return fmt6((val * 9 / 5) + 32, "°F");
-    if (u1 === "f" && u2 === "c") return fmt6((val - 32) * 5 / 9, "°C");
-    if (u1 === "go" && u2 === "mo") return fmt6(val * 1000, "Mo");
-    if (u1 === "gio" && u2 === "mio") return fmt6(val * 1024, "Mio");
-    if (u1 === "km/h" && u2 === "mph") return fmt6(val * milePerKm, "mph");
-    return null;
+    var u1 = UNITS[m[2].toLowerCase().replace(/°/g, "")];
+    var u2 = UNITS[m[3].toLowerCase().replace(/°/g, "")];
+    if (!u1 || !u2 || u1[0] !== u2[0] || !isFinite(val)) return null;
+    var base = val * u1[1] + (u1[3] || 0);
+    var res = (base - (u2[3] || 0)) / u2[1];
+    return isFinite(res) ? fmt6(res, u2[2]) : null;
   }
 
   function renderSpotlight(k, title, desc, facts) {
@@ -255,6 +290,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "demo-item";
+      btn.setAttribute("role", "option");
       btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
       var nameSpan = document.createElement("span");
       nameSpan.textContent = entry.label;
@@ -269,6 +305,20 @@
         btn.setAttribute("aria-selected", "true");
         renderSpotlight(entry.k, entry.title, entry.desc, entry.facts);
       });
+      btn.addEventListener("keydown", function (e) {
+        var all = Array.prototype.slice.call(listWrap.querySelectorAll(".demo-item"));
+        var pos = all.indexOf(btn);
+        var next = null;
+        if (e.key === "ArrowDown") next = all[(pos + 1) % all.length];
+        else if (e.key === "ArrowUp") next = all[(pos - 1 + all.length) % all.length];
+        else if (e.key === "Home") next = all[0];
+        else if (e.key === "End") next = all[all.length - 1];
+        if (next) {
+          e.preventDefault();
+          next.click();
+          next.focus();
+        }
+      });
       listWrap.appendChild(btn);
     });
     if (entries.length) {
@@ -282,17 +332,20 @@
       renderEntries(ITEMS);
       return;
     }
-    if (raw.charAt(0) === "=") {
-      var calc = calcExpression(raw.slice(1));
-      renderEntries([{
-        label: calc !== null ? "🧮 = " + calc : "🧮 Tape une expression (ex. = 12*7)",
-        tag: "Entrée copie",
-        k: "Calculatrice instantanée (=)",
-        title: calc !== null ? raw + " → " + calc : "Calculatrice BureauCache",
-        desc: "Évalue tes expressions arithmétiques sans ouvrir de fenêtre séparée. Appuie sur Entrée pour copier directement le résultat.",
-        facts: [["Préfixe", "="], ["Résultat", calc !== null ? calc : "En attente"], ["Action Entrée", "Copie presse-papiers"], ["Séparateur", "Virgule ou point"]]
-      }]);
-      return;
+    if (raw.charAt(0) === "=" || (/[+\-*/×÷]/.test(raw) && !/[a-zA-Z]/.test(raw))) {
+      var expr = raw.charAt(0) === "=" ? raw.slice(1) : raw;
+      var calc = calcExpression(expr);
+      if (raw.charAt(0) === "=" || calc !== null) {
+        renderEntries([{
+          label: calc !== null ? "🧮 = " + calc : "🧮 Tape une expression (ex. = 12*7)",
+          tag: "Entrée copie",
+          k: "Calculatrice instantanée (=)",
+          title: calc !== null ? raw + " → " + calc : "Calculatrice BureauCache",
+          desc: "Évalue tes expressions arithmétiques sans ouvrir de fenêtre séparée. Appuie sur Entrée pour copier directement le résultat.",
+          facts: [["Préfixe", "= (ou calcul direct)"], ["Résultat", calc !== null ? calc : "En attente"], ["Action Entrée", "Copie presse-papiers"], ["Séparateur", "Virgule ou point"]]
+        }]);
+        return;
+      }
     }
     if (raw.charAt(0) === "?") {
       var requete = raw.slice(1).trim() || "météo lyon";
@@ -333,7 +386,7 @@
     }
     var qNorm = plat(raw);
     var hits = ITEMS.filter(function (it) {
-      return it.norm.indexOf(qNorm) >= 0 || (qNorm.indexOf("asasin") >= 0 && it.id === "assassin");
+      return fuzzyMatch(qNorm, it.norm);
     });
     if (!hits.length) {
       renderEntries([{
@@ -379,7 +432,6 @@
 
   if (floatBtn) {
     floatBtn.addEventListener("click", function () {
-      if (liveLabel) liveLabel.textContent = "Bouton flottant · ouverture au clic";
       renderSpotlight(
         "Nouveauté 4.1 · Ouverture à la demande",
         "Bouton flottant sur le bureau",

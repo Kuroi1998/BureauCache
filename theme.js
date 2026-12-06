@@ -10,12 +10,21 @@
   }
 
   function appliquer(t, enregistrer) {
+    root.classList.add("theme-instant");
     if (t === "light") root.setAttribute("data-theme", "light");
     else root.setAttribute("data-theme", "dark");
+    void root.offsetHeight;
     if (enregistrer) {
       try { localStorage.setItem(CLE, t === "light" ? "light" : "dark"); } catch (e) {}
     }
     majBouton();
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        root.classList.remove("theme-instant");
+      });
+    } else {
+      root.classList.remove("theme-instant");
+    }
   }
 
   function majBouton() {
@@ -27,10 +36,10 @@
 
   try {
     var sauve = localStorage.getItem(CLE);
-    if (sauve === "light" || sauve === "dark") root.setAttribute("data-theme", sauve);
-  } catch (e) {}
+    if (sauve === "light" || sauve === "dark") appliquer(sauve, false);
+    else majBouton();
+  } catch (e) { majBouton(); }
 
-  majBouton();
   if (btn) {
     btn.addEventListener("click", function () {
       appliquer(themeActuel() === "light" ? "dark" : "light", true);
