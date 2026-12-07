@@ -1,5 +1,5 @@
 {
-  "maj": "2026-11-30",
+  "maj": "2026-12-07",
   "regles": "Seule source publiée par le site (T-079). Textes rédigés et validés par l'équipe, jamais repris automatiquement d'une fiche GitHub ; fiches : numéros des fiches GitHub liées à ce problème ; discussion : numéro du fil GitHub Discussions d’entraide, créé par outils/discussions.ps1 (T-081). Une faille de sécurité n'entre ici qu'une fois corrigée et publiée. statut : connu | en-cours | a-paraitre | corrige (version obligatoire, publiée) ; gravite : grave | moyen | leger ; trouve_par : Développeur | Claude | ChatGPT | Gemini | Utilisateur | Équipe (découvreur non établi).",
   "problemes": [
     {
@@ -128,7 +128,20 @@
       "detail": "Quand l'icône n'était pas prête à l'ouverture, elle n'était jamais rechargée. BureauCache réessaie quelques secondes." },
     { "id": "P-036", "discussion": 36, "ref": "QA-66", "statut": "corrige", "version": "3.10.2", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["Claude"],
       "titre": "Une épingle d'application du Store prenait le titre de la fenêtre comme nom",
-      "detail": "Le nom vient de Windows (le titre d'un morceau de musique ne remplace plus le nom du lecteur)." }
+      "detail": "Le nom vient de Windows (le titre d'un morceau de musique ne remplace plus le nom du lecteur)." },
+    { "id": "P-037", "discussion": 38, "ref": "T-142", "statut": "a-paraitre", "gravite": "leger", "zone": "Rangement", "trouve_par": ["Claude"],
+      "titre": "Un dossier avec un point dans son nom pouvait être mal renommé au rangement",
+      "detail": "Quand le nom existait déjà à l'arrivée, « projet v1.2 » devenait « projet v1 (2).2 ». Il devient « projet v1.2 (2) ». Rien n'était perdu et l'annulation rendait le nom d'origine." },
+    { "id": "P-038", "discussion": 39, "ref": "T-141", "statut": "connu", "gravite": "leger", "zone": "Panneau", "trouve_par": ["Claude"],
+      "titre": "L'aperçu d'un élément disparu annonce une modification en 1601",
+      "detail": "Si un fichier est supprimé ou déplacé alors que le panneau le montre encore, son aperçu au survol affiche « Modifié le 01/01/1601 ». Rien n'est abîmé : la liste se remet à jour ensuite." },
+    { "id": "P-039", "discussion": 40, "ref": "T-141", "statut": "connu", "gravite": "leger", "zone": "Panneau", "trouve_par": ["Claude"],
+      "titre": "Un message important peut disparaître avec le panneau qui se ferme",
+      "detail": "Quand dix minuteurs tournent déjà, ou quand Windows refuse de placer une fenêtre en grille, le panneau se ferme avant de montrer le message qui l'explique : on le voit à peine, ou pas du tout si les animations sont coupées. La demande semble alors sans effet. Un panneau épinglé n'est pas concerné." },
+    { "id": "P-040", "discussion": 41, "ref": "T-141", "statut": "connu", "gravite": "leger", "zone": "Paramètres", "trouve_par": ["Claude"],
+      "titre": "La météo coupée ne se rallume plus avec son interrupteur",
+      "detail": "Une fois la météo désactivée, l'interrupteur « Météo » de Paramètres > Apparence > Panneau ne la réactive pas, même si une ville est déjà enregistrée : il demande de chercher un lieu. Le lieu enregistré n'est pas effacé.",
+      "contournement": "Chercher à nouveau la ville dans « Lieu de la météo », juste en dessous, puis la choisir : la météo revient." }
   ],
   "idees": []
 }
