@@ -3,13 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Suivi transparent des problèmes connus, en cours et corrigés dans Lustr (BureauCache) : filtres par zone, contournements et liens vers les discussions GitHub.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c1017">
+<link rel="canonical" href="https://kuroi1998.github.io/BureauCache/problemes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lustr">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Lustr · Problèmes connus et corrigés">
+<meta property="og:description" content="Consulte les bugs connus, les correctifs en cours et l'historique des problèmes résolus dans Lustr.">
+<meta property="og:url" content="https://kuroi1998.github.io/BureauCache/problemes.html">
+<meta property="og:image" content="https://kuroi1998.github.io/BureauCache/og-lustr.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Lustr · Problèmes connus et corrigés</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261220a">
+<link rel="stylesheet" href="site.css?v=20261220e">
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 <div id="wrapper">
 
   <div id="main">
@@ -23,9 +36,7 @@
         </a>
         <div class="header-actions">
           <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
-          <a class="icon-btn" href="https://github.com/sponsors/Kuroi1998" title="Soutenir Lustr sur GitHub Sponsors" aria-label="Soutenir Lustr sur GitHub Sponsors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-          </a>
+          <a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
           <a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
         </div>
       </header>
@@ -48,7 +59,7 @@
         </div>
 
         <div class="filtres">
-          <label>Rechercher <input type="search" id="f-texte" placeholder="luminosité, corbeille…" autocomplete="off"></label>
+          <label>Rechercher <input type="search" id="f-texte" maxlength="100" placeholder="luminosité, corbeille…" autocomplete="off"></label>
           <label>Zone <select id="f-zone"><option value="">Toutes</option></select></label>
           <label>Trouvé par <select id="f-qui"><option value="">Tout le monde</option></select></label>
         </div>
@@ -90,7 +101,7 @@
     <div class="inner">
       <section id="search" class="alt">
         <form id="sidebar-search-form">
-          <input type="search" id="sidebar-query" placeholder="Aller dans le guide…" autocomplete="off" aria-label="Rechercher dans le site">
+          <input type="search" id="sidebar-query" maxlength="100" placeholder="Aller dans le guide…" autocomplete="off" aria-label="Rechercher dans le site">
         </form>
       </section>
 
@@ -103,6 +114,7 @@
           <li><a href="demo.html">Démo interactive</a></li>
           <li><a href="guide.html">Guide complet</a></li>
           <li><a href="problemes.html" aria-current="page">Problèmes connus</a></li>
+          <li><a href="compte.html">Mon compte</a></li>
         </ul>
       </nav>
 
@@ -113,8 +125,8 @@
   </div>
 
 </div>
-<script src="theme.js?v=20261220a"></script>
-<script src="site.js?v=20261220a"></script>
-<script src="problemes.js?v=20261220a"></script>
+<script src="theme.js?v=20261220e"></script>
+<script src="site.js?v=20261220e"></script>
+<script src="problemes.js?v=20261220e"></script>
 </body>
 </html>

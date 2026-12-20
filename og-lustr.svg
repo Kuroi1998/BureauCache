@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1017"/>
+      <stop offset="55%" stop-color="#17233a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="80" y="96" width="84" height="84" rx="22" fill="url(#acc)"/>
+  <rect x="95" y="114" width="32" height="44" rx="7" fill="#ffffff" opacity="0.95"/>
+  <rect x="103" y="164" width="40" height="8" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="190" y="156" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="800">Lustr</text>
+  <rect x="360" y="116" width="190" height="40" rx="20" fill="#38bdf8" opacity="0.18"/>
+  <text x="455" y="143" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Interface macOS</text>
+  <text x="80" y="275" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700">Ton bureau Windows,</text>
+  <text x="80" y="340" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700">fluide et toujours sous la main.</text>
+  <text x="80" y="420" fill="#9aa7b8" font-family="Segoe UI, Arial, sans-serif" font-size="28">Dock centré · Panneau verre dépoli · Jeux Steam/Epic/Xbox · Outils rapides · Gratuit (MIT)</text>
+  <rect x="80" y="485" width="1040" height="5" rx="2.5" fill="url(#acc)"/>
+  <text x="80" y="545" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="24">kuroi1998.github.io/BureauCache · Windows 10 &amp; 11 · Sans droits administrateur</text>
+</svg>

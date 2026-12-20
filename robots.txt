@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kuroi1998.github.io/BureauCache/sitemap.xml

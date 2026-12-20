@@ -46,4 +46,11 @@
       appliquer(themeActuel() === "light" ? "dark" : "light", true);
     });
   }
+
+  // Synchronisation du thème entre onglets ouverts
+  window.addEventListener("storage", function (e) {
+    if (e.key === CLE && (e.newValue === "light" || e.newValue === "dark")) {
+      appliquer(e.newValue, false);
+    }
+  });
 })();

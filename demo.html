@@ -3,17 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Essaie Lustr dans ton navigateur : une démo interactive du panneau (recherche, favoris, tri, détails, manette Xbox). Rien n'est installé et aucune donnée ne quitte la page.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Essaie Lustr dans ton navigateur : démo interactive du panneau latéral Windows (recherche instantanée, favoris, tri intelligent, carte de détails et manette Xbox).">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c1017">
+<link rel="canonical" href="https://kuroi1998.github.io/BureauCache/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lustr">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Démo interactive · Lustr">
+<meta property="og:description" content="Teste le panneau Lustr directement dans ton navigateur, au clavier ou à la manette Xbox, sans rien installer.">
+<meta property="og:url" content="https://kuroi1998.github.io/BureauCache/demo.html">
+<meta property="og:image" content="https://kuroi1998.github.io/BureauCache/og-lustr.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Démo · Lustr</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="demo.css?v=20261220e">
 </head>
 <body>
 <header class="bar">
-  <a class="back" href="index.html">← Lustr</a>
+  <a class="back" href="index.html"><img src="icone.svg" alt="" width="22" height="22"> ← Lustr</a>
   <h1>Essaie le panneau Lustr</h1>
+  <nav class="bar-links" aria-label="Autres pages">
+    <a href="guide.html">Guide</a>
+    <a href="problemes.html">Problèmes</a>
+    <a href="compte.html">Mon compte</a>
+  </nav>
   <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
 </header>
 
@@ -23,7 +39,7 @@
   <div class="layout">
     <section class="panel" id="panel" aria-label="Panneau Lustr (démo)">
       <div class="search-wrap">
-        <input id="search" type="search" placeholder="Rechercher (essaie « note » ou « photo »)" autocomplete="off" aria-label="Rechercher">
+        <input id="search" type="search" maxlength="100" placeholder="Rechercher (essaie « note » ou « photo »)" autocomplete="off" aria-label="Rechercher">
       </div>
       <div class="options">
         <label>Tri des listes
@@ -59,7 +75,7 @@
   </div>
 </main>
 
-<script src="theme.js?v=20261206d"></script>
-<script src="demo.js"></script>
+<script src="theme.js?v=20261220e"></script>
+<script src="demo.js?v=20261220e"></script>
 </body>
 </html>

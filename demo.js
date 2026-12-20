@@ -120,7 +120,7 @@
     var h = document.createElement('h2'); h.textContent = it.name;
     cardEl.appendChild(big); cardEl.appendChild(h);
     var lines = [CATS.filter(function (c) { return c[0] === it.cat; })[0][1].replace(/s$/, ''),
-                 it.uses > 0 ? 'Ouvert ' + it.uses + (it.uses > 1 ? ' fois' : ' fois') + ' · dernier lancement ' + ago(it.ago) : 'Jamais ouvert depuis BureauCache',
+                 it.uses > 0 ? 'Ouvert ' + it.uses + ' fois · dernier lancement ' + ago(it.ago) : 'Jamais ouvert depuis Lustr',
                  it.where];
     lines.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; cardEl.appendChild(p); });
   }
@@ -158,34 +158,42 @@
     else if (!typing && e.key === 'Tab' && e.target === listEl) { e.preventDefault(); jumpGroup(e.shiftKey ? -1 : 1); }
   });
 
-  // ---------- Manette (Gamepad API) : mêmes boutons que dans BureauCache ----------
-  var prev = {}, repeatAt = {};
-  function padStep(now) {
-    var pads = navigator.getGamepads ? navigator.getGamepads() : [], pad = null, i;
-    for (i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { pad = pads[i]; break; }
-    if (pad) {
-      var b = function (n) { return pad.buttons[n] && pad.buttons[n].pressed; };
-      var ax = pad.axes[0] || 0, ay = pad.axes[1] || 0;
-      var now2 = { up: b(12) || ay < -0.5, down: b(13) || ay > 0.5, a: b(0), b: b(1), x: b(2), y: b(3), lb: b(4), rb: b(5) };
-      var press = function (k) { var fresh = now2[k] && !prev[k]; if (fresh) repeatAt[k] = now + 420; return fresh; };
-      var rep = function (k) { if (press(k)) return true; if (now2[k] && now >= repeatAt[k]) { repeatAt[k] = now + 110; return true; } return false; };
-      var used = false;
-      if (rep('down')) { move(1); used = true; }
-      if (rep('up')) { move(-1); used = true; }
-      if (press('a')) { var c = current(); if (c) open(c); used = true; }
-      if (press('b')) { searchEl.value = ''; render(); used = true; }
-      if (press('y')) { var f = current(); if (f) toggleFav(f); used = true; }
-      if (press('x')) { var m = current(); if (m) toast('Menu de « ' + m.name + ' » (non simulé)'); used = true; }
-      if (press('lb')) { jumpGroup(-1); used = true; }
-      if (press('rb')) { jumpGroup(1); used = true; }
-      prev = now2;
-      if (used) padEl.hidden = false;
-    }
-    requestAnimationFrame(padStep);
+  // ---------- Manette (Gamepad API) : boucle active uniquement lorsqu'une manette est connectée ----------
+  var prev = {}, repeatAt = {}, padRaf = 0;
+  function hasConnectedPad() {
+    var pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    for (var i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) return pads[i];
+    return null;
   }
+  function padStep(now) {
+    var pad = hasConnectedPad();
+    if (!pad) { padRaf = 0; return; }
+    var b = function (n) { return pad.buttons[n] && pad.buttons[n].pressed; };
+    var ax = pad.axes[0] || 0, ay = pad.axes[1] || 0;
+    var now2 = { up: b(12) || ay < -0.5, down: b(13) || ay > 0.5, a: b(0), b: b(1), x: b(2), y: b(3), lb: b(4), rb: b(5) };
+    var press = function (k) { var fresh = now2[k] && !prev[k]; if (fresh) repeatAt[k] = now + 420; return fresh; };
+    var rep = function (k) { if (press(k)) return true; if (now2[k] && now >= repeatAt[k]) { repeatAt[k] = now + 110; return true; } return false; };
+    var used = false;
+    if (rep('down')) { move(1); used = true; }
+    if (rep('up')) { move(-1); used = true; }
+    if (press('a')) { var c = current(); if (c) open(c); used = true; }
+    if (press('b')) { searchEl.value = ''; render(); used = true; }
+    if (press('y')) { var f = current(); if (f) toggleFav(f); used = true; }
+    if (press('x')) { var m = current(); if (m) toast('Menu de « ' + m.name + ' » (non simulé)'); used = true; }
+    if (press('lb')) { jumpGroup(-1); used = true; }
+    if (press('rb')) { jumpGroup(1); used = true; }
+    prev = now2;
+    if (used) padEl.hidden = false;
+    padRaf = requestAnimationFrame(padStep);
+  }
+  function startPadLoop() { if (!padRaf && hasConnectedPad()) padRaf = requestAnimationFrame(padStep); }
+  window.addEventListener('gamepadconnected', startPadLoop);
+  window.addEventListener('gamepaddisconnected', function () {
+    if (!hasConnectedPad() && padRaf) { cancelAnimationFrame(padRaf); padRaf = 0; padEl.hidden = true; }
+  });
   // Une vraie souris reprend la main : le bandeau disparaît, comme dans le programme
   document.addEventListener('mousemove', function () { padEl.hidden = true; });
-  requestAnimationFrame(padStep);
+  startPadLoop();
 
   render();
 })();

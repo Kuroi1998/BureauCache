@@ -3,14 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Lustr : un bureau Windows épuré avec interface façon macOS (Dock centré, barre supérieure, effet verre), panneau fluide, recherche universelle, jeux et outils rapides.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Lustr (anciennement BureauCache) : un bureau Windows 10/11 propre avec interface façon macOS (Dock centré, barre supérieure, verre dépoli), panneau fluide, lanceur universel, jeux Steam/Epic/Xbox et outils rapides. Gratuit et open source (MIT).">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c1017">
+<link rel="canonical" href="https://kuroi1998.github.io/BureauCache/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lustr">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Lustr · Ton bureau Windows façon macOS, toujours sous la main">
+<meta property="og:description" content="Range ton bureau Windows dans un panneau fluide en verre dépoli avec barre et Dock façon macOS, recherche universelle, jeux et outils rapides. Gratuit (MIT).">
+<meta property="og:url" content="https://kuroi1998.github.io/BureauCache/">
+<meta property="og:image" content="https://kuroi1998.github.io/BureauCache/og-lustr.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lustr · Bureau Windows propre &amp; interface façon macOS">
+<meta name="twitter:description" content="Panneau latéral fluide, Dock centré façon macOS, lanceur universel, jeux Steam/Epic/Xbox et outils rapides pour Windows 10/11.">
+<meta name="twitter:image" content="https://kuroi1998.github.io/BureauCache/og-lustr.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Lustr · Ton bureau Windows, repensé et toujours sous la main</title>
+<title>Lustr (BureauCache) · Bureau Windows propre &amp; interface façon macOS</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261220a">
+<link rel="stylesheet" href="site.css?v=20261220e">
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu</a>
 <div id="wrapper">
 
   <!-- Main -->
@@ -26,15 +41,23 @@
         </a>
         <div class="header-actions">
           <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
-          <a class="icon-btn" href="https://github.com/sponsors/Kuroi1998" title="Soutenir Lustr sur GitHub Sponsors" aria-label="Soutenir Lustr sur GitHub Sponsors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-          </a>
+          <a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
           <a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
         </div>
       </header>
 
       <!-- Banner -->
-      <section id="banner">
+      <section id="banner" itemscope itemtype="https://schema.org/SoftwareApplication">
+        <meta itemprop="name" content="Lustr">
+        <meta itemprop="alternateName" content="BureauCache">
+        <meta itemprop="applicationCategory" content="UtilitiesApplication">
+        <meta itemprop="operatingSystem" content="Windows 10, Windows 11">
+        <meta itemprop="softwareVersion" content="4.2">
+        <meta itemprop="license" content="https://opensource.org/licenses/MIT">
+        <span itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+          <meta itemprop="price" content="0">
+          <meta itemprop="priceCurrency" content="EUR">
+        </span>
         <div class="content">
           <header>
             <p class="kicker">Windows 10 / 11 · Gratuit · Licence MIT</p>
@@ -74,10 +97,10 @@
           </div>
           <div class="mac-desktop-area">
             <div class="mac-window-hint">
-              <div class="mac-window-card">
+              <div class="mac-window-card" aria-live="polite">
                 <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-                <h4>Bureau propre, zéro icône</h4>
-                <p>Barre façon macOS en haut ou Dock centré en bas, panneau latéral en verre flouté et vignettes DWM en direct — sans toucher à Explorer.</p>
+                <h4 id="mac-win-title">Bureau propre, zéro icône</h4>
+                <p id="mac-win-desc">Clique sur le Dock ou le panneau : barre façon macOS en haut ou Dock centré en bas, verre flouté et vignettes DWM — sans toucher à Explorer.</p>
               </div>
             </div>
             <div class="mac-sidepanel">
@@ -86,21 +109,21 @@
                 <span>14 élém.</span>
               </div>
               <div class="mac-sidepanel-search">🔍 Ctrl+K · C:\ · = · ?</div>
-              <div class="mac-sidepanel-row active"><span>📁 Projets</span><span>★</span></div>
-              <div class="mac-sidepanel-row"><span>🎮 Steam / Xbox</span><span>Jeux</span></div>
-              <div class="mac-sidepanel-row"><span>🎨 Pipette</span><span>#hex</span></div>
-              <div class="mac-sidepanel-row"><span>🔒 Locksmith</span><span>Outil</span></div>
+              <button type="button" class="mac-sidepanel-row active" aria-pressed="true" data-mac-title="Favoris & dossiers (Ctrl+1)" data-mac-desc="Tes dossiers favoris sont protégés du rangement automatique. Flèche droite parcourt le contenu sans ouvrir l'Explorateur."><span>📁 Projets</span><span>★</span></button>
+              <button type="button" class="mac-sidepanel-row" aria-pressed="false" data-mac-title="Jeux Steam, Epic & Xbox" data-mac-desc="Lus localement dans leurs manifestes, sans compte ni réseau. Pochettes Steam en cache et jeux récents classés en tête."><span>🎮 Steam / Xbox</span><span>Jeux</span></button>
+              <button type="button" class="mac-sidepanel-row" aria-pressed="false" data-mac-title="Pipette couleur & loupe" data-mac-desc="Un clic copie #RRGGBB, un clic droit copie rgb(r, g, b) sur un écran figé avec loupe autour du pointeur."><span>🎨 Pipette</span><span>#hex</span></button>
+              <button type="button" class="mac-sidepanel-row" aria-pressed="false" data-mac-title="Locksmith · Qui utilise ce fichier ?" data-mac-desc="Liste les programmes qui bloquent un fichier ou un dossier et permet de les fermer proprement sans droits administrateur."><span>🔒 Locksmith</span><span>Outil</span></button>
             </div>
           </div>
           <div class="mac-dock-wrap">
-            <div class="mac-dock">
-              <span class="dock-icon open" title="Démarrer centré">🚀</span>
-              <span class="dock-icon open" title="Explorateur">📁</span>
-              <span class="dock-icon" title="Navigateur">🌐</span>
-              <span class="dock-icon open" title="Jeux">🎮</span>
-              <span class="dock-sep"></span>
-              <span class="dock-icon" title="Paramètres rapides">🎛️</span>
-              <span class="dock-icon" title="Corbeille">🗑️</span>
+            <div class="mac-dock" role="toolbar" aria-label="Dock interactif de démonstration">
+              <button type="button" class="dock-icon open" aria-pressed="false" title="Démarrer centré" aria-label="Démarrer centré" data-mac-title="Menu Démarrer centré" data-mac-desc="Un menu Démarrer réagencé façon macOS / Windows 11 avec tuiles alignées, recherche instantanée et actions de session.">🚀</button>
+              <button type="button" class="dock-icon open" aria-pressed="false" title="Explorateur" aria-label="Explorateur" data-mac-title="Icônes de dossiers dynamiques" data-mac-desc="Chaque fenêtre de l'Explorateur affiche l'icône du dossier ouvert (Documents, Téléchargements, Ce PC) et suit tes onglets.">📁</button>
+              <button type="button" class="dock-icon" aria-pressed="false" title="Tableau de bord" aria-label="Tableau de bord" data-mac-title="Tableau de bord en direct" data-mac-desc="Surveille processeur, mémoire, réseau, disques et espace récupérable en temps réel, en pause dès que la fenêtre est réduite.">📊</button>
+              <button type="button" class="dock-icon open" aria-pressed="false" title="Jeux" aria-label="Jeux" data-mac-title="Pilotage à la manette Xbox" data-mac-desc="Navigue depuis le canapé (A Ouvre, B Fermer, X Menu, Y Favori, LB/RB Groupe) avec bandeau d'aide contextuel.">🎮</button>
+              <span class="dock-sep" aria-hidden="true"></span>
+              <button type="button" class="dock-icon" aria-pressed="false" title="Paramètres rapides" aria-label="Paramètres rapides" data-mac-title="Paramètres rapides & sortie audio" data-mac-desc="Wi-Fi, Bluetooth, mode avion, luminosité, volume à la molette et changement de sortie audio en un clic (casque, enceintes).">🎛️</button>
+              <button type="button" class="dock-icon" aria-pressed="false" title="Nettoyage" aria-label="Nettoyage" data-mac-title="Nettoyage sûr (Corbeille & Exclusions)" data-mac-desc="Analyse et nettoie les caches temporaires en passant par la Corbeille par défaut, avec délai de 24 h et exclusions réglables.">🗑️</button>
             </div>
           </div>
         </div>
@@ -211,7 +234,7 @@
                 </div>
               </div>
 
-              <input class="demo-search" id="demo-search" type="search" placeholder="Chercher, C:\, =12*7, 5 km en miles, >veille, kill…" autocomplete="off" aria-label="Rechercher dans le simulateur">
+              <input class="demo-search" id="demo-search" type="search" maxlength="120" placeholder="Chercher, C:\, =12*7, 5 km en miles, >veille, kill…" autocomplete="off" aria-label="Rechercher dans le simulateur">
 
               <div class="demo-chips">
                 <button class="demo-chip" type="button" data-q="5 km en miles">5 km en miles</button>
@@ -286,8 +309,8 @@
               <div class="mini-ui-bar"><span>🔒 Locksmith · Fermer / Arrêter</span><span class="mini-ui-tag">Fichiers</span></div>
               <div class="mini-ui-bar"><span>📌 Win+Ctrl+T · ☕ Éveil</span><span class="mini-ui-tag">Outils</span></div>
             </div>
-            <h3>Outils inspirés de PowerToys</h3>
-            <p>Pipette couleur, Locksmith pour débloquer un fichier, Modèles « Nouveau », Éveil sans veille, Premier plan et collage intelligent depuis l'historique.</p>
+            <h3>Outils, Tableau de bord &amp; Nettoyage</h3>
+            <p>Pipette couleur, Locksmith, Modèles « Nouveau », Éveil, Premier plan, Tableau de bord (CPU, mémoire, réseau, disques) et nettoyage sûr par Corbeille.</p>
             <ul class="actions">
               <li><a href="guide.html#outils" class="button small">Découvrir les outils</a></li>
             </ul>
@@ -341,12 +364,12 @@
           <div class="carte">
             <h3>En cours et connus</h3>
             <ul class="liste" id="ouverts"></ul>
-            <p style="margin-top:1rem;margin-bottom:0;"><a href="problemes.html" class="button small">Tout voir et filtrer</a></p>
+            <p class="mt-1 mb-0"><a href="problemes.html" class="button small">Tout voir et filtrer</a></p>
           </div>
           <div class="carte">
             <h3>Idées retenues</h3>
             <ul class="liste" id="idees"></ul>
-            <ul class="actions" style="margin-top:1rem;">
+            <ul class="actions mt-1">
               <li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml" class="button small primary">Signaler un bug</a></li>
               <li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml" class="button small">Proposer une idée</a></li>
             </ul>
@@ -366,7 +389,7 @@
 
       <section id="search" class="alt">
         <form id="sidebar-search-form">
-          <input type="search" id="sidebar-query" placeholder="Aller dans le guide (ex. raccourcis, dock)…" autocomplete="off" aria-label="Rechercher dans le site">
+          <input type="search" id="sidebar-query" maxlength="100" placeholder="Aller dans le guide (ex. raccourcis, dock)…" autocomplete="off" aria-label="Rechercher dans le site">
         </form>
       </section>
 
@@ -379,7 +402,7 @@
           <li><a href="#macos">Interface macOS</a></li>
           <li><a href="#simulateur">Simulateur en direct</a></li>
           <li>
-            <span class="opener">Fonctionnalités</span>
+            <button type="button" class="opener" aria-expanded="false">Fonctionnalités</button>
             <ul>
               <li><a href="#fonctionnalites">Tour d'horizon</a></li>
               <li><a href="guide.html#barre">Barre &amp; Dock macOS</a></li>
@@ -389,7 +412,7 @@
           </li>
           <li><a href="demo.html">Démo interactive</a></li>
           <li>
-            <span class="opener">Documentation</span>
+            <button type="button" class="opener" aria-expanded="false">Documentation</button>
             <ul>
               <li><a href="guide.html">Guide complet</a></li>
               <li><a href="guide.html#raccourcis">Raccourcis clavier</a></li>
@@ -397,6 +420,7 @@
             </ul>
           </li>
           <li><a href="problemes.html">Problèmes connus</a></li>
+          <li><a href="compte.html">Mon compte</a></li>
         </ul>
       </nav>
 
@@ -418,7 +442,7 @@
             <p>Pilotage complet à la manette avec bandeau d'aide et suivi d'ouverture des éléments.</p>
           </article>
         </div>
-        <ul class="actions" style="margin-top:1rem;">
+        <ul class="actions mt-1">
           <li><a href="guide.html" class="button small">Lire le guide</a></li>
         </ul>
       </section>
@@ -459,7 +483,7 @@
 
 </div>
 
-<script src="theme.js?v=20261220a"></script>
-<script src="site.js?v=20261220a"></script>
+<script src="theme.js?v=20261220e"></script>
+<script src="site.js?v=20261220e"></script>
 </body>
 </html>

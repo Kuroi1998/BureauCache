@@ -9,44 +9,183 @@
   function el(id) { return document.getElementById(id); }
   function texte(v, max) { v = String(v == null ? "" : v); return max && v.length > max ? v.slice(0, max) + "…" : v; }
 
-  // ---------- Sidebar Editorial (toggle, sous-menus, recherche rapide) ----------
+  // ---------- Sidebar Editorial (toggle, backdrop mobile, Échap, sous-menus, recherche rapide) ----------
   var sidebar = el("sidebar");
   var toggleBtn = el("sidebar-toggle");
+  var backdrop = null;
   if (sidebar && toggleBtn) {
-    if (window.innerWidth <= 920) {
-      sidebar.classList.add("inactive");
-      document.body.classList.add("sidebar-closed");
-      toggleBtn.setAttribute("aria-expanded", "false");
+    backdrop = document.createElement("div");
+    backdrop.className = "sidebar-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.appendChild(backdrop);
+
+    function estMobile() { return window.innerWidth <= 920; }
+
+    function setSidebarOpen(open) {
+      sidebar.classList.toggle("inactive", !open);
+      document.body.classList.toggle("sidebar-closed", !open);
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (backdrop) backdrop.classList.toggle("visible", open && estMobile());
     }
+
+    setSidebarOpen(!estMobile());
+
     toggleBtn.addEventListener("click", function () {
-      var inactive = sidebar.classList.toggle("inactive");
-      document.body.classList.toggle("sidebar-closed", inactive);
-      toggleBtn.setAttribute("aria-expanded", inactive ? "false" : "true");
+      setSidebarOpen(sidebar.classList.contains("inactive"));
+    });
+
+    backdrop.addEventListener("click", function () {
+      setSidebarOpen(false);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && estMobile() && !sidebar.classList.contains("inactive")) {
+        setSidebarOpen(false);
+        toggleBtn.focus();
+      }
+    });
+
+    Array.prototype.slice.call(sidebar.querySelectorAll("a[href]")).forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (estMobile()) setSidebarOpen(false);
+      });
+    });
+
+    var etaitMobile = estMobile();
+    window.addEventListener("resize", function () {
+      var maintenantMobile = estMobile();
+      if (maintenantMobile && !etaitMobile) setSidebarOpen(false);
+      else if (!maintenantMobile && etaitMobile) setSidebarOpen(true);
+      else if (backdrop) backdrop.classList.toggle("visible", !sidebar.classList.contains("inactive") && maintenantMobile);
+      etaitMobile = maintenantMobile;
     });
   }
 
-  Array.prototype.slice.call(document.querySelectorAll("#menu span.opener")).forEach(function (op) {
+  // ---------- Bouton Retour en haut ----------
+  var backTop = document.createElement("button");
+  backTop.type = "button";
+  backTop.className = "back-top";
+  backTop.textContent = "↑";
+  backTop.setAttribute("aria-label", "Revenir en haut de la page");
+  backTop.title = "Haut de page";
+  backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.body.appendChild(backTop);
+  window.addEventListener("scroll", function () {
+    backTop.classList.toggle("visible", window.scrollY > 450);
+  }, { passive: true });
+
+  // ---------- Scroll-spy léger pour les ancres du menu ----------
+  var menuAnchorLinks = Array.prototype.slice.call(document.querySelectorAll('#menu a[href^="#"]'));
+  if (menuAnchorLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    var targets = [];
+    menuAnchorLinks.forEach(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      var sec = el(id);
+      if (sec) { byId[id] = a; targets.push(sec); }
+    });
+    if (targets.length) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          menuAnchorLinks.forEach(function (l) { l.removeAttribute("aria-current"); });
+          var link = byId[entry.target.id];
+          if (link) link.setAttribute("aria-current", "location");
+        });
+      }, { rootMargin: "-25% 0px -60% 0px" });
+      targets.forEach(function (t) { obs.observe(t); });
+    }
+  }
+
+  // ---------- Maquette macOS interactive dans la bannière ----------
+  var macTitle = el("mac-win-title");
+  var macDesc = el("mac-win-desc");
+  if (macTitle && macDesc) {
+    var macButtons = Array.prototype.slice.call(document.querySelectorAll("[data-mac-title]"));
+    macButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        macTitle.textContent = btn.getAttribute("data-mac-title") || "";
+        macDesc.textContent = btn.getAttribute("data-mac-desc") || "";
+        macButtons.forEach(function (b) {
+          b.classList.remove("active");
+          b.classList.remove("selected");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add(btn.classList.contains("dock-icon") ? "selected" : "active");
+        btn.setAttribute("aria-pressed", "true");
+      });
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("#menu .opener")).forEach(function (op) {
+    op.setAttribute("aria-expanded", op.classList.contains("active") ? "true" : "false");
     op.addEventListener("click", function () {
-      op.classList.toggle("active");
+      var on = op.classList.toggle("active");
+      op.setAttribute("aria-expanded", on ? "true" : "false");
     });
   });
+
+  function sansAccent(s) {
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
 
   var sideForm = el("sidebar-search-form");
   var sideInput = el("sidebar-query");
   if (sideForm && sideInput) {
     sideForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var q = sideInput.value.trim().toLowerCase();
+      var q = sansAccent(sideInput.value);
       if (!q) return;
-      if (q.indexOf("mac") >= 0 || q.indexOf("dock") >= 0 || q.indexOf("barre") >= 0) location.href = "guide.html#barre";
-      else if (q.indexOf("raccourci") >= 0 || q.indexOf("ctrl") >= 0 || q.indexOf("manette") >= 0) location.href = "guide.html#raccourcis";
-      else if (q.indexOf("jeu") >= 0 || q.indexOf("chemin") >= 0 || q.indexOf("kill") >= 0 || q.indexOf("cherch") >= 0) location.href = "guide.html#recherche";
-      else if (q.indexOf("outil") >= 0 || q.indexOf("pipette") >= 0 || q.indexOf("locksmith") >= 0) location.href = "guide.html#outils";
-      else if (q.indexOf("bug") >= 0 || q.indexOf("probl") >= 0) location.href = "problemes.html";
-      else if (q.indexOf("demo") >= 0 || q.indexOf("démo") >= 0) location.href = "demo.html";
+      if (/mac|dock|barre|audio|son|zone|demarrer/.test(q)) location.href = "guide.html#barre";
+      else if (/raccourci|ctrl|manette|xbox|clavier|touche/.test(q)) location.href = "guide.html#raccourcis";
+      else if (/jeu|steam|epic|chemin|kill|cherch|calcul|convert|alias/.test(q)) location.href = "guide.html#recherche";
+      else if (/outil|pipette|locksmith|eveil|modele|presse|papier|nettoy|meteo/.test(q)) location.href = "guide.html#outils";
+      else if (/rang|archive|tri|favori|organis/.test(q)) location.href = "guide.html#organisation";
+      else if (/apparen|theme|opacit|icone|police|langue|verre|flou/.test(q)) location.href = "guide.html#personnalisation";
+      else if (/faq|secur|signat|explorer|admin|maj/.test(q)) location.href = "guide.html#faq";
+      else if (/bug|probl|corrig|fiche/.test(q)) location.href = "problemes.html";
+      else if (/demo|essayer|simul/.test(q)) location.href = "demo.html";
+      else if (/compte|connex|don|achat|sponsor|supporter|licence|profil/.test(q)) location.href = "compte.html";
       else location.href = "guide.html";
     });
   }
+
+  // ---------- Badge utilisateur connecté dans l'en-tête (synchronisé entre onglets) ----------
+  var headerAcc = el("header-account");
+  function syncHeaderAccount() {
+    if (!headerAcc) return;
+    try {
+      var rawAcc = localStorage.getItem("lustr_account_v1");
+      var acc = rawAcc ? JSON.parse(rawAcc) : null;
+      if (acc && typeof acc === "object" && !Array.isArray(acc) && typeof acc.name === "string" && acc.name.trim()) {
+        headerAcc.textContent = texte(acc.name.replace(/[\u0000-\u001f\u007f]/g, "").trim(), 22);
+        headerAcc.classList.add("connected");
+      } else {
+        headerAcc.textContent = "Mon compte";
+        headerAcc.classList.remove("connected");
+      }
+    } catch (e) {
+      headerAcc.textContent = "Mon compte";
+      headerAcc.classList.remove("connected");
+    }
+  }
+  syncHeaderAccount();
+  window.addEventListener("storage", function (e) {
+    if (e.key === "lustr_account_v1") syncHeaderAccount();
+  });
+
+  // ---------- Raccourci Ctrl+K global vers la recherche de la page ----------
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      var cible = el("demo-search") || el("f-texte") || el("sidebar-query");
+      if (!cible) return;
+      e.preventDefault();
+      cible.focus();
+      if (cible.select) cible.select();
+    }
+  });
 
   // ---------- Suivi problemes.json & API GitHub ----------
   function span(t, classe) {
@@ -315,6 +454,20 @@
         btn.setAttribute("aria-selected", "true");
         renderSpotlight(entry.k, entry.title, entry.desc, entry.facts);
       });
+      btn.addEventListener("keydown", function (e) {
+        var all = Array.prototype.slice.call(listWrap.querySelectorAll(".demo-item"));
+        var pos = all.indexOf(btn);
+        var next = null;
+        if (e.key === "ArrowDown") next = all[(pos + 1) % all.length];
+        else if (e.key === "ArrowUp") next = all[(pos - 1 + all.length) % all.length];
+        else if (e.key === "Home") next = all[0];
+        else if (e.key === "End") next = all[all.length - 1];
+        if (next) {
+          e.preventDefault();
+          next.click();
+          next.focus();
+        }
+      });
       listWrap.appendChild(btn);
     });
     if (entries.length) {
@@ -323,7 +476,7 @@
   }
 
   function updateSearch() {
-    var raw = searchInput.value.trim();
+    var raw = searchInput.value.trim().slice(0, 120);
     if (!raw) {
       renderEntries(ITEMS);
       return;

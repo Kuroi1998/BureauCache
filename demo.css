@@ -1,14 +1,17 @@
 /* Mêmes couleurs que le site (site.css) : sombre par défaut, clair avec data-theme="light" posé par theme.js */
-:root { color-scheme: dark; --bg:#07090f; --panel:#0c0f19; --card:#101626; --fg:#eef1f8; --dim:#8d95aa; --edge:rgba(255,255,255,.14); --accent:#7aceff; --on-accent:#06202e; --sel:rgba(86,130,255,.22); --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; --mono:"Cascadia Code",Consolas,ui-monospace,monospace; }
-:root[data-theme="light"] { color-scheme: light; --bg:#f3f6fc; --panel:#ffffff; --card:#f1f5fd; --fg:#0f172a; --dim:#526075; --edge:rgba(15,23,42,.16); --accent:#2563eb; --on-accent:#fff; --sel:rgba(37,99,235,.12); }
+:root { color-scheme: dark; --bg:#0c1017; --panel:#131923; --card:#171f2b; --fg:#eef2f7; --dim:#9aa7b8; --edge:rgba(148,163,184,.18); --accent:#38bdf8; --on-accent:#06131f; --sel:rgba(56,189,248,.16); --font:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; --mono:"Cascadia Code",Consolas,ui-monospace,monospace; }
+:root[data-theme="light"] { color-scheme: light; --bg:#ffffff; --panel:#f8fafc; --card:#f1f5f9; --fg:#1e2428; --dim:#64748b; --edge:rgba(15,23,42,.14); --accent:#0284c7; --on-accent:#ffffff; --sel:rgba(2,132,199,.12); }
 html.theme-instant *, html.theme-instant *::before, html.theme-instant *::after { transition:none !important; }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 var(--font); }
-.bar { display:flex; gap:18px; align-items:center; padding:14px 22px; border-bottom:1px solid var(--edge); }
-.bar h1 { margin:0; font-size:18px; font-weight:600; flex:1; }
+.bar { display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:14px 22px; border-bottom:3px solid var(--accent); background:var(--panel); }
+.bar h1 { margin:0; font-size:18px; font-weight:700; flex:1; min-width:160px; }
+.bar-links { display:flex; gap:12px; font-size:13px; }
+.bar-links a { color:var(--dim); text-decoration:none; font-weight:600; }
+.bar-links a:hover { color:var(--accent); }
 .theme-btn { background:var(--card); color:var(--fg); border:1px solid var(--edge); border-radius:999px; padding:6px 14px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
 .theme-btn:hover, .theme-btn:focus-visible { border-color:var(--accent); }
-.back { color:var(--accent); text-decoration:none; }
+.back { display:inline-flex; align-items:center; gap:8px; color:var(--accent); text-decoration:none; font-weight:700; }
 .back:hover { text-decoration:underline; }
 .stage { max-width:960px; margin:0 auto; padding:22px; }
 .intro { color:var(--dim); max-width:70ch; margin:0 0 18px; }
