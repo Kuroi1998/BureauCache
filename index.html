@@ -22,7 +22,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Lustr (BureauCache) · Bureau Windows propre &amp; interface façon macOS</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261220k">
+<link rel="stylesheet" href="site.css?v=20261220l">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -370,162 +370,6 @@
         </div>
       </section>
 
-      <!-- Comparatif & Sécurité -->
-      <section id="comparatif">
-        <header class="major">
-          <p class="kicker">Architecture &amp; Garanties</p>
-          <h2>Pourquoi choisir Lustr ?</h2>
-        </header>
-        <div class="tableau-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Critère</th>
-                <th>Lustr (4.2)</th>
-                <th>Bureau Windows seul</th>
-                <th>Outils avec hooks Explorer</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Modification d'Explorer / DLL</strong></td>
-                <td class="compare-ok">Jamais (100 % réversible)</td>
-                <td>—</td>
-                <td class="compare-no">Injection / risque après maj Windows</td>
-              </tr>
-              <tr>
-                <td><strong>Droits administrateur</strong></td>
-                <td class="compare-ok">Aucun requis (profil)</td>
-                <td>—</td>
-                <td class="compare-no">Souvent requis (HKLM / services)</td>
-              </tr>
-              <tr>
-                <td><strong>Interface façon macOS &amp; Dock</strong></td>
-                <td class="compare-ok">Incluse (4 bords, verre, DWM)</td>
-                <td class="compare-no">Non</td>
-                <td>Partiel / payant</td>
-              </tr>
-              <tr>
-                <td><strong>Jeux Steam, Epic &amp; Xbox</strong></td>
-                <td class="compare-ok">Locaux, sans compte ni réseau</td>
-                <td class="compare-no">Lanceurs séparés</td>
-                <td class="compare-no">Souvent avec compte / plugins</td>
-              </tr>
-              <tr>
-                <td><strong>Outils (Pipette, Locksmith, Éveil, Nettoyage)</strong></td>
-                <td class="compare-ok">Tous intégrés, sans plugin</td>
-                <td class="compare-no">Applications externes</td>
-                <td class="compare-no">Modules séparés</td>
-              </tr>
-              <tr>
-                <td><strong>Mises à jour &amp; sécurité</strong></td>
-                <td class="compare-ok">SHA-256 + RSA-3072 + essai 10 s</td>
-                <td>Windows Update</td>
-                <td class="compare-no">Variable</td>
-              </tr>
-              <tr>
-                <td><strong>Modèle &amp; licence</strong></td>
-                <td class="compare-ok">Gratuit · Open source (MIT)</td>
-                <td>Propriétaire</td>
-                <td class="compare-no">Souvent abonnement / fermé</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Avancement & Niveau technologique -->
-      <section id="avancement">
-        <header class="major">
-          <p class="kicker">Maturité &amp; Ingénierie</p>
-          <h2>Avancement &amp; niveau technologique</h2>
-        </header>
-        <p class="aide">Évaluation transparente de la maturité actuelle de Lustr (version 4.2 publiée et réécriture native Rust en cours).</p>
-
-        <div class="tech-summary">
-          <div class="tech-kpi">
-            <span class="tech-kpi-val sky">89 %</span>
-            <span class="tech-kpi-label">Avancement technologique global</span>
-          </div>
-          <div class="tech-kpi">
-            <span class="tech-kpi-val">Niv. 4 / 5</span>
-            <span class="tech-kpi-label">Maturité : Production &amp; Durci</span>
-          </div>
-          <div class="tech-kpi">
-            <span class="tech-kpi-val">Rust natif</span>
-            <span class="tech-kpi-label">Prochaine génération · 0 dépendance</span>
-          </div>
-        </div>
-
-        <div class="tech-list">
-          <div class="tech-item">
-            <div class="tech-head">
-              <span class="tech-name">Interface macOS, Dock centré &amp; Effet verre</span>
-              <span class="tech-pct">95 %</span>
-            </div>
-            <div class="tech-track" role="progressbar" aria-label="Interface macOS et effet verre" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
-              <div class="tech-fill p-95"></div>
-            </div>
-            <div class="tech-sub"><span>4 bords, vignettes DWM, zone ^ 4 col., audio 1 clic</span><span class="badge ok">Production</span></div>
-          </div>
-
-          <div class="tech-item">
-            <div class="tech-head">
-              <span class="tech-name">Sécurité, Signatures &amp; Récupération</span>
-              <span class="tech-pct">94 %</span>
-            </div>
-            <div class="tech-track" role="progressbar" aria-label="Sécurité et signatures" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
-              <div class="tech-fill p-94"></div>
-            </div>
-            <div class="tech-sub"><span>SHA-256 + RSA-3072, essai 10 s, Watchdog, NTFS FileId</span><span class="badge ok">Durci</span></div>
-          </div>
-
-          <div class="tech-item">
-            <div class="tech-head">
-              <span class="tech-name">Recherche universelle, Jeux &amp; Chemins</span>
-              <span class="tech-pct">92 %</span>
-            </div>
-            <div class="tech-track" role="progressbar" aria-label="Recherche universelle et jeux" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
-              <div class="tech-fill p-92"></div>
-            </div>
-            <div class="tech-sub"><span>Steam/Epic/Xbox locaux, C:\, Ctrl+K, conversions, kill</span><span class="badge ok">Avancé</span></div>
-          </div>
-
-          <div class="tech-item">
-            <div class="tech-head">
-              <span class="tech-name">Accessibilité, Langues &amp; Manette Xbox</span>
-              <span class="tech-pct">91 %</span>
-            </div>
-            <div class="tech-track" role="progressbar" aria-label="Accessibilité et manette" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100">
-              <div class="tech-fill p-91"></div>
-            </div>
-            <div class="tech-sub"><span>Contraste 7:1 garanti, Narrateur/NVDA, FR/EN/ES, PadHints</span><span class="badge ok">Avancé</span></div>
-          </div>
-
-          <div class="tech-item">
-            <div class="tech-head">
-              <span class="tech-name">Outils, Tableau de bord &amp; Nettoyage sûr</span>
-              <span class="tech-pct">90 %</span>
-            </div>
-            <div class="tech-track" role="progressbar" aria-label="Outils et tableau de bord" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
-              <div class="tech-fill p-90"></div>
-            </div>
-            <div class="tech-sub"><span>Pipette, Locksmith, Modèles, Éveil, CPU/RAM/Disques</span><span class="badge ok">Avancé</span></div>
-          </div>
-
-          <div class="tech-item">
-            <div class="tech-head">
-              <span class="tech-name">Moteur natif Rust &amp; Certificat Authenticode</span>
-              <span class="tech-pct">74 %</span>
-            </div>
-            <div class="tech-track" role="progressbar" aria-label="Transition Rust et Authenticode" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100">
-              <div class="tech-fill p-74"></div>
-            </div>
-            <div class="tech-sub"><span>Exécutable natif Rust 0.1.0 &amp; signature éditeur OV</span><span class="badge moyen">En cours</span></div>
-          </div>
-        </div>
-      </section>
-
       <!-- FAQ rapide -->
       <section id="faq-accueil">
         <header class="major">
@@ -586,6 +430,7 @@
             <h3>Idées retenues</h3>
             <ul class="liste" id="idees"></ul>
             <ul class="actions mt-1">
+              <li><a href="roadmap.html" class="button small">Voir la Roadmap (89 %)</a></li>
               <li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml" class="button small primary">Signaler un bug</a></li>
               <li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml" class="button small">Proposer une idée</a></li>
             </ul>
@@ -618,9 +463,8 @@
           <li><a href="#macos">Interface macOS</a></li>
           <li><a href="#simulateur">Simulateur en direct</a></li>
           <li><a href="#demarrer">Démarrer en 3 étapes</a></li>
-          <li><a href="#comparatif">Comparatif &amp; sécurité</a></li>
-          <li><a href="#avancement">Niveau technologique</a></li>
           <li><a href="#faq-accueil">Questions fréquentes</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
           <li>
             <button type="button" class="opener" aria-expanded="false">Fonctionnalités</button>
             <ul>
@@ -703,8 +547,8 @@
 
 </div>
 
-<script src="theme.js?v=20261220k"></script>
-<script src="site.js?v=20261220k"></script>
-<script src="bridge.js?v=20261220k"></script>
+<script src="theme.js?v=20261220l"></script>
+<script src="site.js?v=20261220l"></script>
+<script src="bridge.js?v=20261220l"></script>
 </body>
 </html>

@@ -182,6 +182,7 @@
       else if (/faq|secur|signat|explorer|admin|maj/.test(q)) location.href = "guide.html#faq";
       else if (/bug|probl|corrig|fiche/.test(q)) location.href = "problemes.html";
       else if (/demo|essayer|simul/.test(q)) location.href = "demo.html";
+      else if (/road|avanc|niveau|rust|etape|futur|compar/.test(q)) location.href = "roadmap.html";
       else if (/compte|connex|don|achat|sponsor|supporter|licence|profil/.test(q)) location.href = "compte.html";
       else location.href = "guide.html";
     });

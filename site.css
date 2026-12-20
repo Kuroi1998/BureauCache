@@ -1963,6 +1963,27 @@ tr:last-child td { border-bottom: 0; }
   color: var(--muted);
 }
 
+/* ---------- Roadmap ---------- */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.roadmap-col.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+}
+
+.roadmap-head {
+  margin-bottom: 0.85rem;
+}
+
+.roadmap-head h3 {
+  margin-top: 0.55rem;
+  margin-bottom: 0;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
@@ -1993,7 +2014,7 @@ tr:last-child td { border-bottom: 0; }
   .demo-desktop { grid-template-columns: 1fr; }
   .demo-stage { border-right: 0; border-bottom: 1px solid var(--line); }
   .features { grid-template-columns: 1fr; }
-  .grille-2, .grille-3, .compteurs, .steps-grid, .tech-summary, .tech-list { grid-template-columns: 1fr; }
+  .grille-2, .grille-3, .compteurs, .steps-grid, .tech-summary, .tech-list, .roadmap-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {

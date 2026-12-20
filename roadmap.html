@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Feuille de route (Roadmap) et niveau technologique de Lustr : fonctionnalités livrées (v4.2), transition moteur natif Rust, pont PC, Pack Supporter et idées retenues.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c1017">
+<link rel="canonical" href="https://kuroi1998.github.io/BureauCache/roadmap.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lustr">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Lustr · Roadmap &amp; niveau technologique">
+<meta property="og:description" content="Suis l'avancement technologique de Lustr (89 %, Niv. 4/5) : interface macOS, transition Rust native, signature Authenticode et prochaines étapes.">
+<meta property="og:url" content="https://kuroi1998.github.io/BureauCache/roadmap.html">
+<meta property="og:image" content="https://kuroi1998.github.io/BureauCache/og-lustr.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com http://127.0.0.1:47291; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Lustr · Roadmap &amp; niveau technologique</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=20261220l">
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div id="wrapper">
+
+  <div id="main">
+    <div class="inner">
+
+      <header id="header">
+        <a href="index.html" class="logo">
+          <img src="icone.svg" alt="" width="28" height="28">
+          <span><strong>Lustr</strong> · Roadmap</span>
+          <span class="pill-version">4.2</span>
+        </a>
+        <div class="header-actions">
+          <a class="bridge-pill" id="bridge-pill" href="compte.html#pont-local">App PC hors ligne</a>
+          <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
+          <a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
+          <a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
+        </div>
+      </header>
+
+      <!-- Avancement & Niveau technologique -->
+      <section id="avancement">
+        <header class="major">
+          <p class="kicker">Maturité &amp; Ingénierie</p>
+          <h1>Roadmap &amp; <span class="sky">niveau technologique</span></h1>
+        </header>
+        <p class="lead">Évaluation transparente de l'état actuel de Lustr (version 4.2 en production et transition vers le moteur natif Rust) ainsi que les étapes à venir.</p>
+
+        <div class="tech-summary">
+          <div class="tech-kpi">
+            <span class="tech-kpi-val sky">89 %</span>
+            <span class="tech-kpi-label">Avancement technologique global</span>
+          </div>
+          <div class="tech-kpi">
+            <span class="tech-kpi-val">Niv. 4 / 5</span>
+            <span class="tech-kpi-label">Maturité : Production &amp; Durci</span>
+          </div>
+          <div class="tech-kpi">
+            <span class="tech-kpi-val">Rust natif</span>
+            <span class="tech-kpi-label">Prochaine génération · 0 dépendance</span>
+          </div>
+        </div>
+
+        <div class="tech-list">
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Interface macOS, Dock centré &amp; Effet verre</span>
+              <span class="tech-pct">95 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Interface macOS et effet verre" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-95"></div>
+            </div>
+            <div class="tech-sub"><span>4 bords, vignettes DWM, zone ^ 4 col., audio 1 clic</span><span class="badge ok">Production</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Sécurité, Signatures &amp; Récupération</span>
+              <span class="tech-pct">94 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Sécurité et signatures" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-94"></div>
+            </div>
+            <div class="tech-sub"><span>SHA-256 + RSA-3072, essai 10 s, Watchdog, NTFS FileId</span><span class="badge ok">Durci</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Recherche universelle, Jeux &amp; Chemins</span>
+              <span class="tech-pct">92 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Recherche universelle et jeux" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-92"></div>
+            </div>
+            <div class="tech-sub"><span>Steam/Epic/Xbox locaux, C:\, Ctrl+K, conversions, kill</span><span class="badge ok">Avancé</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Accessibilité, Langues &amp; Manette Xbox</span>
+              <span class="tech-pct">91 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Accessibilité et manette" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-91"></div>
+            </div>
+            <div class="tech-sub"><span>Contraste 7:1 garanti, Narrateur/NVDA, FR/EN/ES, PadHints</span><span class="badge ok">Avancé</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Outils, Tableau de bord &amp; Nettoyage sûr</span>
+              <span class="tech-pct">90 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Outils et tableau de bord" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-90"></div>
+            </div>
+            <div class="tech-sub"><span>Pipette, Locksmith, Modèles, Éveil, CPU/RAM/Disques</span><span class="badge ok">Avancé</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Moteur natif Rust &amp; Certificat Authenticode</span>
+              <span class="tech-pct">74 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Transition Rust et Authenticode" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-74"></div>
+            </div>
+            <div class="tech-sub"><span>Exécutable natif Rust 0.1.0 &amp; signature éditeur OV</span><span class="badge moyen">En cours</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feuille de route par étapes -->
+      <section id="etapes">
+        <header class="major">
+          <p class="kicker">Feuille de route</p>
+          <h2>Les grandes étapes de Lustr</h2>
+        </header>
+
+        <div class="roadmap-grid">
+          <article class="carte roadmap-col">
+            <div class="roadmap-head">
+              <span class="badge ok">Livré · v4.0 → v4.2</span>
+              <h3>Socle &amp; Interface macOS</h3>
+            </div>
+            <ul>
+              <li>Barre des tâches sur les 4 bords, icônes centrées façon Dock et Menu Démarrer centré.</li>
+              <li>Panneau verre dépoli, bouton flottant, recherche directe (<code>Ctrl+Alt+Espace</code> / <code>Ctrl+K</code>).</li>
+              <li>Jeux locaux Steam, Epic et Xbox, navigation par chemin (<code>C:\</code>, <code>~\</code>), <code>kill</code> sécurisé.</li>
+              <li>Outils intégrés : Pipette, Locksmith, Modèles « Nouveau », Éveil, <code>Win+Ctrl+T</code>, sortie audio en 1 clic.</li>
+              <li>Pilotage complet à la manette Xbox (<code>PadHints</code>) et carte de détails 450 ms.</li>
+            </ul>
+          </article>
+
+          <article class="carte roadmap-col active">
+            <div class="roadmap-head">
+              <span class="badge moyen">En cours · Rust 0.1.0</span>
+              <h3>Moteur natif &amp; Tableau de bord</h3>
+            </div>
+            <ul>
+              <li>Réécriture complète en <strong>Rust natif</strong> (un seul exécutable rapide sans runtime externe).</li>
+              <li><strong>Tableau de bord en direct</strong> : CPU, mémoire, débits réseau, disques et place récupérable.</li>
+              <li><strong>Nettoyage repensé</strong> : passage par la Corbeille par défaut, protection 24 h, exclusions et journaux.</li>
+              <li><strong>Gestion des icônes en arrière-plan</strong> directement intégrée dans Lustr.</li>
+              <li><strong>Pont local Site ↔ Lustr PC</strong> (<code>127.0.0.1:47291</code>) et préparation signature <strong>Authenticode OV</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="carte roadmap-col">
+            <div class="roadmap-head">
+              <span class="badge leger">Prochainement</span>
+              <h3>Écosystème &amp; Pack Supporter</h3>
+            </div>
+            <ul>
+              <li>Première publication officielle de la branche <strong>Rust</strong> signée (avec mise à jour fluide depuis la 4.2).</li>
+              <li><strong>Pack « Supporter » (D-039)</strong> : achat unique optionnel (thèmes exclusifs, jeux d'icônes, extras de confort) avec clé vérifiée hors ligne RSA.</li>
+              <li>Profils visuels prêts à l'emploi (préréglages macOS clair/sombre, minimaliste, gaming).</li>
+              <li>Synchronisation des préférences de thème et d'état entre le site et Lustr PC.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Comparatif -->
+      <section id="comparatif">
+        <header class="major">
+          <p class="kicker">Architecture &amp; Garanties</p>
+          <h2>Pourquoi choisir Lustr ?</h2>
+        </header>
+        <div class="tableau-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Critère</th>
+                <th>Lustr (4.2 / Rust)</th>
+                <th>Bureau Windows seul</th>
+                <th>Outils avec hooks Explorer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Modification d'Explorer / DLL</strong></td>
+                <td class="compare-ok">Jamais (100 % réversible)</td>
+                <td>—</td>
+                <td class="compare-no">Injection / risque après maj Windows</td>
+              </tr>
+              <tr>
+                <td><strong>Droits administrateur</strong></td>
+                <td class="compare-ok">Aucun requis (profil)</td>
+                <td>—</td>
+                <td class="compare-no">Souvent requis (HKLM / services)</td>
+              </tr>
+              <tr>
+                <td><strong>Interface façon macOS &amp; Dock</strong></td>
+                <td class="compare-ok">Incluse (4 bords, verre, DWM)</td>
+                <td class="compare-no">Non</td>
+                <td>Partiel / payant</td>
+              </tr>
+              <tr>
+                <td><strong>Jeux Steam, Epic &amp; Xbox</strong></td>
+                <td class="compare-ok">Locaux, sans compte ni réseau</td>
+                <td class="compare-no">Lanceurs séparés</td>
+                <td class="compare-no">Souvent avec compte / plugins</td>
+              </tr>
+              <tr>
+                <td><strong>Mises à jour &amp; sécurité</strong></td>
+                <td class="compare-ok">SHA-256 + RSA-3072 + essai 10 s</td>
+                <td>Windows Update</td>
+                <td class="compare-no">Variable</td>
+              </tr>
+              <tr>
+                <td><strong>Modèle &amp; licence</strong></td>
+                <td class="compare-ok">Gratuit · Open source (MIT)</td>
+                <td>Propriétaire</td>
+                <td class="compare-no">Souvent abonnement / fermé</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Idées retenues (chargées en direct depuis problemes.json) -->
+      <section id="idees-roadmap">
+        <header class="major">
+          <p class="kicker">Communauté</p>
+          <h2>Idées retenues &amp; suggestions</h2>
+        </header>
+        <p class="aide" id="maj-liste"></p>
+        <p class="etat" id="etat" role="status">Chargement des idées…</p>
+        <ul class="liste" id="idees"></ul>
+        <ul class="actions mt-1">
+          <li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml" class="button primary small">Proposer une idée</a></li>
+          <li><a href="problemes.html" class="button small">Voir les problèmes connus</a></li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="inner">
+      <section id="search" class="alt">
+        <form id="sidebar-search-form">
+          <input type="search" id="sidebar-query" maxlength="100" placeholder="Aller dans le guide…" autocomplete="off" aria-label="Rechercher dans le site">
+        </form>
+      </section>
+
+      <nav id="menu" aria-label="Menu principal">
+        <header class="major"><h2>Menu</h2></header>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="guide.html">Guide complet</a></li>
+          <li><a href="demo.html">Démo interactive</a></li>
+          <li>
+            <button type="button" class="opener active" aria-expanded="true">Roadmap</button>
+            <ul>
+              <li><a href="#avancement">Niveau technologique</a></li>
+              <li><a href="#etapes">Grandes étapes</a></li>
+              <li><a href="#comparatif">Comparatif &amp; sécurité</a></li>
+              <li><a href="#idees-roadmap">Idées retenues</a></li>
+            </ul>
+          </li>
+          <li><a href="problemes.html">Problèmes connus</a></li>
+          <li><a href="compte.html">Mon compte</a></li>
+        </ul>
+      </nav>
+
+      <footer id="footer">
+        <p class="copyright">&copy; Lustr (Kuroi1998 / BureauCache) · Licence MIT.</p>
+      </footer>
+    </div>
+  </div>
+
+</div>
+<script src="theme.js?v=20261220l"></script>
+<script src="site.js?v=20261220l"></script>
+<script src="bridge.js?v=20261220l"></script>
+</body>
+</html>
