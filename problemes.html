@@ -3,108 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Ne charge que les fichiers du site (dont problemes.json) et l'API publique de GitHub (lecture seule, sans jeton) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>BureauCache · Problèmes connus et corrigés</title>
+<title>Lustr · Problèmes connus et corrigés</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261206d">
+<link rel="stylesheet" href="site.css?v=20261220a">
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
+<div id="wrapper">
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="index.html">
-      <img src="icone.svg" alt="" width="28" height="28">
-      <span>BureauCache</span>
-      <span class="pill-version">4.1</span>
-    </a>
+  <div id="main">
+    <div class="inner">
 
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="index.html">Accueil</a>
-      <a href="index.html#vitrine">Vitrine</a>
-      <a href="guide.html">Guide</a>
-      <a href="problemes.html" aria-current="page">Problèmes connus</a>
-      <a href="index.html#retours">Retours</a>
-    </nav>
+      <header id="header">
+        <a href="index.html" class="logo">
+          <img src="icone.svg" alt="" width="28" height="28">
+          <span><strong>Lustr</strong> · Suivi</span>
+          <span class="pill-version">4.2</span>
+        </a>
+        <div class="header-actions">
+          <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
+          <a class="icon-btn" href="https://github.com/sponsors/Kuroi1998" title="Soutenir Lustr sur GitHub Sponsors" aria-label="Soutenir Lustr sur GitHub Sponsors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </a>
+          <a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
+        </div>
+      </header>
 
-    <div class="topbar-actions">
-      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
-      <a class="support-circle" href="https://github.com/sponsors/Kuroi1998" title="Soutenir BureauCache sur GitHub Sponsors" aria-label="Soutenir BureauCache sur GitHub Sponsors">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      </a>
-      <a class="cta-primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
+      <section>
+        <header class="major">
+          <p class="kicker">Transparence &amp; qualité</p>
+          <h1>Problèmes connus et <span class="sky">corrigés</span></h1>
+        </header>
+        <p class="lead">Tous les problèmes connus de Lustr : ceux trouvés par l'équipe et ceux signalés puis reproduits. Chaque fiche renvoie vers son suivi GitHub.</p>
+        <ul class="actions">
+          <li><a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a></li>
+          <li><a class="button small" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml">Proposer une idée</a></li>
+          <li><a class="button small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Dernière version</a></li>
+        </ul>
+
+        <div class="onglets" role="tablist" aria-label="État des problèmes">
+          <button class="onglet" type="button" role="tab" id="onglet-ouverts" aria-controls="panneau-ouverts" aria-selected="true">En cours et connus <span class="compte" id="c-ouverts">–</span></button>
+          <button class="onglet" type="button" role="tab" id="onglet-corriges" aria-controls="panneau-corriges" aria-selected="false" tabindex="-1">Corrigés <span class="compte" id="c-corriges">–</span></button>
+        </div>
+
+        <div class="filtres">
+          <label>Rechercher <input type="search" id="f-texte" placeholder="luminosité, corbeille…" autocomplete="off"></label>
+          <label>Zone <select id="f-zone"><option value="">Toutes</option></select></label>
+          <label>Trouvé par <select id="f-qui"><option value="">Tout le monde</option></select></label>
+        </div>
+
+        <p class="etat" id="etat" role="status">Chargement…</p>
+        <p class="resultat" id="resultat" role="status" aria-live="polite"></p>
+
+        <section id="panneau-ouverts" role="tabpanel" aria-labelledby="onglet-ouverts" tabindex="0">
+          <p class="aide" id="aide-ouverts"></p>
+          <ul class="liste" id="liste-ouverts"></ul>
+        </section>
+        <section id="panneau-corriges" role="tabpanel" aria-labelledby="onglet-corriges" tabindex="0" hidden>
+          <p class="aide" id="aide-corriges"></p>
+          <ul class="liste" id="liste-corriges"></ul>
+        </section>
+      </section>
+
+      <section>
+        <div class="carte">
+          <h3>Lire cette page</h3>
+          <ul>
+            <li><strong>Connu</strong> : le problème est identifié, pas encore corrigé. Un contournement est indiqué quand il existe.</li>
+            <li><strong>En cours</strong> : une correction est en préparation, ou elle attend d'être confirmée sur du vrai matériel.</li>
+            <li><strong>Corrigé, à paraître</strong> : la correction est faite et sortira dans la prochaine version.</li>
+            <li><strong>Corrigé</strong> : la version indiquée contient la correction. Mets Lustr à jour depuis son menu.</li>
+          </ul>
+          <p class="discret">Les failles de sécurité n'apparaissent ici qu'une fois corrigées et publiées. Pour en signaler une : <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">en privé</a>.</p>
+        </div>
+      </section>
+
     </div>
   </div>
-</header>
 
-<main class="wrap">
-  <section class="haut-page">
-    <p class="section-kicker">Transparence &amp; qualité</p>
-    <h1>Problèmes connus et <span class="sky">corrigés</span></h1>
-    <p class="sous-titre">Tous les problèmes connus : ceux que nous avons trouvés (développeur, Claude, ChatGPT, Gemini) et ceux que vous avez signalés et que nous avons reproduits. Chaque texte est rédigé par l'équipe et renvoie aux fiches de signalement liées.</p>
-    <nav class="actions" aria-label="Actions retours">
-      <a class="cta-primary small" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
-      <a class="ghost" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml">Proposer une idée</a>
-      <a class="ghost" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Dernière version</a>
-    </nav>
-  </section>
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="inner">
+      <section id="search" class="alt">
+        <form id="sidebar-search-form">
+          <input type="search" id="sidebar-query" placeholder="Aller dans le guide…" autocomplete="off" aria-label="Rechercher dans le site">
+        </form>
+      </section>
 
-  <div class="onglets" role="tablist" aria-label="État des problèmes">
-    <button class="onglet" type="button" role="tab" id="onglet-ouverts" aria-controls="panneau-ouverts" aria-selected="true">En cours et connus <span class="compte" id="c-ouverts">–</span></button>
-    <button class="onglet" type="button" role="tab" id="onglet-corriges" aria-controls="panneau-corriges" aria-selected="false" tabindex="-1">Corrigés <span class="compte" id="c-corriges">–</span></button>
-  </div>
+      <nav id="menu" aria-label="Menu principal">
+        <header class="major"><h2>Menu</h2></header>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="index.html#macos">Interface macOS</a></li>
+          <li><a href="index.html#simulateur">Simulateur en direct</a></li>
+          <li><a href="demo.html">Démo interactive</a></li>
+          <li><a href="guide.html">Guide complet</a></li>
+          <li><a href="problemes.html" aria-current="page">Problèmes connus</a></li>
+        </ul>
+      </nav>
 
-  <div class="filtres">
-    <label>Rechercher <input type="search" id="f-texte" placeholder="luminosité, corbeille…" autocomplete="off"></label>
-    <label>Zone <select id="f-zone"><option value="">Toutes</option></select></label>
-    <label>Trouvé par <select id="f-qui"><option value="">Tout le monde</option></select></label>
-  </div>
-
-  <p class="etat" id="etat" role="status">Chargement…</p>
-  <p class="resultat" id="resultat" role="status" aria-live="polite"></p>
-
-  <section id="panneau-ouverts" role="tabpanel" aria-labelledby="onglet-ouverts" tabindex="0">
-    <p class="aide" id="aide-ouverts"></p>
-    <ul class="liste" id="liste-ouverts"></ul>
-  </section>
-  <section id="panneau-corriges" role="tabpanel" aria-labelledby="onglet-corriges" tabindex="0" hidden>
-    <p class="aide" id="aide-corriges"></p>
-    <ul class="liste" id="liste-corriges"></ul>
-  </section>
-
-  <section class="regles carte">
-    <h2>Lire cette page</h2>
-    <ul>
-      <li><strong>Connu</strong> : le problème est identifié, pas encore corrigé. Un contournement est indiqué quand il existe.</li>
-      <li><strong>En cours</strong> : une correction est en préparation, ou elle attend d'être confirmée sur du vrai matériel.</li>
-      <li><strong>Corrigé, à paraître</strong> : la correction est faite et sortira dans la prochaine version.</li>
-      <li><strong>Corrigé</strong> : la version indiquée contient la correction. Mets BureauCache à jour depuis son menu.</li>
-    </ul>
-    <p class="discret">Les failles de sécurité n'apparaissent ici qu'une fois corrigées et publiées. Pour en signaler une : <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">en privé</a>.</p>
-  </section>
-</main>
-
-<footer class="pied">
-  <div class="wrap pied-inner">
-    <div>
-      <strong>BureauCache</strong>
-      <div class="pied-liens">
-        <a href="index.html">Accueil</a>
-        <a href="guide.html">Guide &amp; raccourcis</a>
-        <a href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions</a>
-        <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Sécurité</a>
-        <a href="https://github.com/sponsors/Kuroi1998">Soutenir le projet</a>
-      </div>
-    </div>
-    <div class="pied-legal">
-      Logiciel Windows gratuit et open source sous licence MIT. Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.
+      <footer id="footer">
+        <p class="copyright">&copy; Lustr (Kuroi1998 / BureauCache) · Licence MIT.</p>
+      </footer>
     </div>
   </div>
-</footer>
 
-<script src="theme.js?v=20261206d"></script>
-<script src="problemes.js?v=20261206d"></script>
+</div>
+<script src="theme.js?v=20261220a"></script>
+<script src="site.js?v=20261220a"></script>
+<script src="problemes.js?v=20261220a"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Accueil BureauCache 4.1 : suivi problemes.json, compteur GitHub « à trier », simulateur interactif et vitrine à 7 tuiles.
+// Lustr — Navigation Editorial (sidebar, sous-menus, recherche), suivi problemes.json, compteur GitHub et simulateur interactif.
 // Tout texte issu de problemes.json est inséré avec textContent ; aucune ressource ou police externe n'est chargée.
 (function () {
   "use strict";
@@ -9,6 +9,46 @@
   function el(id) { return document.getElementById(id); }
   function texte(v, max) { v = String(v == null ? "" : v); return max && v.length > max ? v.slice(0, max) + "…" : v; }
 
+  // ---------- Sidebar Editorial (toggle, sous-menus, recherche rapide) ----------
+  var sidebar = el("sidebar");
+  var toggleBtn = el("sidebar-toggle");
+  if (sidebar && toggleBtn) {
+    if (window.innerWidth <= 920) {
+      sidebar.classList.add("inactive");
+      document.body.classList.add("sidebar-closed");
+      toggleBtn.setAttribute("aria-expanded", "false");
+    }
+    toggleBtn.addEventListener("click", function () {
+      var inactive = sidebar.classList.toggle("inactive");
+      document.body.classList.toggle("sidebar-closed", inactive);
+      toggleBtn.setAttribute("aria-expanded", inactive ? "false" : "true");
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("#menu span.opener")).forEach(function (op) {
+    op.addEventListener("click", function () {
+      op.classList.toggle("active");
+    });
+  });
+
+  var sideForm = el("sidebar-search-form");
+  var sideInput = el("sidebar-query");
+  if (sideForm && sideInput) {
+    sideForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = sideInput.value.trim().toLowerCase();
+      if (!q) return;
+      if (q.indexOf("mac") >= 0 || q.indexOf("dock") >= 0 || q.indexOf("barre") >= 0) location.href = "guide.html#barre";
+      else if (q.indexOf("raccourci") >= 0 || q.indexOf("ctrl") >= 0 || q.indexOf("manette") >= 0) location.href = "guide.html#raccourcis";
+      else if (q.indexOf("jeu") >= 0 || q.indexOf("chemin") >= 0 || q.indexOf("kill") >= 0 || q.indexOf("cherch") >= 0) location.href = "guide.html#recherche";
+      else if (q.indexOf("outil") >= 0 || q.indexOf("pipette") >= 0 || q.indexOf("locksmith") >= 0) location.href = "guide.html#outils";
+      else if (q.indexOf("bug") >= 0 || q.indexOf("probl") >= 0) location.href = "problemes.html";
+      else if (q.indexOf("demo") >= 0 || q.indexOf("démo") >= 0) location.href = "demo.html";
+      else location.href = "guide.html";
+    });
+  }
+
+  // ---------- Suivi problemes.json & API GitHub ----------
   function span(t, classe) {
     var s = document.createElement("span");
     if (classe) s.className = classe;
@@ -58,62 +98,33 @@
     return li;
   }
 
-  // Chargement de problemes.json (rédigé et validé par l'équipe)
-  fetch("problemes.json", { cache: "no-cache" }).then(function (r) {
-    if (!r.ok) throw new Error("http " + r.status);
-    return r.json();
-  }).then(function (d) {
-    var probs = (d.problemes || []).filter(function (p) { return p && p.titre; });
-    var ouverts = probs.filter(function (p) { return ORDRE.hasOwnProperty(p.statut); });
-    var corriges = probs.filter(function (p) { return p.statut === "corrige" || p.statut === "a-paraitre"; });
-    ouverts.sort(function (a, b) { return ORDRE[a.statut] - ORDRE[b.statut] || (GRAVITE[a.gravite] || 2) - (GRAVITE[b.gravite] || 2); });
-    if (el("n-ouverts")) el("n-ouverts").textContent = ouverts.length;
-    if (el("n-corriges")) el("n-corriges").textContent = corriges.length;
-    if (d.maj && el("maj-liste")) el("maj-liste").textContent = "Liste mise à jour le " + texte(d.maj, 20) + ".";
-    liste("ouverts", ouverts.slice(0, 5), ligne, "Aucun problème connu en ce moment.");
-    liste("idees", (d.idees || []).filter(function (i) { return i && i.titre; }), idee, "Aucune pour l'instant.");
-    if (el("etat")) el("etat").textContent = "";
-  }).catch(function () {
-    if (el("etat")) el("etat").textContent = "Impossible de charger la liste pour l'instant. Réessaie dans quelques minutes.";
-  });
-
-  // Un seul appel API GitHub, sans texte : le total des fiches « à trier » ouvertes
-  var q = encodeURIComponent("repo:" + DEPOT + " is:issue is:open label:\"à trier\"");
-  fetch("https://api.github.com/search/issues?per_page=1&q=" + q, { headers: { Accept: "application/vnd.github+json" } })
-    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-    .then(function (d) { if (el("n-attente")) el("n-attente").textContent = d && typeof d.total_count === "number" ? d.total_count : "–"; })
-    .catch(function () { if (el("n-attente")) el("n-attente").textContent = "–"; });
-
-  // ---------- Vitrine 7 tuiles ----------
-  var tablist = el("vitrine-tabs");
-  if (tablist) {
-    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-    var panels = Array.prototype.slice.call(document.querySelectorAll("#vitrine-panels > [role='tabpanel']"));
-
-    function activerOnglet(index, focus) {
-      tabs.forEach(function (t, i) {
-        var actif = i === index;
-        t.setAttribute("aria-selected", actif ? "true" : "false");
-        t.tabIndex = actif ? 0 : -1;
-        if (actif && focus) t.focus();
-      });
-      panels.forEach(function (p, i) { p.hidden = i !== index; });
-    }
-
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { activerOnglet(i, false); });
-      t.addEventListener("keydown", function (e) {
-        var cible = null;
-        if (e.key === "ArrowRight") cible = (i + 1) % tabs.length;
-        else if (e.key === "ArrowLeft") cible = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === "Home") cible = 0;
-        else if (e.key === "End") cible = tabs.length - 1;
-        if (cible !== null) { e.preventDefault(); activerOnglet(cible, true); }
-      });
+  if (el("ouverts") || el("idees")) {
+    fetch("problemes.json", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (d) {
+      var probs = (d.problemes || []).filter(function (p) { return p && p.titre; });
+      var ouverts = probs.filter(function (p) { return ORDRE.hasOwnProperty(p.statut); });
+      var corriges = probs.filter(function (p) { return p.statut === "corrige" || p.statut === "a-paraitre"; });
+      ouverts.sort(function (a, b) { return ORDRE[a.statut] - ORDRE[b.statut] || (GRAVITE[a.gravite] || 2) - (GRAVITE[b.gravite] || 2); });
+      if (el("n-ouverts")) el("n-ouverts").textContent = ouverts.length;
+      if (el("n-corriges")) el("n-corriges").textContent = corriges.length;
+      if (d.maj && el("maj-liste")) el("maj-liste").textContent = "Liste mise à jour le " + texte(d.maj, 20) + ".";
+      liste("ouverts", ouverts.slice(0, 5), ligne, "Aucun problème connu en ce moment.");
+      liste("idees", (d.idees || []).filter(function (i) { return i && i.titre; }), idee, "Aucune pour l'instant.");
+      if (el("etat")) el("etat").textContent = "";
+    }).catch(function () {
+      if (el("etat")) el("etat").textContent = "Impossible de charger la liste pour l'instant.";
     });
+
+    var q = encodeURIComponent("repo:" + DEPOT + " is:issue is:open label:\"à trier\"");
+    fetch("https://api.github.com/search/issues?per_page=1&q=" + q, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) { if (el("n-attente")) el("n-attente").textContent = d && typeof d.total_count === "number" ? d.total_count : "–"; })
+      .catch(function () { if (el("n-attente")) el("n-attente").textContent = "–"; });
   }
 
-  // ---------- Simulateur interactif BureauCache ----------
+  // ---------- Simulateur interactif Lustr ----------
   var searchInput = el("demo-search");
   var listWrap = el("demo-list");
   var spotK = el("demo-spot-k");
@@ -130,26 +141,26 @@
     {
       id: "projets", label: "📁 Projets en cours", tag: "Ctrl+1", norm: "projets en cours dossier",
       k: "Favori · Dossier du bureau", title: "Projets en cours",
-      desc: "Épinglé dans les favoris (Ctrl+1) et protégé du rangement automatique. Double-clic ouvre le dossier, Ctrl+Entrée l'affiche dans l'Explorateur.",
-      facts: [["Catégorie", "Dossiers (Favori)"], ["Raccourci", "Ctrl + 1"], ["Protection", "Jamais déplacé"], ["Action Entrée", "Ouvrir le dossier"]]
+      desc: "Épinglé dans les favoris (Ctrl+1) et protégé du rangement automatique. Flèche droite parcourt son contenu, Ctrl+Entrée l'affiche dans l'Explorateur.",
+      facts: [["Catégorie", "Dossiers (Favori)"], ["Usage", "Ouvert 25 fois · aujourd'hui"], ["Flèche droite", "Parcourir le dossier"], ["Protection", "Jamais déplacé"]]
+    },
+    {
+      id: "witcher", label: "🎮 The Witcher 3", tag: "Steam", norm: "witcher 3 the witcher steam jeu",
+      k: "Jeux · Steam / Epic / Xbox", title: "The Witcher 3",
+      desc: "Lu directement depuis les manifestes locaux (sans compte ni réseau). Les titres sont normalisés : « witcher 3 » ou « skate3 » trouvent le jeu, avec pochette locale Steam.",
+      facts: [["Source", "Manifeste local Steam"], ["Tri", "Joués récemment en tête"], ["Plein écran", "Panneau coupé en jeu"], ["Rafraîchi", "Auto toutes les 10 min"]]
     },
     {
       id: "pdf", label: "📄 Compte-rendu.pdf", tag: "Nouveau", norm: "compte rendu pdf document",
-      k: "Badge « Nouveau » · Aperçu au survol", title: "Compte-rendu.pdf",
-      desc: "Signalé par le badge Nouveau pendant 1, 3 ou 7 jours tant que tu ne l'as pas ouvert. Le menu contextuel inclut « Qui utilise ce fichier ? » (4.1).",
-      facts: [["Type", "Document PDF"], ["Aperçu", "Au survol du panneau"], ["Outil 4.1", "Qui utilise ce fichier ?"], ["Indexation", "Contenu cherchable"]]
+      k: "Badge « Nouveau » · Locksmith", title: "Compte-rendu.pdf",
+      desc: "La carte de détails apparaît après 450 ms au clavier ou à la manette. Le menu contextuel propose « Qui utilise ce fichier ? » (Locksmith) pour fermer un programme qui le bloque.",
+      facts: [["Type", "Document PDF"], ["Outil", "Qui utilise ce fichier ?"], ["Tri des listes", "Nom / Usage / Récents"], ["Indexation", "Contenu cherchable"]]
     },
     {
-      id: "assassin", label: "🎮 Assassin's Creed", tag: "Jeux", norm: "assassin assassins creed jeu launcher",
-      k: "Recherche tolérante aux fautes", title: "Assassin's Creed",
-      desc: "Trouvé même en tapant « asasin ». BureauCache regroupe automatiquement tes raccourcis de jeux dans la catégorie Jeux.",
-      facts: [["Catégorie", "Jeux"], ["Recherche", "Tolère les fautes"], ["Plein écran", "Panneau coupé en jeu"], ["Lancement", "Entrée · Admin : Ctrl+Maj+Entrée"]]
-    },
-    {
-      id: "son", label: "⚙ Paramètres Windows — Son", tag: "Système", norm: "parametres windows son audio",
-      k: "Catalogue système intégré", title: "Paramètres Windows — Son",
-      desc: "Accès direct aux pages Paramètres de Windows sans quitter le clavier. La molette sur la tuile Volume règle aussi le son en direct.",
-      facts: [["Source", "Catalogue système"], ["Molette", "Règle le volume"], ["Clic tuile", "Coupe / remet le son"], ["Raccourci", "Taper « son »"]]
+      id: "son", label: "🎧 Sortie audio · Casque", tag: "Rapide", norm: "son audio casque haut parleurs sortie",
+      k: "Paramètres rapides · Sortie audio", title: "Changer de sortie audio en 1 clic",
+      desc: "Un bouton casque dans la carte Volume des Paramètres rapides liste tes sorties actives (casque, haut-parleurs, écran) et bascule sans ouvrir les Paramètres Windows.",
+      facts: [["Accès", "Bouton casque (Volume)"], ["Molette", "Règle le volume en direct"], ["Icône barre", "1 à 3 ondes selon niveau"], ["Zone ^", "Grille 4 colonnes"]]
     }
   ];
 
@@ -188,7 +199,6 @@
     });
   }
 
-  // Évaluateur arithmétique sûr (sans eval) pour "= expression" ou expressions directes
   function calcExpression(expr) {
     var s = expr.replace(/,/g, ".").replace(/×/g, "*").replace(/÷/g, "/").replace(/\s+/g, "");
     if (!s || !/^[0-9+\-*/().]+$/.test(s)) return null;
@@ -305,20 +315,6 @@
         btn.setAttribute("aria-selected", "true");
         renderSpotlight(entry.k, entry.title, entry.desc, entry.facts);
       });
-      btn.addEventListener("keydown", function (e) {
-        var all = Array.prototype.slice.call(listWrap.querySelectorAll(".demo-item"));
-        var pos = all.indexOf(btn);
-        var next = null;
-        if (e.key === "ArrowDown") next = all[(pos + 1) % all.length];
-        else if (e.key === "ArrowUp") next = all[(pos - 1 + all.length) % all.length];
-        else if (e.key === "Home") next = all[0];
-        else if (e.key === "End") next = all[all.length - 1];
-        if (next) {
-          e.preventDefault();
-          next.click();
-          next.focus();
-        }
-      });
       listWrap.appendChild(btn);
     });
     if (entries.length) {
@@ -332,6 +328,25 @@
       renderEntries(ITEMS);
       return;
     }
+    if (/^[a-zA-Z]:|^~[\\/]|^%[a-zA-Z0-9_]+%[\\/]/.test(raw)) {
+      renderEntries([
+        { label: "📁 Documents", tag: "Dossier", k: "Navigation par chemin", title: "Parcours local · " + raw, desc: "Liste jusqu'à 40 éléments sur les disques locaux. Tab complète le nom, Maj+Tab remonte d'un niveau et les dossiers habituels passent en tête.", facts: [["Préfixes", "C:\\, ~\\, %VAR%\\"], ["Complétion", "Tab / Maj+Tab"], ["Flèche droite", "Entre dans l'élément"], ["Réseau", "Ignoré (rapide)"]] },
+        { label: "📄 Notes-Lustr.txt", tag: "Fichier", k: "Navigation par chemin", title: "Notes-Lustr.txt", desc: "Entrée ouvre le fichier directement sans lancer l'Explorateur.", facts: [["Action Entrée", "Ouvrir le fichier"], ["Tri", "Dossiers puis usage"], ["Historique", "Dossiers seuls gardés"], ["Latence", "< 60 ms local"]] }
+      ]);
+      return;
+    }
+    if (/^kill\b/i.test(raw)) {
+      var cible = raw.replace(/^kill\s*/i, "").trim() || "chrome";
+      renderEntries([{
+        label: "⛔ Arrêter « " + texte(cible, 20) + " » (3 processus)",
+        tag: "Confirmation",
+        k: "Process Killer (kill)",
+        title: "Fermer un programme par son nom",
+        desc: "Liste les processus de ta session correspondant à « " + cible + " » (hors Windows et Lustr). Une confirmation « Non » par défaut évite toute perte de travail.",
+        facts: [["Syntaxe", "kill <nom>"], ["Sécurité", "Confirmation requise"], ["Protégés", "Windows & Lustr"], ["Portée", "Session utilisateur"]]
+      }]);
+      return;
+    }
     if (raw.charAt(0) === "=" || (/[+\-*/×÷]/.test(raw) && !/[a-zA-Z]/.test(raw))) {
       var expr = raw.charAt(0) === "=" ? raw.slice(1) : raw;
       var calc = calcExpression(expr);
@@ -340,7 +355,7 @@
           label: calc !== null ? "🧮 = " + calc : "🧮 Tape une expression (ex. = 12*7)",
           tag: "Entrée copie",
           k: "Calculatrice instantanée (=)",
-          title: calc !== null ? raw + " → " + calc : "Calculatrice BureauCache",
+          title: calc !== null ? raw + " → " + calc : "Calculatrice Lustr",
           desc: "Évalue tes expressions arithmétiques sans ouvrir de fenêtre séparée. Appuie sur Entrée pour copier directement le résultat.",
           facts: [["Préfixe", "= (ou calcul direct)"], ["Résultat", calc !== null ? calc : "En attente"], ["Action Entrée", "Copie presse-papiers"], ["Séparateur", "Virgule ou point"]]
         }]);
@@ -354,8 +369,8 @@
         tag: "Web",
         k: "Recherche web (?)",
         title: "Rechercher : " + requete,
-        desc: "Ouvre la requête dans ton moteur configuré (Google, Bing ou DuckDuckGo dans Paramètres → Recherche).",
-        facts: [["Préfixe", "?"], ["Moteur", "Google / Bing / DDG"], ["Action Entrée", "Ouvre le navigateur"], ["Historique", "Non conservé"]]
+        desc: "Ouvre la requête dans ton moteur configuré ou via tes mots-clés personnalisés (ex. yt chat).",
+        facts: [["Préfixe", "? ou mot-clé"], ["Moteur", "Google / Bing / DDG"], ["Action Entrée", "Ouvre le navigateur"], ["Historique", "Non conservé"]]
       }]);
       return;
     }
@@ -377,7 +392,7 @@
       renderEntries([{
         label: "📐 " + conv,
         tag: "Entrée copie",
-        k: "Convertisseur d'unités (4.1)",
+        k: "Convertisseur d'unités",
         title: raw + " = " + conv,
         desc: "Conversions hors ligne sur 8 dimensions : longueur, masse, volume, surface, vitesse, durée, données et température (6 chiffres significatifs).",
         facts: [["Dimensions", "8 grandeurs"], ["Précision", "6 chiffres signif."], ["Mots-clés", "en / in / to / ->"], ["Action Entrée", "Copie le résultat"]]
@@ -385,16 +400,14 @@
       return;
     }
     var qNorm = plat(raw);
-    var hits = ITEMS.filter(function (it) {
-      return fuzzyMatch(qNorm, it.norm);
-    });
+    var hits = ITEMS.filter(function (it) { return fuzzyMatch(qNorm, it.norm); });
     if (!hits.length) {
       renderEntries([{
         label: "🔎 Chercher « " + texte(raw, 24) + " » dans les documents",
         tag: "Windows Search",
         k: "Recherche dans le contenu",
         title: "Index Windows Search (bureau)",
-        desc: "Après 300 ms, BureauCache interroge l'index Windows Search sur les fichiers du bureau (texte, PDF, Office) et ajoute la section « Dans le contenu ».",
+        desc: "Après 300 ms, Lustr interroge l'index Windows Search sur les fichiers du bureau et ajoute la section « Dans le contenu ».",
         facts: [["Déclenchement", "3+ caractères (300 ms)"], ["Portée", "Bureau uniquement"], ["Tolérance", "Accents et fautes"], ["Fallback", "? pour le web"]]
       }]);
       return;
@@ -417,7 +430,7 @@
       var pinned = pinBtn.getAttribute("aria-pressed") === "true";
       pinBtn.setAttribute("aria-pressed", pinned ? "false" : "true");
       pinBtn.textContent = pinned ? "Épingler" : "Épinglé";
-      if (liveLabel) liveLabel.textContent = pinned ? "Panneau fluide · Ctrl+Alt+B" : "Épinglé · espace écran réservé";
+      if (liveLabel) liveLabel.textContent = pinned ? "Mode macOS · Barre & Dock centré" : "Épinglé · espace écran réservé";
     });
   }
 
@@ -433,12 +446,11 @@
   if (floatBtn) {
     floatBtn.addEventListener("click", function () {
       renderSpotlight(
-        "Nouveauté 4.1 · Ouverture à la demande",
+        "Ouverture à la demande",
         "Bouton flottant sur le bureau",
-        "Remplace l'ouverture au bord de l'écran pour éviter tout déclenchement accidentel. Déplaçable au glisser-déposer, masqué en plein écran et toujours accessible.",
+        "Remplace l'ouverture au bord de l'écran pour éviter tout déclenchement accidentel. Déplaçable au glisser-déposer, masqué en plein écran.",
         [["Activation", "Paramètres → Ouverture"], ["Déplacement", "Glisser-déposer libre"], ["Fermeture auto", "5 s sans la souris"], ["Plein écran", "Caché automatiquement"]]
       );
-      searchInput.focus();
     });
   }
 
@@ -450,8 +462,8 @@
       renderSpotlight(
         "Paramètres rapides · en direct",
         titre + (on ? " désactivé" : " activé"),
-        "Les tuiles rapides lisent l'état réel de Windows. La molette règle le volume ou la luminosité directement sur la tuile.",
-        [["Contrôle", titre], ["Interaction", "Clic + molette"], ["Synchronisation", "Temps réel (15 s)"], ["Barre", "Ouvre la liste Wi-Fi / BT"]]
+        "Les tuiles rapides lisent l'état réel de Windows. La molette règle le volume ou la luminosité et le bouton casque bascule la sortie audio en 1 clic.",
+        [["Contrôle", titre], ["Interaction", "Clic + molette"], ["Synchronisation", "Temps réel (15 s)"], ["Audio", "Sortie en 1 clic"]]
       );
     });
   });
@@ -462,36 +474,35 @@
         p.setAttribute("aria-pressed", "false");
       });
       pill.setAttribute("aria-pressed", "true");
-      if (liveLabel && pinBtn) {
-        liveLabel.textContent = pinBtn.getAttribute("aria-pressed") === "true"
-          ? "Épinglé · espace écran réservé"
-          : "Panneau fluide · Ctrl+Alt+B";
-      }
       var mode = pill.getAttribute("data-mode");
       if (mode === "recherche") {
+        if (liveLabel) liveLabel.textContent = "Recherche directe · Ctrl+Alt+Espace";
         searchInput.value = "5 km en miles";
         updateSearch();
       } else if (mode === "outils") {
+        if (liveLabel) liveLabel.textContent = "Outils & Manette Xbox · PadHints";
         searchInput.value = "";
         renderEntries(ITEMS);
         renderSpotlight(
-          "Nouveautés 4.1 · Outils intégrés",
-          "Nouveau, Pipette, Locksmith & Éveil",
-          "Crée depuis tes modèles (modeles\\), capture n'importe quel pixel avec loupe (#RRGGBB / rgb), identifie qui verrouille un fichier ou empêche la mise en veille.",
-          [["Nouveau", "Dossier, .txt ou modèles"], ["Pipette", "Loupe #hex / rgb()"], ["Locksmith", "Fermer ou Arrêter"], ["Premier plan", "Win+Ctrl+T"]]
+          "Outils intégrés & Manette Xbox",
+          "Pipette, Locksmith, Modèles, Éveil & Pad",
+          "Capture n'importe quel pixel (#RRGGBB / rgb), identifie qui verrouille un fichier, crée depuis tes modèles ou pilote tout depuis ton canapé à la manette Xbox.",
+          [["Pipette", "Loupe #hex / rgb()"], ["Locksmith", "Fermer ou Arrêter"], ["Premier plan", "Win+Ctrl+T"], ["Manette", "A/B/X/Y + LB/RB"]]
         );
-      } else if (mode === "barre") {
+      } else if (mode === "panneau") {
+        if (liveLabel) liveLabel.textContent = "Panneau fluide · Ctrl+Alt+B";
         searchInput.value = "";
         renderEntries(ITEMS);
-        renderSpotlight(
-          "Barre des tâches optionnelle (4 bords)",
-          "Bas, haut, gauche ou droite — sans toucher Explorer",
-          "Masque la barre Windows de façon réversible, ajoute des vignettes DWM en direct, un Menu Démarrer centré (4.1) et un glissement auto-masqué fluide.",
-          [["Position", "4 bords (opposé panneau)"], ["Menu Démarrer", "Gauche ou centré (4.1)"], ["Panneaux", "Rapides, Notifs, Calendrier"], ["Récupération", "Watchdog + --restore"]]
-        );
       } else {
+        if (liveLabel) liveLabel.textContent = "Mode macOS · Barre & Dock centré";
         searchInput.value = "";
         renderEntries(ITEMS);
+        renderSpotlight(
+          "Interface façon macOS · Barre & Dock",
+          "Barre en haut ou Dock centré, sans toucher Explorer",
+          "Place la barre Lustr en haut ou en bas, centre tes icônes façon Dock, profite du Menu Démarrer centré, des vignettes DWM en direct et du choix de sortie audio en un clic.",
+          [["Position", "4 bords (haut/bas/côtés)"], ["Dock & Démarrer", "Icônes centrées"], ["Zone ^", "Grille 4 colonnes"], ["Récupération", "Watchdog + --restore"]]
+        );
       }
     });
   });

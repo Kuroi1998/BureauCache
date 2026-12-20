@@ -1,7 +1,8 @@
-// Bascule thème sombre (par défaut façon Flux) / thème clair, sans cookie ni ressource externe
+// Bascule thème sombre / thème clair pour Lustr, sans cookie ni ressource externe
 (function () {
   "use strict";
-  var CLE = "bc_theme";
+  var CLE = "lustr_theme";
+  var ANCIENNE_CLE = "bc_theme";
   var btn = document.getElementById("theme-btn");
   var root = document.documentElement;
 
@@ -35,7 +36,7 @@
   }
 
   try {
-    var sauve = localStorage.getItem(CLE);
+    var sauve = localStorage.getItem(CLE) || localStorage.getItem(ANCIENNE_CLE);
     if (sauve === "light" || sauve === "dark") appliquer(sauve, false);
     else majBouton();
   } catch (e) { majBouton(); }

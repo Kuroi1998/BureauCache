@@ -3,485 +3,463 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="BureauCache 4.1 : un panneau latéral fluide pour ranger ton bureau Windows, avec recherche universelle, rangement automatique, outils inspirés de PowerToys et barre des tâches optionnelle.">
-<!-- Le site ne charge que ses propres fichiers et l'API publique de GitHub (lecture seule, sans jeton) -->
+<meta name="description" content="Lustr : un bureau Windows épuré avec interface façon macOS (Dock centré, barre supérieure, effet verre), panneau fluide, recherche universelle, jeux et outils rapides.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>BureauCache 4.1 · Ton bureau Windows, toujours sous la main</title>
+<title>Lustr · Ton bureau Windows, repensé et toujours sous la main</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261206d">
+<link rel="stylesheet" href="site.css?v=20261220a">
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
+<div id="wrapper">
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="index.html">
-      <img src="icone.svg" alt="" width="28" height="28">
-      <span>BureauCache</span>
-      <span class="pill-version">4.1</span>
-    </a>
+  <!-- Main -->
+  <div id="main">
+    <div class="inner">
 
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="index.html" aria-current="page">Accueil</a>
-      <a href="#vitrine">Vitrine</a>
-      <a href="guide.html">Guide</a>
-      <a href="problemes.html">Problèmes connus</a>
-      <a href="#retours">Retours</a>
-    </nav>
+      <!-- Header -->
+      <header id="header">
+        <a href="index.html" class="logo">
+          <img src="icone.svg" alt="" width="28" height="28">
+          <span><strong>Lustr</strong> · 4.2</span>
+          <span class="pill-version">Interface macOS</span>
+        </a>
+        <div class="header-actions">
+          <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
+          <a class="icon-btn" href="https://github.com/sponsors/Kuroi1998" title="Soutenir Lustr sur GitHub Sponsors" aria-label="Soutenir Lustr sur GitHub Sponsors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </a>
+          <a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
+        </div>
+      </header>
 
-    <div class="topbar-actions">
-      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
-      <a class="support-circle" href="https://github.com/sponsors/Kuroi1998" title="Soutenir BureauCache sur GitHub Sponsors" aria-label="Soutenir BureauCache sur GitHub Sponsors">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      </a>
-      <a class="cta-primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="hero wrap">
-    <h1 class="headline">Ton bureau Windows, toujours <span class="sky">sous la main</span></h1>
-    <p class="subhead">BureauCache 4.1</p>
-    <p class="hero-meta-line">Windows 10 (1903+) &amp; Windows 11 · Sans droits administrateur · Gratuit · Licence MIT</p>
-    <p class="lead">
-      BureauCache masque les icônes de ton bureau Windows et les réaffiche dans un panneau fluide au toucher du bord de l'écran, par un bouton flottant ou avec <span class="kbd-combo"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></span>. Il réunit lanceur universel, rangement automatique, outils rapides et barre des tâches optionnelle — sans jamais modifier Explorer.
-    </p>
-
-    <div class="actions">
-      <a class="cta-primary" href="https://github.com/Kuroi1998/BureauCache/releases/latest">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Télécharger 4.1
-      </a>
-      <a class="ghost" href="guide.html">Guide &amp; raccourcis</a>
-      <a class="ghost" href="demo.html">Essayer la démo</a>
-      <a class="ghost" href="problemes.html">Problèmes connus</a>
-      <a class="ghost gold-btn" href="https://github.com/sponsors/Kuroi1998">Soutenir le projet</a>
-    </div>
-
-    <p class="hero-note">
-      Un seul fichier <code>BureauCache.exe</code> depuis GitHub Releases. Aucune dépendance à installer (.NET Framework 4.8 inclus dans Windows) : utilisable en portable ou installé dans ton profil utilisateur.
-    </p>
-
-    <div class="facts" aria-label="Fiche technique de BureauCache">
-      <div><span class="fact-k">Version publiée</span><span class="fact-v">BureauCache 4.1</span></div>
-      <div><span class="fact-k">Plateforme</span><span class="fact-v">Windows 10 / 11</span></div>
-      <div><span class="fact-k">Droits requis</span><span class="fact-v">Aucun (profil)</span></div>
-      <div><span class="fact-k">Mises à jour</span><span class="fact-v">SHA-256 + RSA-3072</span></div>
-      <div><span class="fact-k">Langues</span><span class="fact-v">FR · EN · ES</span></div>
-      <div><span class="fact-k">Licence</span><span class="fact-v">MIT (Open source)</span></div>
-    </div>
-  </section>
-
-  <section class="demo-section wrap" id="demo" aria-label="Simulateur interactif de BureauCache">
-    <div class="demo-toolbar">
-      <div class="demo-modes" role="group" aria-label="Scénarios de démonstration">
-        <button class="mode-pill" type="button" data-mode="panneau" aria-pressed="true">Panneau latéral</button>
-        <button class="mode-pill" type="button" data-mode="recherche" aria-pressed="false">Recherche &amp; conversions</button>
-        <button class="mode-pill" type="button" data-mode="outils" aria-pressed="false">Outils 4.1</button>
-        <button class="mode-pill" type="button" data-mode="barre" aria-pressed="false">Barre &amp; Démarrer</button>
-      </div>
-      <span class="aide">Aperçu interactif de l'application</span>
-    </div>
-
-    <div class="demo-shot">
-      <div class="demo-desktop">
-        <div class="demo-stage">
-          <div class="demo-stage-top">
-            <span class="demo-badge-live"><span class="demo-dot" aria-hidden="true"></span><span id="demo-live-label">Panneau fluide · Ctrl+Alt+B</span></span>
-            <button class="demo-floating-btn" id="demo-float-btn" type="button">
-              <img src="icone.svg" alt="" width="16" height="16">
-              Bouton flottant (4.1)
-            </button>
-          </div>
-
-          <div class="demo-spotlight" aria-live="polite">
-            <div class="demo-spotlight-k" id="demo-spot-k">Favori · Dossier du bureau</div>
-            <h3 id="demo-spot-title">Projets en cours</h3>
-            <p id="demo-spot-desc">Épinglé dans les favoris (Ctrl+1) et protégé du rangement automatique. Double-clic ouvre le dossier, Ctrl+Entrée l'affiche dans l'Explorateur.</p>
-            <dl class="demo-dl" id="demo-spot-dl"></dl>
-          </div>
-
-          <div class="demo-taskbar" aria-label="Aperçu de la barre des tâches optionnelle">
-            <div class="demo-tb-left">
-              <span class="demo-start-btn">Démarrer</span>
-              <span class="demo-tb-app actif">Explorateur · Projets</span>
-              <span class="demo-tb-app">Navigateur</span>
-            </div>
-            <div class="demo-tb-right">
-              <span class="demo-tb-tray">^ &nbsp;🔊 72 % &nbsp;📶 &nbsp;🔔 &nbsp;20:25</span>
-            </div>
+      <!-- Banner -->
+      <section id="banner">
+        <div class="content">
+          <header>
+            <p class="kicker">Windows 10 / 11 · Gratuit · Licence MIT</p>
+            <h1>Voici <span class="sky">Lustr</span>.<br>Ton bureau Windows, fluide et épuré.</h1>
+            <p class="subtitle">Anciennement BureauCache · Sans droits administrateur</p>
+          </header>
+          <p class="lead">
+            <strong>Lustr</strong> range les icônes de ton bureau dans un panneau en verre dépoli au toucher du bord de l'écran, par un bouton flottant ou avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>. Il offre désormais une <strong>interface complète façon macOS</strong> (Dock centré, barre supérieure, menu Démarrer centré, effet verre en direct), un lanceur universel avec jeux Steam/Epic/Xbox, une navigation par chemin, le pilotage à la manette et des outils inspirés de PowerToys — sans jamais modifier Explorer.
+          </p>
+          <ul class="actions">
+            <li>
+              <a href="https://github.com/Kuroi1998/BureauCache/releases/latest" class="button primary big">Télécharger Lustr</a>
+            </li>
+            <li><a href="demo.html" class="button big">Essayer la démo</a></li>
+            <li><a href="guide.html" class="button big">Guide complet</a></li>
+          </ul>
+          <div class="facts-grid" aria-label="Fiche technique de Lustr">
+            <div class="fact-box"><span class="fact-k">Interface</span><span class="fact-v">Mode macOS + Panneau</span></div>
+            <div class="fact-box"><span class="fact-k">Plateforme</span><span class="fact-v">Windows 10 / 11</span></div>
+            <div class="fact-box"><span class="fact-k">Sécurité</span><span class="fact-v">SHA-256 + RSA-3072</span></div>
           </div>
         </div>
 
-        <div class="demo-panel" aria-label="Panneau latéral simulé">
-          <div class="demo-panel-head">
-            <span class="demo-panel-title">
-              <img src="icone.svg" alt="" width="16" height="16">
-              BureauCache <span class="demo-panel-count">· 24 éléments</span>
+        <div class="macos-preview" aria-label="Aperçu de l'interface façon macOS et du panneau Lustr">
+          <div class="mac-menubar">
+            <div class="mac-menubar-left">
+              <span>◆ Lustr</span>
+              <span>Fichier</span>
+              <span>Édition</span>
+              <span>Outils</span>
+            </div>
+            <div class="mac-menubar-right">
+              <span>Wi-Fi</span>
+              <span>🔊 72 %</span>
+              <span>21:54</span>
+            </div>
+          </div>
+          <div class="mac-desktop-area">
+            <div class="mac-window-hint">
+              <div class="mac-window-card">
+                <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+                <h4>Bureau propre, zéro icône</h4>
+                <p>Barre façon macOS en haut ou Dock centré en bas, panneau latéral en verre flouté et vignettes DWM en direct — sans toucher à Explorer.</p>
+              </div>
+            </div>
+            <div class="mac-sidepanel">
+              <div class="mac-sidepanel-head">
+                <span>Lustr</span>
+                <span>14 élém.</span>
+              </div>
+              <div class="mac-sidepanel-search">🔍 Ctrl+K · C:\ · = · ?</div>
+              <div class="mac-sidepanel-row active"><span>📁 Projets</span><span>★</span></div>
+              <div class="mac-sidepanel-row"><span>🎮 Steam / Xbox</span><span>Jeux</span></div>
+              <div class="mac-sidepanel-row"><span>🎨 Pipette</span><span>#hex</span></div>
+              <div class="mac-sidepanel-row"><span>🔒 Locksmith</span><span>Outil</span></div>
+            </div>
+          </div>
+          <div class="mac-dock-wrap">
+            <div class="mac-dock">
+              <span class="dock-icon open" title="Démarrer centré">🚀</span>
+              <span class="dock-icon open" title="Explorateur">📁</span>
+              <span class="dock-icon" title="Navigateur">🌐</span>
+              <span class="dock-icon open" title="Jeux">🎮</span>
+              <span class="dock-sep"></span>
+              <span class="dock-icon" title="Paramètres rapides">🎛️</span>
+              <span class="dock-icon" title="Corbeille">🗑️</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="macos">
+        <header class="major">
+          <p class="kicker">Points forts</p>
+          <h2>Une interface façon macOS, taillée pour Windows</h2>
+        </header>
+        <div class="features">
+          <article>
+            <span class="icon-diamond" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 21h10"/><path d="M8 15h8"/></svg>
             </span>
-            <div class="demo-panel-tools">
-              <button class="demo-icon-btn" id="demo-pin" type="button" aria-pressed="false">Épingler</button>
-              <button class="demo-icon-btn" id="demo-view" type="button" aria-pressed="false">Liste</button>
+            <div class="content">
+              <h3>Barre &amp; Dock façon macOS</h3>
+              <p>Remplace la barre Windows de façon réversible : place-la en haut ou en bas avec des icônes centrées, un Menu Démarrer centré, un effet verre flouté, des vignettes DWM en direct, la zone <code>^</code> en grille 4 colonnes et le choix de sortie audio en un clic.</p>
+            </div>
+          </article>
+          <article>
+            <span class="icon-diamond" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1.5"/><path d="M14 8h7M14 12h7M14 16h5"/></svg>
+            </span>
+            <div class="content">
+              <h3>Panneau fluide &amp; bouton flottant</h3>
+              <p>Ouvre le panneau au bord de l'écran, par le bouton flottant déplaçable ou via <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>. Utilise <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> (ou <kbd>Ctrl</kbd>+<kbd>K</kbd>) pour une recherche directe immédiate.</p>
+            </div>
+          </article>
+          <article>
+            <span class="icon-diamond" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            </span>
+            <div class="content">
+              <h3>Recherche universelle, jeux &amp; chemins</h3>
+              <p>Trouve tes fichiers, applications, jeux Steam, Epic et Xbox (pochettes et temps de jeu locaux), fenêtres ouvertes, calculs <code>=</code>, conversions d'unités, commandes <code>&gt;</code>, <code>kill</code>, alias web et dossiers tapés (<code>C:\</code>, <code>~\</code>).</p>
+            </div>
+          </article>
+          <article>
+            <span class="icon-diamond" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+            </span>
+            <div class="content">
+              <h3>Outils intégrés &amp; manette Xbox</h3>
+              <p>Pipette couleur avec loupe (<code>#hex</code> / <code>rgb</code>), Locksmith (« Qui utilise ce fichier ? »), Modèles « Nouveau », Éveil, Garder au premier plan (<kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd>), presse-papiers intelligent et pilotage complet à la manette Xbox.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Simulateur -->
+      <section id="simulateur">
+        <header class="major">
+          <p class="kicker">Aperçu interactif</p>
+          <h2>Essaie Lustr en direct</h2>
+        </header>
+
+        <div class="demo-toolbar">
+          <div class="demo-modes" role="group" aria-label="Scénarios de démonstration">
+            <button class="mode-pill" type="button" data-mode="macos" aria-pressed="true">Interface macOS</button>
+            <button class="mode-pill" type="button" data-mode="panneau" aria-pressed="false">Panneau &amp; favoris</button>
+            <button class="mode-pill" type="button" data-mode="recherche" aria-pressed="false">Recherche, chemins &amp; jeux</button>
+            <button class="mode-pill" type="button" data-mode="outils" aria-pressed="false">Outils &amp; manette</button>
+          </div>
+          <span class="aide">Simulation locale · Aucune donnée envoyée</span>
+        </div>
+
+        <div class="demo-shot">
+          <div class="demo-desktop">
+            <div class="demo-stage">
+              <div class="demo-stage-top">
+                <span class="demo-badge-live"><span class="demo-dot" aria-hidden="true"></span><span id="demo-live-label">Mode macOS · Barre &amp; Dock centré</span></span>
+                <button class="demo-floating-btn" id="demo-float-btn" type="button">
+                  <img src="icone.svg" alt="" width="16" height="16">
+                  Bouton flottant
+                </button>
+              </div>
+
+              <div class="demo-spotlight" aria-live="polite">
+                <div class="demo-spotlight-k" id="demo-spot-k">Interface façon macOS · Barre &amp; Dock</div>
+                <h3 id="demo-spot-title">Barre en haut ou Dock centré, sans toucher Explorer</h3>
+                <p id="demo-spot-desc">Place la barre Lustr en haut ou en bas, centre tes icônes façon Dock, profite du Menu Démarrer centré, des vignettes DWM en direct et du choix de sortie audio en un clic.</p>
+                <dl class="demo-dl" id="demo-spot-dl"></dl>
+              </div>
+
+              <div class="demo-taskbar" aria-label="Aperçu de la barre des tâches Lustr">
+                <div class="demo-tb-left">
+                  <span class="demo-start-btn">◆ Démarrer</span>
+                  <span class="demo-tb-app actif">Explorateur · Projets</span>
+                  <span class="demo-tb-app">Navigateur</span>
+                </div>
+                <div class="demo-tb-right">
+                  <span class="demo-tb-tray">^ &nbsp;🔊 72 % &nbsp;📶 &nbsp;🔔 &nbsp;21:54</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-panel" aria-label="Panneau Lustr simulé">
+              <div class="demo-panel-head">
+                <span class="demo-panel-title">
+                  <img src="icone.svg" alt="" width="18" height="18">
+                  Lustr
+                </span>
+                <div class="demo-panel-btns">
+                  <button class="demo-mini-btn" id="demo-pin" type="button" aria-pressed="false">Épingler</button>
+                  <button class="demo-mini-btn" id="demo-view" type="button" aria-pressed="false">Liste</button>
+                </div>
+              </div>
+
+              <input class="demo-search" id="demo-search" type="search" placeholder="Chercher, C:\, =12*7, 5 km en miles, >veille, kill…" autocomplete="off" aria-label="Rechercher dans le simulateur">
+
+              <div class="demo-chips">
+                <button class="demo-chip" type="button" data-q="5 km en miles">5 km en miles</button>
+                <button class="demo-chip" type="button" data-q="= 12*7">= 12*7</button>
+                <button class="demo-chip" type="button" data-q="C:\Users\">C:\Users\</button>
+                <button class="demo-chip" type="button" data-q="kill chrome">kill chrome</button>
+                <button class="demo-chip" type="button" data-q=">">Commandes &gt;</button>
+              </div>
+
+              <div class="demo-list" id="demo-list" role="listbox" aria-label="Résultats simulés"></div>
+
+              <div class="demo-quick" aria-label="Tuiles de paramètres rapides">
+                <button class="demo-qtile" type="button" data-title="Wi-Fi" aria-pressed="true">📶 Wi-Fi</button>
+                <button class="demo-qtile" type="button" data-title="Bluetooth" aria-pressed="false">ᛒ Bluetooth</button>
+                <button class="demo-qtile" type="button" data-title="Sortie audio" aria-pressed="true">🎧 Casque</button>
+                <button class="demo-qtile" type="button" data-title="Éveil" aria-pressed="false">☕ Éveil</button>
+              </div>
             </div>
           </div>
-
-          <div class="demo-search-wrap">
-            <input class="demo-search-input" id="demo-search" type="search" placeholder="Rechercher, = calcul, ? web, > cmd…" aria-label="Tester la recherche BureauCache" autocomplete="off">
-          </div>
-
-          <div class="demo-chips" aria-label="Exemples rapides de recherche">
-            <button class="demo-chip" type="button" data-q="= 12*7">= 12*7</button>
-            <button class="demo-chip" type="button" data-q="5 km en miles">5 km en miles</button>
-            <button class="demo-chip" type="button" data-q="asasin">asasin</button>
-            <button class="demo-chip" type="button" data-q="> veille">&gt; veille</button>
-            <button class="demo-chip" type="button" data-q="">Tout</button>
-          </div>
-
-          <div class="demo-widgets">
-            <div class="demo-widget"><strong>20:25</strong><span>lundi 30 novembre</span></div>
-            <div class="demo-widget"><strong>14° · Lyon</strong><span>Éclaircies · 3 j</span></div>
-            <div class="demo-widget"><strong>130 Go libres</strong><span>Nettoyage au clic droit</span></div>
-            <div class="demo-widget"><strong>Corbeille</strong><span>3 éléments</span></div>
-          </div>
-
-          <div class="demo-quick" aria-label="Tuiles Paramètres rapides simulées">
-            <button class="demo-qtile" type="button" data-title="Son" aria-pressed="true"><strong>Son</strong>72 %</button>
-            <button class="demo-qtile" type="button" data-title="Luminosité" aria-pressed="false"><strong>Lum.</strong>80 %</button>
-            <button class="demo-qtile" type="button" data-title="Wi-Fi" aria-pressed="true"><strong>Wi-Fi</strong>Connecté</button>
-            <button class="demo-qtile" type="button" data-title="Bluetooth" aria-pressed="false"><strong>Bluetooth</strong>1 actif</button>
-          </div>
-
-          <div class="demo-list" id="demo-list" role="listbox" aria-label="Éléments du bureau simulés"></div>
         </div>
-      </div>
-    </div>
-    <p class="demo-caption">Essaie-le : tape <code>= 12*7</code>, <code>5 km en miles</code>, <code>&gt; veille</code> ou <code>asasin</code> dans la recherche, clique sur les tuiles ou change de mode.</p>
-  </section>
+      </section>
 
-  <section class="section wrap" id="vitrine">
-    <p class="section-kicker">Vitrine</p>
-    <h2 class="section-head">Ce que fait <span class="sky">BureauCache</span></h2>
+      <!-- Vitrine / Posts -->
+      <section id="fonctionnalites">
+        <header class="major">
+          <p class="kicker">Tour d'horizon</p>
+          <h2>Tout ce que Lustr apporte au quotidien</h2>
+        </header>
+        <div class="posts">
+          <article>
+            <div class="post-visual" aria-hidden="true">
+              <div class="mini-ui-bar"><span>◆ Lustr · Barre en haut</span><span class="mini-ui-tag">macOS</span></div>
+              <div class="mini-ui-bar"><span>🚀 Dock centré · Verre flouté</span><span class="mini-ui-tag">DWM</span></div>
+              <div class="mini-ui-bar"><span>🎧 Casque · Zone ^ 4 col.</span><span class="mini-ui-tag">1 clic</span></div>
+            </div>
+            <h3>Interface façon macOS &amp; Barre</h3>
+            <p>Barre des tâches réversible sur les 4 bords, icônes centrées façon Dock, Menu Démarrer centré, glissement fluide en masquage auto et sortie audio en un clic.</p>
+            <ul class="actions">
+              <li><a href="guide.html#barre" class="button small">En savoir plus</a></li>
+            </ul>
+          </article>
 
-    <div class="tile-row" id="vitrine-tabs" role="tablist" aria-label="Fonctionnalités de BureauCache">
-      <button class="tile" type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
-        <span>Panneau &amp; Ouverture</span>
-      </button>
-      <button class="tile" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span>Recherche universelle</span>
-      </button>
-      <button class="tile" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-        <span>Rangement auto</span>
-      </button>
-      <button class="tile" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        <span>Outils &amp; Widgets</span>
-      </button>
-      <button class="tile" type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="16" x2="22" y2="16"/></svg>
-        <span>Barre des tâches</span>
-      </button>
-      <button class="tile" type="button" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
-        <span>Personnalisation</span>
-      </button>
-      <button class="tile" type="button" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span>Démarrer en 1 min</span>
-      </button>
-    </div>
+          <article>
+            <div class="post-visual" aria-hidden="true">
+              <div class="mini-ui-bar"><span>🎮 Steam · Epic · Xbox</span><span class="mini-ui-tag">Local</span></div>
+              <div class="mini-ui-bar"><span>📂 C:\Users\ · Tab / Maj+Tab</span><span class="mini-ui-tag">Chemin</span></div>
+              <div class="mini-ui-bar"><span>⚡ Ctrl+Alt+Espace · Ctrl+K</span><span class="mini-ui-tag">Direct</span></div>
+            </div>
+            <h3>Recherche, jeux &amp; chemins</h3>
+            <p>Tolérance aux fautes et aux titres, lecture locale des jeux installés avec pochettes Steam, navigation dans les dossiers, alias web et <code>kill</code> sécurisé.</p>
+            <ul class="actions">
+              <li><a href="guide.html#recherche" class="button small">Voir les syntaxes</a></li>
+            </ul>
+          </article>
 
-    <div id="vitrine-panels">
-      <div class="feature-grid" id="panel-0" role="tabpanel" aria-labelledby="tab-0">
-        <div class="feature-copy">
-          <h3>Un panneau à la <span class="sky">demande</span></h3>
-          <p>Garde un fond d'écran dégagé et retrouve tout ton bureau en une fraction de seconde sur un bord de l'écran, en mode liste ou grille.</p>
-          <ul>
-            <li><strong>Quatre déclencheurs</strong> : toucher du bord gauche/droit (zone et délai 0–1000 ms), <strong>bouton flottant déplaçable (4.1)</strong>, raccourci <span class="kbd-combo"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></span> ou icône près de l'horloge.</li>
-            <li><strong>Plein écran respecté</strong> : se désactive automatiquement pendant les jeux, vidéos et présentations.</li>
-            <li><strong>Épingle &amp; Aperçu</strong> : <kbd>Ctrl</kbd>+<kbd>P</kbd> réserve l'espace écran ; le survol affiche un aperçu des images, PDF et vidéos.</li>
-          </ul>
-        </div>
-        <div class="feature-art">
-          <div class="art-label">Contrôles &amp; raccourcis instantanés</div>
-          <div class="keycap-grid">
-            <div class="keycap-card"><div class="kbd-combo"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></div><strong>Ouvrir / Fermer</strong><span>Partout sur Windows</span></div>
-            <div class="keycap-card"><div class="kbd-combo"><kbd>Ctrl</kbd>+<kbd>P</kbd></div><strong>Épingler</strong><span>Réserve la largeur (260–560 px)</span></div>
-            <div class="keycap-card"><div class="kbd-combo"><kbd>Ctrl</kbd>+<kbd>G</kbd></div><strong>Liste / Grille</strong><span>Bascule immédiate</span></div>
-            <div class="keycap-card"><div class="kbd-combo"><kbd>F1</kbd></div><strong>Aide clavier</strong><span>Affichage interactif</span></div>
-          </div>
-          <div class="art-foot">
-            <span>Suit toujours le bureau virtuel actif et gère le multi-écrans.</span>
-            <a href="#demo">Tester en haut de page ↑</a>
-          </div>
-        </div>
-      </div>
+          <article>
+            <div class="post-visual" aria-hidden="true">
+              <div class="mini-ui-bar"><span>🎮 A Ouvrir · B Fermer · Y ★</span><span class="mini-ui-tag">Xbox</span></div>
+              <div class="mini-ui-bar"><span>📊 Ouvert 12 fois · Hier</span><span class="mini-ui-tag">450 ms</span></div>
+              <div class="mini-ui-bar"><span>↕ Tri : Nom · Usage · Récents</span><span class="mini-ui-tag">Favoris</span></div>
+            </div>
+            <h3>Manette Xbox &amp; carte de détails</h3>
+            <p>Navigue depuis ton canapé avec un bandeau d'aide contextuel. La carte de détails suit au survol, au clavier ou à la manette avec le compteur d'ouvertures.</p>
+            <ul class="actions">
+              <li><a href="demo.html" class="button small">Tester à la manette</a></li>
+            </ul>
+          </article>
 
-      <div class="feature-grid" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden>
-        <div class="feature-copy">
-          <h3>Trouve tout, sans <span class="sky">fautes</span></h3>
-          <p>Tape dès l'ouverture du panneau : BureauCache cherche à la fois sur ton bureau, dans tes programmes, tes paramètres Windows et tes documents.</p>
-          <ul>
-            <li><strong>Tolérante aux fautes</strong> : <code>asasin</code> trouve <em>Assassin's Creed</em> ; trouve aussi les <strong>fenêtres ouvertes (4.1)</strong> pour y basculer d'un coup.</li>
-            <li><strong>Calculs &amp; conversions</strong> : <code>= 12*7</code> calcule et copie ; <code>5 km en miles</code> ou <code>30 °C en F</code> convertit sur 8 grandeurs.</li>
-            <li><strong>Web, commandes &amp; contenu</strong> : <code>?</code> recherche web, <code>&gt;</code> commandes système, plus l'index Windows Search dans le texte des documents.</li>
-          </ul>
-        </div>
-        <div class="feature-art">
-          <div class="art-label">Syntaxes de recherche universelle</div>
-          <div class="art-stack">
-            <div class="art-row"><code>asasin</code><span>→ Assassin's Creed (tolérance aux fautes)</span></div>
-            <div class="art-row"><code>= (150+25)*1.2</code><span>→ 210 (Entrée copie le résultat)</span></div>
-            <div class="art-row"><code>2 Go en Mo</code><span>→ 2000 Mo (8 dimensions, 6 chiffres)</span></div>
-            <div class="art-row"><code>? météo lyon</code><span>→ Google, Bing ou DuckDuckGo</span></div>
-            <div class="art-row"><code>&gt; veille</code><span>→ Commandes système Windows</span></div>
-          </div>
-          <div class="art-foot">
-            <span>Ctrl+Entrée ouvre le dossier · Ctrl+Maj+Entrée lance en admin.</span>
-            <a href="guide.html#recherche">Toutes les syntaxes →</a>
-          </div>
-        </div>
-      </div>
+          <article>
+            <div class="post-visual" aria-hidden="true">
+              <div class="mini-ui-bar"><span>🎨 Pipette · #38BDF8 / rgb()</span><span class="mini-ui-tag">Loupe</span></div>
+              <div class="mini-ui-bar"><span>🔒 Locksmith · Fermer / Arrêter</span><span class="mini-ui-tag">Fichiers</span></div>
+              <div class="mini-ui-bar"><span>📌 Win+Ctrl+T · ☕ Éveil</span><span class="mini-ui-tag">Outils</span></div>
+            </div>
+            <h3>Outils inspirés de PowerToys</h3>
+            <p>Pipette couleur, Locksmith pour débloquer un fichier, Modèles « Nouveau », Éveil sans veille, Premier plan et collage intelligent depuis l'historique.</p>
+            <ul class="actions">
+              <li><a href="guide.html#outils" class="button small">Découvrir les outils</a></li>
+            </ul>
+          </article>
 
-      <div class="feature-grid" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-        <div class="feature-copy">
-          <h3>Ton bureau rangé <span class="sky">tout seul</span></h3>
-          <p>Classe automatiquement tes éléments par type ou crée tes propres groupes, tout en laissant BureauCache archiver les fichiers oubliés sans jamais rien casser.</p>
-          <ul>
-            <li><strong>Favoris &amp; Catégories</strong> : <kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd> pour lancer, groupes automatiques ou personnalisés avec icône et couleur, et badge <em>Nouveau</em>.</li>
-            <li><strong>Rangement automatique en tâche de fond</strong> : déplace les fichiers inactifs (30 à 180 j) vers <code>Archive du bureau</code> ou selon 20 règles sur mesure.</li>
-            <li><strong>Protection stricte &amp; annulation</strong> : favoris, raccourcis, fichiers ouverts et récents Windows ne partent jamais ; un journal complet permet de tout remettre d'un clic.</li>
-          </ul>
+          <article>
+            <div class="post-visual" aria-hidden="true">
+              <div class="mini-ui-bar"><span>🧹 Rangement auto · FileId NTFS</span><span class="mini-ui-tag">Sûr</span></div>
+              <div class="mini-ui-bar"><span>🛡 Watchdog · --restore</span><span class="mini-ui-tag">Garanti</span></div>
+              <div class="mini-ui-bar"><span>🔐 SHA-256 + RSA-3072</span><span class="mini-ui-tag">Signé</span></div>
+            </div>
+            <h3>Rangement sûr &amp; mises à jour signées</h3>
+            <p>Archive les fichiers anciens hors fichiers ouverts avec annulation complète, sauvegarde quotidienne et mises à jour vérifiées par signature RSA-3072.</p>
+            <ul class="actions">
+              <li><a href="guide.html#organisation" class="button small">Sécurité &amp; rangement</a></li>
+            </ul>
+          </article>
+
+          <article>
+            <div class="post-visual" aria-hidden="true">
+              <div class="mini-ui-bar"><span>🎨 Thèmes · Teinte · Opacité</span><span class="mini-ui-tag">7:1</span></div>
+              <div class="mini-ui-bar"><span>🖼 Image de fond · 12 icônes</span><span class="mini-ui-tag">Perso</span></div>
+              <div class="mini-ui-bar"><span>🌍 FR · EN · ES · Contraste</span><span class="mini-ui-tag">A11y</span></div>
+            </div>
+            <h3>Personnalisation sans compromis</h3>
+            <p>Coins, opacité, polices, image de fond et 12 icônes personnalisables. Lustr protège automatiquement le contraste (7:1) et prend en charge les lecteurs d'écran.</p>
+            <ul class="actions">
+              <li><a href="guide.html#personnalisation" class="button small">Options d'apparence</a></li>
+            </ul>
+          </article>
         </div>
-        <div class="feature-art">
-          <div class="art-label">Pipeline de rangement sécurisé</div>
-          <div class="art-stack">
-            <div class="art-row"><strong>1. Vérification des protections</strong><span>Favoris, .lnk, fichiers ouverts et récents gardés</span></div>
-            <div class="art-row"><strong>2. Règles &amp; ancienneté</strong><span>Extensions / mots-clés + seuil 30–180 jours</span></div>
-            <div class="art-row"><strong>3. Déplacement en arrière-plan</strong><span>Jusqu'à 1 000 éléments par passage sans figer l'UI</span></div>
-            <div class="art-row"><strong>4. Journal d'annulation NTFS</strong><span>Restauration exacte depuis les Paramètres</span></div>
+      </section>
+
+      <!-- Retours & Transparence -->
+      <section id="retours">
+        <header class="major">
+          <p class="kicker">Transparence &amp; qualité</p>
+          <h2>Problèmes connus, idées &amp; suivi</h2>
+        </header>
+
+        <div class="compteurs">
+          <div class="compteur"><span class="n" id="n-ouverts">–</span><span class="l">Problèmes connus ouverts</span></div>
+          <div class="compteur"><span class="n" id="n-corriges">–</span><span class="l">Problèmes corrigés</span></div>
+          <div class="compteur"><span class="n" id="n-attente">–</span><span class="l">Signalements à trier (GitHub)</span></div>
+        </div>
+
+        <p class="aide" id="maj-liste"></p>
+        <p class="etat" id="etat" role="status">Chargement du suivi…</p>
+
+        <div class="grille-2">
+          <div class="carte">
+            <h3>En cours et connus</h3>
+            <ul class="liste" id="ouverts"></ul>
+            <p style="margin-top:1rem;margin-bottom:0;"><a href="problemes.html" class="button small">Tout voir et filtrer</a></p>
           </div>
-          <div class="art-foot">
-            <span>Ctrl+Z annule aussi le dernier renommage ou suppression.</span>
-            <a href="guide.html#organisation">Voir les règles →</a>
+          <div class="carte">
+            <h3>Idées retenues</h3>
+            <ul class="liste" id="idees"></ul>
+            <ul class="actions" style="margin-top:1rem;">
+              <li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml" class="button small primary">Signaler un bug</a></li>
+              <li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml" class="button small">Proposer une idée</a></li>
+            </ul>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="feature-grid" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-        <div class="feature-copy">
-          <h3>Des outils prêts en <span class="sky">un clic</span></h3>
-          <p>La version 4.1 enrichit le panneau et les Paramètres rapides d'outils inspirés de PowerToys, codés sans aucune dépendance externe.</p>
-          <ul>
-            <li><strong>Nouveau depuis un modèle &amp; Pipette (4.1)</strong> : crée sur le bureau un dossier, fichier texte ou copie depuis <code>modeles\</code> ; capture n'importe quel pixel avec loupe (<code>#RRGGBB</code> / <code>rgb</code>).</li>
-            <li><strong>Qui utilise ce fichier ? &amp; Premier plan (4.1)</strong> : identifie les programmes qui verrouillent un fichier, et garde une fenêtre au premier plan via <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd>.</li>
-            <li><strong>Widgets, Météo, Nettoyage &amp; Presse-papiers</strong> : météo Open-Meteo 3 j, nettoyage ciblé après confirmation, Éveil (anti-veille) et collage propre en RAM.</li>
-          </ul>
-        </div>
-        <div class="feature-art">
-          <div class="art-label">Les 6 outils du panneau &amp; nouveautés 4.1</div>
-          <div class="art-grid-3">
-            <div class="art-mini-tile"><strong>Calculatrice</strong><span>Préfixe =</span></div>
-            <div class="art-mini-tile"><strong>Recherche</strong><span>Web ?</span></div>
-            <div class="art-mini-tile"><strong>Nettoyage</strong><span>Ciblé &amp; sûr</span></div>
-            <div class="art-mini-tile"><strong>Météo</strong><span>Open-Meteo 3 j</span></div>
-            <div class="art-mini-tile"><strong>Nouveau</strong><span>Modèles (4.1)</span></div>
-            <div class="art-mini-tile"><strong>Pipette</strong><span>#hex / rgb (4.1)</span></div>
-          </div>
-          <div class="art-foot">
-            <span>Plus : Locksmith, Éveil et collage brut/nettoyé/une ligne.</span>
-            <a href="guide.html#outils">Découvrir les outils →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-grid" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
-        <div class="feature-copy">
-          <h3>Une barre sur mesure, <span class="sky">4 bords</span></h3>
-          <p>Active une barre des tâches BureauCache sur le bord de ton choix (bas, haut, gauche ou droite) : la barre Windows est masquée proprement, sans modifier Explorer.</p>
-          <ul>
-            <li><strong>Disposition &amp; glissement fluide (4.1)</strong> : icônes à gauche ou centrées, 3 tailles, masquage automatique avec glissement progressif et panneau placé sur le bord opposé.</li>
-            <li><strong>Fenêtres &amp; Menu Démarrer centré (4.1)</strong> : vignettes DWM en direct au survol, icône de dossier dynamique sur l'Explorateur, épingles glisser-déposer et Démarrer façon Windows 11.</li>
-            <li><strong>Panneaux assortis</strong> : Paramètres rapides (volume, luminosité, Wi-Fi, Bluetooth, média, batterie, Éveil), Notifications, Calendrier météo et zone <code>^</code>.</li>
-          </ul>
-        </div>
-        <div class="feature-art">
-          <div class="art-label">Écosystème complet de la barre BureauCache</div>
-          <div class="art-stack">
-            <div class="art-row"><strong>4 bords de l'écran</strong><span>Bas, haut, gauche ou droite · sans conflit panneau</span></div>
-            <div class="art-row"><strong>Menu Démarrer 4.1</strong><span>Centré ou à gauche, raccourcis perso, session</span></div>
-            <div class="art-row"><strong>Paramètres rapides</strong><span>Tuiles Wi-Fi / BT / Éveil + curseurs son &amp; écran</span></div>
-            <div class="art-row"><strong>100 % réversible</strong><span>Quitter ou --restore rend la barre Windows</span></div>
-          </div>
-          <div class="art-foot">
-            <span>Aucune injection dans explorer.exe.</span>
-            <a href="guide.html#barre">Configurer la barre →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-grid" id="panel-5" role="tabpanel" aria-labelledby="tab-5" hidden>
-        <div class="feature-copy">
-          <h3>Ton style, lisibilité <span class="sky">garantie</span></h3>
-          <p>Adapte chaque couleur, forme et taille avec aperçu en direct et boutons <em>OK / Annuler / Appliquer</em> — BureauCache veille automatiquement sur le contraste.</p>
-          <ul>
-            <li><strong>6 thèmes prêts &amp; couleurs libres</strong> : Classique, Minuit, Forêt, Prune, Ambre, Ardoise, suivi de l'accent Windows, teinte personnalisée et image de fond.</li>
-            <li><strong>Formes, opacité &amp; polices</strong> : coins (carrés à prononcés), opacité (60–100 % avec plancher de lisibilité 7:1 / 4,5:1), vitesse d'animation et 5 polices d'interface.</li>
-            <li><strong>12 icônes perso &amp; accessibilité</strong> : remplace les icônes par tes PNG/ICO/JPG/BMP, Contraste élevé Windows, lecteurs d'écran et 3 langues (FR, EN, ES).</li>
-          </ul>
-        </div>
-        <div class="feature-art">
-          <div class="art-label">6 thèmes prêts inclus</div>
-          <div class="preset-swatches">
-            <div class="swatch-pill"><span class="swatch-dot classique" aria-hidden="true"></span>Classique</div>
-            <div class="swatch-pill"><span class="swatch-dot minuit" aria-hidden="true"></span>Minuit</div>
-            <div class="swatch-pill"><span class="swatch-dot foret" aria-hidden="true"></span>Forêt</div>
-            <div class="swatch-pill"><span class="swatch-dot prune" aria-hidden="true"></span>Prune</div>
-            <div class="swatch-pill"><span class="swatch-dot ambre" aria-hidden="true"></span>Ambre</div>
-            <div class="swatch-pill"><span class="swatch-dot ardoise" aria-hidden="true"></span>Ardoise</div>
-          </div>
-          <div class="art-foot">
-            <span>Flou en direct ou capture maîtrisée dans Apparence.</span>
-            <a href="guide.html#personnalisation">Options d'apparence →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-grid" id="panel-6" role="tabpanel" aria-labelledby="tab-6" hidden>
-        <div class="feature-copy">
-          <h3>Lance-le, rien à <span class="sky">configurer</span></h3>
-          <p>Un seul exécutable léger compilé pour .NET Framework 4.8, déjà présent dans Windows 10 (1903+) et Windows 11. Aucun installateur lourd, aucun privilège requis.</p>
-          <ul>
-            <li><strong>1. Télécharger &amp; lancer</strong> : récupère <code>BureauCache.exe</code> sur GitHub Releases et exécute-le immédiatement en mode portable.</li>
-            <li><strong>2. Installer en un clic (optionnel)</strong> : clique sur <em>Installer</em> dans <em>Paramètres → Général</em> pour l'installer dans <code>%LOCALAPPDATA%\Programs\BureauCache\</code>.</li>
-            <li><strong>3. Piloter près de l'horloge</strong> : clic gauche ouvre le panneau, double-clic ouvre les Paramètres, clic droit ouvre le menu complet (avec visite guidée en 6 écrans).</li>
-          </ul>
-        </div>
-        <div class="feature-art">
-          <div class="art-label">Indicateurs de l'icône près de l'horloge</div>
-          <div class="art-stack">
-            <div class="art-row"><strong>Clic gauche</strong><span>Ouvre ou ferme le panneau</span></div>
-            <div class="art-row"><strong>Double-clic</strong><span>Ouvre les Paramètres</span></div>
-            <div class="art-row"><strong>Clic droit</strong><span>Menu complet, Aide et retours, Quitter</span></div>
-          </div>
-          <div class="tray-legend">
-            <span><span class="dot-info orange" aria-hidden="true"></span>Point orange : mise à jour disponible</span>
-            <span><span class="dot-info vert" aria-hidden="true"></span>Point vert : nouveaux fichiers sur le bureau</span>
-          </div>
-          <div class="art-foot">
-            <span>Tout se sauvegarde dans %APPDATA%\BureauCache\.</span>
-            <a href="guide.html">Lire le guide complet →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" aria-label="Sécurité et confidentialité">
-    <p class="section-kicker">Confiance &amp; vie privée</p>
-    <h2 class="section-head">Sûr, réversible, <span class="sky">transparent</span></h2>
-    <div class="grid-3">
-      <article class="panel">
-        <h4>Zéro modification système</h4>
-        <p>Ne touche ni à <code>explorer.exe</code> ni à <code>HKLM</code>. Tout vit dans <code>%APPDATA%\BureauCache\</code>, et un processus Watchdog réaffiche immédiatement icônes et barre Windows en cas d'arrêt brutal.</p>
-      </article>
-      <article class="panel">
-        <h4>Mises à jour signées RSA-3072</h4>
-        <p>Chaque mise à jour vérifie son empreinte SHA-256 et une signature cryptographique RSA-3072 (clé privée hors GitHub), avec essai au lancement et retour arrière automatique si besoin. Sauvegardes quotidiennes sur 7 jours.</p>
-      </article>
-      <article class="panel">
-        <h4>Vie privée respectée</h4>
-        <p>Historique du presse-papiers coupé par défaut, limité à 20 textes en RAM uniquement (mots de passe ignorés). Notifications jamais stockées. Ce site est 100 % statique, sans cookie ni traqueur.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section wrap" id="retours">
-    <div class="section-top">
-      <div>
-        <p class="section-kicker">Communauté &amp; suivi</p>
-        <h2 class="section-head">Suivi des retours &amp; <span class="sky">problèmes connus</span></h2>
-      </div>
-      <a class="lien-page" href="problemes.html">Liste complète, filtres &amp; Discussions →</a>
-    </div>
-
-    <div class="actions">
-      <a class="ghost" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a>
-      <a class="ghost" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml">Proposer une idée</a>
-      <a class="ghost" href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions d'entraide</a>
-    </div>
-
-    <div class="resume" aria-live="polite">
-      <a class="chiffre" href="problemes.html#en-cours"><span id="n-ouverts">–</span> problèmes connus ou en cours</a>
-      <a class="chiffre" href="problemes.html#corriges"><span id="n-corriges">–</span> problèmes corrigés</a>
-      <div class="chiffre"><span id="n-attente">–</span> retours en attente d'examen</div>
-    </div>
-    <p class="etat" id="etat" role="status">Chargement…</p>
-    <p class="discret" id="maj-liste"></p>
-
-    <div class="grille-2">
-      <div>
-        <h3>Problèmes en cours et connus</h3>
-        <p class="aide">Les corrections en cours d'abord. <a class="lien-page" href="problemes.html">Voir toute la liste</a>.</p>
-        <ul class="liste" id="ouverts"></ul>
-      </div>
-      <div>
-        <h3>Idées retenues</h3>
-        <p class="aide">Propositions validées pour les prochaines versions.</p>
-        <ul class="liste" id="idees"></ul>
-      </div>
-    </div>
-
-    <div class="regles carte">
-      <h3>Comment fonctionne le suivi ?</h3>
-      <ol>
-        <li>Tu envoies un signalement ou une idée via le formulaire (depuis BureauCache : clic droit près de l'horloge → <strong>Aide et retours</strong> pour pré-remplir les versions).</li>
-        <li>Le développeur vérifie et reproduit le souci ; s'il est confirmé, il entre dans la <a href="problemes.html">liste des problèmes connus</a> avec un fil dédié dans GitHub Discussions.</li>
-        <li>Une fois le correctif publié, il passe dans l'onglet <strong>Corrigés</strong> avec le numéro de version correspondant.</li>
-      </ol>
-      <p><strong>Faille de sécurité :</strong> ne la publie jamais publiquement. <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Signale-la en privé</a>.</p>
-    </div>
-  </section>
-
-  <section class="section wrap">
-    <div class="cta-banner">
-      <div>
-        <h2>Prêt à ranger ton <span class="sky">bureau ?</span></h2>
-        <p>BureauCache 4.1 est gratuit, portable, sans droits admin et sous licence MIT.</p>
-      </div>
-      <div class="actions">
-        <a class="cta-primary" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger 4.1</a>
-        <a class="ghost" href="guide.html">Guide complet</a>
-        <a class="ghost gold-btn" href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="pied">
-  <div class="wrap pied-inner">
-    <div>
-      <strong>BureauCache</strong>
-      <div class="pied-liens">
-        <a href="guide.html">Guide &amp; raccourcis</a>
-        <a href="problemes.html">Problèmes connus</a>
-        <a href="https://github.com/Kuroi1998/BureauCache/releases/latest">Téléchargements</a>
-        <a href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions</a>
-        <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Sécurité</a>
-        <a href="https://github.com/sponsors/Kuroi1998">Soutenir le projet</a>
-      </div>
-    </div>
-    <div class="pied-legal">
-      Logiciel Windows gratuit et open source sous licence MIT. Données météo <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.
     </div>
   </div>
-</footer>
 
-<script src="theme.js?v=20261206d"></script>
-<script src="site.js?v=20261206d"></script>
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="inner">
+
+      <section id="search" class="alt">
+        <form id="sidebar-search-form">
+          <input type="search" id="sidebar-query" placeholder="Aller dans le guide (ex. raccourcis, dock)…" autocomplete="off" aria-label="Rechercher dans le site">
+        </form>
+      </section>
+
+      <nav id="menu" aria-label="Menu principal">
+        <header class="major">
+          <h2>Menu</h2>
+        </header>
+        <ul>
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="#macos">Interface macOS</a></li>
+          <li><a href="#simulateur">Simulateur en direct</a></li>
+          <li>
+            <span class="opener">Fonctionnalités</span>
+            <ul>
+              <li><a href="#fonctionnalites">Tour d'horizon</a></li>
+              <li><a href="guide.html#barre">Barre &amp; Dock macOS</a></li>
+              <li><a href="guide.html#recherche">Recherche, jeux &amp; chemins</a></li>
+              <li><a href="guide.html#outils">Outils &amp; manette Xbox</a></li>
+            </ul>
+          </li>
+          <li><a href="demo.html">Démo interactive</a></li>
+          <li>
+            <span class="opener">Documentation</span>
+            <ul>
+              <li><a href="guide.html">Guide complet</a></li>
+              <li><a href="guide.html#raccourcis">Raccourcis clavier</a></li>
+              <li><a href="guide.html#faq">FAQ &amp; dépannage</a></li>
+            </ul>
+          </li>
+          <li><a href="problemes.html">Problèmes connus</a></li>
+        </ul>
+      </nav>
+
+      <section>
+        <header class="major">
+          <h2>Nouveautés Lustr</h2>
+        </header>
+        <div class="mini-posts">
+          <article>
+            <h4>Interface façon macOS</h4>
+            <p>Barre supérieure, Dock centré, Menu Démarrer centré, sortie audio en 1 clic et zone ^ en grille 4 colonnes.</p>
+          </article>
+          <article>
+            <h4>Jeux, chemins &amp; Recherche directe</h4>
+            <p>Steam, Epic et Xbox lus localement, navigation <code>C:\</code> / <code>~\</code>, <code>Ctrl+Alt+Espace</code> et <code>Ctrl+K</code>.</p>
+          </article>
+          <article>
+            <h4>Manette Xbox &amp; carte 450 ms</h4>
+            <p>Pilotage complet à la manette avec bandeau d'aide et suivi d'ouverture des éléments.</p>
+          </article>
+        </div>
+        <ul class="actions" style="margin-top:1rem;">
+          <li><a href="guide.html" class="button small">Lire le guide</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <header class="major">
+          <h2>Liens utiles</h2>
+        </header>
+        <ul class="contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <a href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger sur GitHub</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <a href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions Q&amp;A</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <a href="https://github.com/sponsors/Kuroi1998">Soutenir (GitHub Sponsors)</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Signaler une faille (privé)</a>
+          </li>
+        </ul>
+      </section>
+
+      <footer id="footer">
+        <p class="copyright">
+          &copy; Lustr (projet Kuroi1998 / BureauCache) · Licence MIT.<br>
+          Interface inspirée d'Editorial (HTML5 UP). Aucun traceur, aucun cookie.
+        </p>
+      </footer>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="theme.js?v=20261220a"></script>
+<script src="site.js?v=20261220a"></script>
 </body>
 </html>

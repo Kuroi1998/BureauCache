@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="bcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7aceff"/><stop offset="55%" stop-color="#5682ff"/><stop offset="100%" stop-color="#7a2cff"/></linearGradient></defs><rect x="3" y="5" width="26" height="20" rx="3.5" fill="url(#bcg)"/><rect x="6" y="8" width="8.5" height="6" rx="1.5" fill="#fff" opacity=".95"/><rect x="6" y="16" width="8.5" height="6" rx="1.5" fill="#fff" opacity=".62"/><rect x="11" y="26.5" width="10" height="2" rx="1" fill="#5682ff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="lustr-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="lustr-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" rx="7.5" fill="url(#lustr-bg)"/>
+  <rect x="5.5" y="6" width="10.5" height="15" rx="2.5" fill="url(#lustr-glass)"/>
+  <rect x="7.5" y="8.5" width="6.5" height="2" rx="1" fill="#6366f1" opacity="0.75"/>
+  <rect x="7.5" y="12.5" width="6.5" height="2" rx="1" fill="#6366f1" opacity="0.45"/>
+  <rect x="7.5" y="16.5" width="4.5" height="2" rx="1" fill="#6366f1" opacity="0.45"/>
+  <rect x="8.5" y="23.5" width="15" height="3" rx="1.5" fill="#ffffff" opacity="0.95"/>
+  <circle cx="19.5" cy="10.5" r="2" fill="#ffffff" opacity="0.5"/>
+  <circle cx="24" cy="10.5" r="2" fill="#ffffff" opacity="0.35"/>
+</svg>
