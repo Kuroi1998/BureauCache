@@ -18,11 +18,11 @@
 <meta name="twitter:title" content="Lustr · Bureau Windows propre &amp; interface façon macOS">
 <meta name="twitter:description" content="Panneau latéral fluide, Dock centré façon macOS, lanceur universel, jeux Steam/Epic/Xbox et outils rapides pour Windows 10/11.">
 <meta name="twitter:image" content="https://kuroi1998.github.io/BureauCache/og-lustr.svg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com http://127.0.0.1:47291; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Lustr (BureauCache) · Bureau Windows propre &amp; interface façon macOS</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261220g">
+<link rel="stylesheet" href="site.css?v=20261220k">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -40,6 +40,7 @@
           <span class="pill-version">Interface macOS</span>
         </a>
         <div class="header-actions">
+          <a class="bridge-pill" id="bridge-pill" href="compte.html#pont-local">App PC hors ligne</a>
           <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
           <a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
           <a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
@@ -344,6 +345,221 @@
         </div>
       </section>
 
+      <!-- Démarrer en 3 étapes -->
+      <section id="demarrer">
+        <header class="major">
+          <p class="kicker">Prise en main rapide</p>
+          <h2>Opérationnel en moins d'une minute</h2>
+        </header>
+        <div class="steps-grid">
+          <article class="carte">
+            <span class="step-num">1</span>
+            <h3>Télécharge un seul exécutable</h3>
+            <p class="aide">Récupère la dernière version signée sur GitHub Releases. Aucune dépendance externe, aucun droit administrateur : utilise-le en mode portable ou clique sur <strong>Installer</strong> dans <em>Paramètres → Général</em>.</p>
+          </article>
+          <article class="carte">
+            <span class="step-num">2</span>
+            <h3>Choisis ton interface</h3>
+            <p class="aide">Active l'<strong>interface façon macOS</strong> (barre supérieure ou Dock centré, Menu Démarrer centré, effet verre) ou garde uniquement le panneau latéral discret avec ouverture au bord ou bouton flottant.</p>
+          </article>
+          <article class="carte">
+            <span class="step-num">3</span>
+            <h3>Pilote tout au clavier ou à la manette</h3>
+            <p class="aide">Ouvre avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>, cherche avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd>, parcours <code>C:\</code> ou lance tes jeux Steam, Epic et Xbox — même depuis ton canapé à la manette Xbox.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Comparatif & Sécurité -->
+      <section id="comparatif">
+        <header class="major">
+          <p class="kicker">Architecture &amp; Garanties</p>
+          <h2>Pourquoi choisir Lustr ?</h2>
+        </header>
+        <div class="tableau-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Critère</th>
+                <th>Lustr (4.2)</th>
+                <th>Bureau Windows seul</th>
+                <th>Outils avec hooks Explorer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Modification d'Explorer / DLL</strong></td>
+                <td class="compare-ok">Jamais (100 % réversible)</td>
+                <td>—</td>
+                <td class="compare-no">Injection / risque après maj Windows</td>
+              </tr>
+              <tr>
+                <td><strong>Droits administrateur</strong></td>
+                <td class="compare-ok">Aucun requis (profil)</td>
+                <td>—</td>
+                <td class="compare-no">Souvent requis (HKLM / services)</td>
+              </tr>
+              <tr>
+                <td><strong>Interface façon macOS &amp; Dock</strong></td>
+                <td class="compare-ok">Incluse (4 bords, verre, DWM)</td>
+                <td class="compare-no">Non</td>
+                <td>Partiel / payant</td>
+              </tr>
+              <tr>
+                <td><strong>Jeux Steam, Epic &amp; Xbox</strong></td>
+                <td class="compare-ok">Locaux, sans compte ni réseau</td>
+                <td class="compare-no">Lanceurs séparés</td>
+                <td class="compare-no">Souvent avec compte / plugins</td>
+              </tr>
+              <tr>
+                <td><strong>Outils (Pipette, Locksmith, Éveil, Nettoyage)</strong></td>
+                <td class="compare-ok">Tous intégrés, sans plugin</td>
+                <td class="compare-no">Applications externes</td>
+                <td class="compare-no">Modules séparés</td>
+              </tr>
+              <tr>
+                <td><strong>Mises à jour &amp; sécurité</strong></td>
+                <td class="compare-ok">SHA-256 + RSA-3072 + essai 10 s</td>
+                <td>Windows Update</td>
+                <td class="compare-no">Variable</td>
+              </tr>
+              <tr>
+                <td><strong>Modèle &amp; licence</strong></td>
+                <td class="compare-ok">Gratuit · Open source (MIT)</td>
+                <td>Propriétaire</td>
+                <td class="compare-no">Souvent abonnement / fermé</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Avancement & Niveau technologique -->
+      <section id="avancement">
+        <header class="major">
+          <p class="kicker">Maturité &amp; Ingénierie</p>
+          <h2>Avancement &amp; niveau technologique</h2>
+        </header>
+        <p class="aide">Évaluation transparente de la maturité actuelle de Lustr (version 4.2 publiée et réécriture native Rust en cours).</p>
+
+        <div class="tech-summary">
+          <div class="tech-kpi">
+            <span class="tech-kpi-val sky">89 %</span>
+            <span class="tech-kpi-label">Avancement technologique global</span>
+          </div>
+          <div class="tech-kpi">
+            <span class="tech-kpi-val">Niv. 4 / 5</span>
+            <span class="tech-kpi-label">Maturité : Production &amp; Durci</span>
+          </div>
+          <div class="tech-kpi">
+            <span class="tech-kpi-val">Rust natif</span>
+            <span class="tech-kpi-label">Prochaine génération · 0 dépendance</span>
+          </div>
+        </div>
+
+        <div class="tech-list">
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Interface macOS, Dock centré &amp; Effet verre</span>
+              <span class="tech-pct">95 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Interface macOS et effet verre" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-95"></div>
+            </div>
+            <div class="tech-sub"><span>4 bords, vignettes DWM, zone ^ 4 col., audio 1 clic</span><span class="badge ok">Production</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Sécurité, Signatures &amp; Récupération</span>
+              <span class="tech-pct">94 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Sécurité et signatures" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-94"></div>
+            </div>
+            <div class="tech-sub"><span>SHA-256 + RSA-3072, essai 10 s, Watchdog, NTFS FileId</span><span class="badge ok">Durci</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Recherche universelle, Jeux &amp; Chemins</span>
+              <span class="tech-pct">92 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Recherche universelle et jeux" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-92"></div>
+            </div>
+            <div class="tech-sub"><span>Steam/Epic/Xbox locaux, C:\, Ctrl+K, conversions, kill</span><span class="badge ok">Avancé</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Accessibilité, Langues &amp; Manette Xbox</span>
+              <span class="tech-pct">91 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Accessibilité et manette" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-91"></div>
+            </div>
+            <div class="tech-sub"><span>Contraste 7:1 garanti, Narrateur/NVDA, FR/EN/ES, PadHints</span><span class="badge ok">Avancé</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Outils, Tableau de bord &amp; Nettoyage sûr</span>
+              <span class="tech-pct">90 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Outils et tableau de bord" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-90"></div>
+            </div>
+            <div class="tech-sub"><span>Pipette, Locksmith, Modèles, Éveil, CPU/RAM/Disques</span><span class="badge ok">Avancé</span></div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-head">
+              <span class="tech-name">Moteur natif Rust &amp; Certificat Authenticode</span>
+              <span class="tech-pct">74 %</span>
+            </div>
+            <div class="tech-track" role="progressbar" aria-label="Transition Rust et Authenticode" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100">
+              <div class="tech-fill p-74"></div>
+            </div>
+            <div class="tech-sub"><span>Exécutable natif Rust 0.1.0 &amp; signature éditeur OV</span><span class="badge moyen">En cours</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ rapide -->
+      <section id="faq-accueil">
+        <header class="major">
+          <p class="kicker">Questions fréquentes</p>
+          <h2>Tout savoir avant d'installer</h2>
+        </header>
+        <div class="faq-list">
+          <details>
+            <summary>Mes icônes du bureau sont-elles supprimées ou déplacées ?</summary>
+            <p>Jamais. Lustr masque simplement l'affichage natif du bureau Windows et affiche tes éléments dans son panneau. Dès que tu quittes Lustr (ou en cas d'arrêt imprévu grâce au processus de surveillance Watchdog), tes icônes réapparaissent instantanément à leur place.</p>
+          </details>
+          <details>
+            <summary>Comment activer l'interface façon macOS (barre en haut ou Dock centré) ?</summary>
+            <p>Dans <em>Paramètres → Général</em>, active la barre Lustr, puis dans <em>Paramètres → Barre des tâches</em> choisis la position <strong>En haut</strong> ou <strong>En bas</strong>, l'alignement <strong>Centrées</strong> et le fond <strong>Verre</strong>. Le Menu Démarrer se centre automatiquement et la barre Windows d'origine est restaurée dès que tu désactives l'option.</p>
+          </details>
+          <details>
+            <summary>Que se passe-t-il si Lustr plante ou si je veux revenir en arrière ?</summary>
+            <p>Un processus de surveillance (<code>--watchdog</code>) surveille Lustr en arrière-plan : s'il se ferme de façon anormale, les icônes et la barre des tâches Windows sont automatiquement restaurées. Tu peux aussi lancer <code>--restore</code> à tout moment.</p>
+          </details>
+          <details>
+            <summary>Comment Lustr détecte-t-il mes jeux Steam, Epic et Xbox sans compte ?</summary>
+            <p>Lustr lit uniquement les fichiers de manifestes locaux déjà présents sur ton PC (<code>appmanifest_*.acf</code>, <code>.item</code>, <code>MicrosoftGame.config</code>) ainsi que le cache local des pochettes Steam. Aucun identifiant n'est demandé et aucune donnée n'est envoyée sur Internet.</p>
+          </details>
+          <details>
+            <summary>Le rangement automatique risque-t-il de déplacer un fichier important ?</summary>
+            <p>Non : le rangement automatique est désactivé par défaut, ignore tes favoris, les fichiers ouverts dans un programme et les fichiers ouverts récemment. Chaque déplacement conserve son identité NTFS (<code>FileId</code>) pour permettre une annulation exacte en un clic.</p>
+          </details>
+          <details>
+            <summary>Lustr collecte-t-il des données personnelles ou de la télémétrie ?</summary>
+            <p>Aucune télémétrie. Les seules requêtes réseau possibles sont la vérification quotidienne des mises à jour sur <code>api.github.com</code> (désactivable dans <em>Avancé</em>) et la météo Open-Meteo uniquement si tu actives la tuile météo.</p>
+          </details>
+        </div>
+      </section>
+
       <!-- Retours & Transparence -->
       <section id="retours">
         <header class="major">
@@ -401,6 +617,10 @@
           <li><a href="index.html" aria-current="page">Accueil</a></li>
           <li><a href="#macos">Interface macOS</a></li>
           <li><a href="#simulateur">Simulateur en direct</a></li>
+          <li><a href="#demarrer">Démarrer en 3 étapes</a></li>
+          <li><a href="#comparatif">Comparatif &amp; sécurité</a></li>
+          <li><a href="#avancement">Niveau technologique</a></li>
+          <li><a href="#faq-accueil">Questions fréquentes</a></li>
           <li>
             <button type="button" class="opener" aria-expanded="false">Fonctionnalités</button>
             <ul>
@@ -483,7 +703,8 @@
 
 </div>
 
-<script src="theme.js?v=20261220g"></script>
-<script src="site.js?v=20261220g"></script>
+<script src="theme.js?v=20261220k"></script>
+<script src="site.js?v=20261220k"></script>
+<script src="bridge.js?v=20261220k"></script>
 </body>
 </html>

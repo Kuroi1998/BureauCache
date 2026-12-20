@@ -18,11 +18,11 @@
 <meta name="twitter:title" content="Lustr · Guide complet et raccourcis">
 <meta name="twitter:description" content="Raccourcis clavier, manette Xbox, chemins, jeux locaux, Dock façon macOS et dépannage Lustr.">
 <meta name="twitter:image" content="https://kuroi1998.github.io/BureauCache/og-lustr.svg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:47291; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Lustr · Guide complet, raccourcis et FAQ</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261220g">
+<link rel="stylesheet" href="site.css?v=20261220k">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -38,6 +38,7 @@
           <span class="pill-version">4.2</span>
         </a>
         <div class="header-actions">
+          <a class="bridge-pill" id="bridge-pill" href="compte.html#pont-local">App PC hors ligne</a>
           <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Thème clair</button>
           <a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
           <a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger</a>
@@ -56,6 +57,12 @@
           <li><a class="button small" href="problemes.html">Problèmes connus</a></li>
         </ul>
 
+        <div class="guide-filter mt-1">
+          <label for="guide-search" class="guide-filter-label">Filtrer le guide en direct (<kbd>Ctrl</kbd>+<kbd>K</kbd>)</label>
+          <input type="search" id="guide-search" maxlength="100" placeholder="ex. macOS, manette, pipette, Ctrl+K, corbeille, sortie audio…" autocomplete="off">
+          <p class="etat mb-0" id="guide-search-status" role="status" aria-live="polite"></p>
+        </div>
+
         <nav class="sommaire" aria-label="Sommaire du guide">
           <a href="#ouverture">Ouverture &amp; bouton flottant</a>
           <a href="#raccourcis">Raccourcis clavier &amp; manette</a>
@@ -64,7 +71,8 @@
           <a href="#outils">Outils &amp; presse-papiers</a>
           <a href="#barre">Interface macOS &amp; barre</a>
           <a href="#personnalisation">Apparence &amp; langue</a>
-          <a href="#faq">FAQ &amp; sécurité</a>
+          <a href="#faq">FAQ &amp; dépannage</a>
+          <a href="#securite">Vie privée &amp; récupération</a>
         </nav>
       </section>
 
@@ -152,6 +160,28 @@
               <li><strong>Contenu des fichiers</strong> : après 300 ms, Windows Search cherche dans tes documents du bureau.</li>
             </ul>
           </article>
+        </div>
+
+        <div class="tableau-wrap mt-1">
+          <table>
+            <thead>
+              <tr>
+                <th>Ce que tu tapes</th>
+                <th>Ce que fait Lustr</th>
+                <th>Touche Entrée</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>= (18+6)*4</code></td><td>Calcule l'expression hors ligne (virgule ou point)</td><td>Copie le résultat</td></tr>
+              <tr><td><code>5 km en miles</code> · <code>30 °C en F</code> · <code>2 Go en Mo</code></td><td>Convertit sur 8 grandeurs (6 chiffres significatifs)</td><td>Copie le résultat</td></tr>
+              <tr><td><code>C:\Users\</code> · <code>~\Documents</code> · <code>%TEMP%\</code></td><td>Liste les dossiers et fichiers locaux (<kbd>Tab</kbd> complète, <kbd>Maj+Tab</kbd> remonte)</td><td>Ouvre le dossier / fichier</td></tr>
+              <tr><td><code>? météo lyon</code></td><td>Lance une recherche dans ton moteur web configuré</td><td>Ouvre le navigateur</td></tr>
+              <tr><td><code>yt chat</code> · <code>mail</code></td><td>Exécute un mot-clé web ou un alias personnalisé</td><td>Ouvre l'URL / programme</td></tr>
+              <tr><td><code>&gt;veille</code> · <code>&gt;verrouiller</code> · <code>&gt;corbeille</code></td><td>Filtre les commandes système de ta session Windows</td><td>Exécute la commande</td></tr>
+              <tr><td><code>kill chrome</code></td><td>Liste les processus de ta session (hors Windows &amp; Lustr)</td><td>Demande confirmation puis ferme</td></tr>
+              <tr><td><code>witcher 3</code> · <code>final fantasy 7</code></td><td>Retrouve les jeux Steam, Epic et Xbox malgré les variantes</td><td>Lance le jeu</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -251,7 +281,7 @@
       <section id="faq">
         <header class="major">
           <p class="kicker">Chapitre 8</p>
-          <h2>FAQ &amp; sécurité</h2>
+          <h2>FAQ &amp; dépannage</h2>
         </header>
         <div class="grille-2">
           <article class="carte">
@@ -261,6 +291,31 @@
           <article class="carte">
             <h3>Comment sont vérifiées les mises à jour ?</h3>
             <p>Chaque mise à jour est téléchargée en HTTPS depuis GitHub Releases, vérifiée par empreinte SHA-256 et signature cryptographique RSA-3072, avec retour arrière automatique en cas d'échec au démarrage.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="securite">
+        <header class="major">
+          <p class="kicker">Chapitre 9</p>
+          <h2>Vie privée, sauvegardes &amp; récupération d'urgence</h2>
+        </header>
+        <div class="grille-2">
+          <article class="carte">
+            <h3>Zéro télémétrie &amp; sauvegardes automatiques</h3>
+            <ul>
+              <li><strong>Réseau minimal</strong> : aucune donnée d'usage n'est envoyée. Les seules connexions possibles sont <code>api.github.com</code> (vérification quotidienne des mises à jour, désactivable) et Open-Meteo (uniquement si tu actives la météo).</li>
+              <li><strong>Sauvegardes sur 7 jours</strong> : avant chaque première réécriture quotidienne, <code>settings.ini</code> est sauvegardé dans <code>sauvegardes\</code>.</li>
+              <li><strong>Protection anti-corruption</strong> : un fichier de réglages tronqué ou vide est conservé sous <code>settings.ini.abime</code> au lieu d'être écrasé silencieusement.</li>
+            </ul>
+          </article>
+          <article class="carte">
+            <h3>Watchdog, <code>--restore</code> &amp; mises à jour à l'essai</h3>
+            <ul>
+              <li><strong>Processus Watchdog</strong> : lancé automatiquement, il réaffiche les icônes du bureau et restaure la barre Windows si Lustr se ferme brutalement.</li>
+              <li><strong>Commande <code>--restore</code></strong> : remet immédiatement le bureau et la barre Windows dans leur état d'origine (lu depuis <code>barre.etat</code>).</li>
+              <li><strong>Essai de 10 secondes</strong> : après une mise à jour, l'ancienne version (<code>.old</code>) est conservée jusqu'à confirmation après 10 s de fonctionnement sain ; en cas de plantage, Lustr revient tout seul en arrière.</li>
+            </ul>
           </article>
         </div>
       </section>
@@ -297,7 +352,8 @@
               <li><a href="#outils">5. Outils &amp; Tableau de bord</a></li>
               <li><a href="#barre">6. Interface macOS &amp; barre</a></li>
               <li><a href="#personnalisation">7. Apparence &amp; langue</a></li>
-              <li><a href="#faq">8. FAQ &amp; sécurité</a></li>
+              <li><a href="#faq">8. FAQ &amp; dépannage</a></li>
+              <li><a href="#securite">9. Vie privée &amp; récupération</a></li>
             </ul>
           </li>
           <li><a href="problemes.html">Problèmes connus</a></li>
@@ -321,7 +377,8 @@
   </div>
 
 </div>
-<script src="theme.js?v=20261220g"></script>
-<script src="site.js?v=20261220g"></script>
+<script src="theme.js?v=20261220k"></script>
+<script src="site.js?v=20261220k"></script>
+<script src="bridge.js?v=20261220k"></script>
 </body>
 </html>

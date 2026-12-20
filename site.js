@@ -61,7 +61,12 @@
     });
   }
 
-  // ---------- Bouton Retour en haut ----------
+  // ---------- Barre de progression de lecture (GPU transform) & bouton Retour en haut ----------
+  var readBar = document.createElement("div");
+  readBar.className = "read-progress";
+  readBar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(readBar);
+
   var backTop = document.createElement("button");
   backTop.type = "button";
   backTop.className = "back-top";
@@ -72,9 +77,39 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
   document.body.appendChild(backTop);
-  window.addEventListener("scroll", function () {
-    backTop.classList.toggle("visible", window.scrollY > 450);
-  }, { passive: true });
+
+  function majScrollUi() {
+    var y = window.scrollY || 0;
+    backTop.classList.toggle("visible", y > 450);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.max(0, Math.min(1, y / max)) : 0;
+    readBar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
+  }
+  window.addEventListener("scroll", majScrollUi, { passive: true });
+  majScrollUi();
+
+  // ---------- Filtre temps réel dans guide.html ----------
+  var guideSearch = el("guide-search");
+  var guideStatus = el("guide-search-status");
+  if (guideSearch) {
+    var chapters = Array.prototype.slice.call(document.querySelectorAll("#main section[id]"));
+    guideSearch.addEventListener("input", function () {
+      var q = sansAccent(guideSearch.value.slice(0, 100));
+      var visible = 0;
+      chapters.forEach(function (sec) {
+        var match = !q || sansAccent(sec.textContent).indexOf(q) >= 0;
+        sec.hidden = !match;
+        if (match) visible++;
+      });
+      if (guideStatus) {
+        guideStatus.textContent = !q
+          ? ""
+          : visible
+            ? visible + (visible > 1 ? " chapitres correspondent." : " chapitre correspond.")
+            : "Aucun chapitre ne correspond à « " + texte(guideSearch.value.trim(), 40) + " ».";
+      }
+    });
+  }
 
   // ---------- Scroll-spy léger pour les ancres du menu ----------
   var menuAnchorLinks = Array.prototype.slice.call(document.querySelectorAll('#menu a[href^="#"]'));
@@ -179,7 +214,7 @@
   // ---------- Raccourci Ctrl+K global vers la recherche de la page ----------
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      var cible = el("demo-search") || el("f-texte") || el("sidebar-query");
+      var cible = el("guide-search") || el("demo-search") || el("f-texte") || el("sidebar-query");
       if (!cible) return;
       e.preventDefault();
       cible.focus();
@@ -475,8 +510,11 @@
     }
   }
 
+  var lastCopyValue = "";
+
   function updateSearch() {
     var raw = searchInput.value.trim().slice(0, 120);
+    lastCopyValue = "";
     if (!raw) {
       renderEntries(ITEMS);
       return;
@@ -504,6 +542,7 @@
       var expr = raw.charAt(0) === "=" ? raw.slice(1) : raw;
       var calc = calcExpression(expr);
       if (raw.charAt(0) === "=" || calc !== null) {
+        if (calc !== null) lastCopyValue = calc;
         renderEntries([{
           label: calc !== null ? "🧮 = " + calc : "🧮 Tape une expression (ex. = 12*7)",
           tag: "Entrée copie",
@@ -542,6 +581,7 @@
     }
     var conv = convertDemo(raw);
     if (conv) {
+      lastCopyValue = conv;
       renderEntries([{
         label: "📐 " + conv,
         tag: "Entrée copie",
@@ -569,6 +609,17 @@
   }
 
   searchInput.addEventListener("input", updateSearch);
+  searchInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && lastCopyValue) {
+      e.preventDefault();
+      var val = lastCopyValue;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          if (spotK) spotK.textContent = "Copié dans le presse-papiers : " + val;
+        }).catch(function () {});
+      }
+    }
+  });
 
   Array.prototype.slice.call(document.querySelectorAll(".demo-chip")).forEach(function (chip) {
     chip.addEventListener("click", function () {
