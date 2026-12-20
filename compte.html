@@ -11,7 +11,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Lustr · Mon compte</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261220e">
+<link rel="stylesheet" href="site.css?v=20261220g">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -84,7 +84,10 @@
           <div class="profile-id">
             <div class="profile-avatar" id="acc-avatar" aria-hidden="true">LU</div>
             <div>
-              <h2 id="acc-name" class="mb-0">Utilisateur</h2>
+              <div class="profile-id-row">
+                <h2 id="acc-name">Utilisateur</h2>
+                <span class="badge ok" id="acc-supporter-pill" hidden>★ Supporter</span>
+              </div>
               <p class="aide mb-0" id="acc-meta">Profil local</p>
             </div>
           </div>
@@ -104,11 +107,11 @@
               <span>Statut enregistré</span>
               <span class="badge leger" id="donor-badge">Aucun don enregistré localement</span>
             </div>
-            <label class="check-row mt-1">
+            <label class="check-row">
               <input type="checkbox" id="donor-toggle">
               <span>Je soutiens Lustr sur GitHub Sponsors</span>
             </label>
-            <ul class="actions mt-1">
+            <ul class="actions actions-bottom">
               <li><a class="button primary small" href="https://github.com/sponsors/Kuroi1998">Faire un don / Gérer sur GitHub</a></li>
               <li><a class="button small" href="https://github.com/settings/billing/summary">Mes reçus GitHub</a></li>
             </ul>
@@ -146,7 +149,7 @@
             <p class="kicker">Confidentialité &amp; Préférences</p>
             <h3>Mes données locales</h3>
             <p class="aide">Ce site est hébergé statiquement sur GitHub Pages : ton profil, ton thème et tes références enregistrées restent uniquement dans <code>localStorage</code> sur ce navigateur.</p>
-            <ul class="actions mt-1">
+            <ul class="actions actions-bottom">
               <li><button type="button" class="button small" id="export-data-btn">Copier mes infos (JSON)</button></li>
               <li><button type="button" class="button small" id="wipe-data-btn">Tout effacer localement</button></li>
             </ul>
@@ -204,8 +207,8 @@
   </div>
 
 </div>
-<script src="theme.js?v=20261220e"></script>
-<script src="site.js?v=20261220e"></script>
-<script src="compte.js?v=20261220e"></script>
+<script src="theme.js?v=20261220g"></script>
+<script src="site.js?v=20261220g"></script>
+<script src="compte.js?v=20261220g"></script>
 </body>
 </html>

@@ -129,7 +129,11 @@
     var metaTexte = compte.mode === "github"
       ? "Connecté via GitHub (@" + compte.login + ")"
       : "Profil local" + (compte.email ? " · " + compte.email : "");
+    if (compte.since) metaTexte += " · depuis le " + compte.since;
     el("acc-meta").textContent = metaTexte;
+
+    var supPill = el("acc-supporter-pill");
+    if (supPill) supPill.hidden = !compte.donor;
 
     var ghLink = el("acc-gh-link");
     if (compte.mode === "github" && compte.login) {
