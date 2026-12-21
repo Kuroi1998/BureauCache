@@ -1,5 +1,3 @@
-// Page Télécharger Lustr : lit la dernière release publique GitHub (lecture seule, sans jeton).
-// Toutes les valeurs sont insérées par textContent et les URLs vérifiées sur https://github.com/Kuroi1998/BureauCache/.
 (function () {
   "use strict";
   var DEPOT = "Kuroi1998/BureauCache";

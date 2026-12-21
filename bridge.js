@@ -1,6 +1,3 @@
-// Pont local temps réel Site <-> Application Lustr PC (http://127.0.0.1:47291)
-// Communication strictement locale (boucle locale), sans serveur tiers ni télémétrie.
-// Pause automatique hors onglet actif, timeout court et validation stricte des réponses JSON.
 (function () {
   "use strict";
   var BASE = "http://127.0.0.1:47291";
@@ -137,7 +134,6 @@
     });
   }
 
-  // Branchement des boutons de commande sur compte.html
   Array.prototype.slice.call(document.querySelectorAll("[data-bridge-action]")).forEach(function (btn) {
     btn.addEventListener("click", function () {
       var act = btn.getAttribute("data-bridge-action");

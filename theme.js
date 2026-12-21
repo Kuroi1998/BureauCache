@@ -1,4 +1,3 @@
-// Bascule thème sombre / thème clair pour Lustr, sans cookie ni ressource externe
 (function () {
   "use strict";
   var CLE = "lustr_theme";
@@ -49,7 +48,6 @@
     });
   }
 
-  // Synchronisation du thème entre onglets ouverts
   window.addEventListener("storage", function (e) {
     if (e.key === CLE && (e.newValue === "light" || e.newValue === "dark")) {
       appliquer(e.newValue, false);

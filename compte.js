@@ -1,5 +1,3 @@
-// Espace Compte Lustr : connexion GitHub publique (lecture seule) ou profil local, suivi dons/achats dans localStorage.
-// Aucun mot de passe, aucun cookie, aucune donnée bancaire ; tout texte est inséré via textContent.
 (function () {
   "use strict";
   var CLE = "lustr_account_v1";
@@ -122,15 +120,21 @@
     var compte = lireCompte();
     var authSec = el("auth-section");
     var dashSec = el("dashboard-section");
+    var accKicker = el("account-kicker");
+    var accPrefix = el("account-prefix");
     majHeaderBadge(compte);
     if (!authSec || !dashSec) return;
 
     if (!compte) {
+      if (accKicker) accKicker.textContent = "Espace personnel · Sans mot de passe";
+      if (accPrefix) accPrefix.textContent = "Connexion à ton espace";
       authSec.hidden = false;
       dashSec.hidden = true;
       return;
     }
 
+    if (accKicker) accKicker.textContent = "Espace membre";
+    if (accPrefix) accPrefix.textContent = "Mon compte";
     authSec.hidden = true;
     dashSec.hidden = false;
     el("acc-avatar").textContent = initiales(compte.name);
@@ -168,7 +172,6 @@
     afficherHistorique(compte);
   }
 
-  // Connexion par pseudo GitHub public (API publique en lecture seule)
   var ghForm = el("login-github-form");
   if (ghForm) {
     ghForm.addEventListener("submit", function (e) {
@@ -210,7 +213,6 @@
     });
   }
 
-  // Connexion locale
   var localForm = el("login-local-form");
   if (localForm) {
     localForm.addEventListener("submit", function (e) {
@@ -232,7 +234,6 @@
     });
   }
 
-  // Déconnexion
   var logoutBtn = el("logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", function () {
@@ -241,7 +242,6 @@
     });
   }
 
-  // Bascule statut donateur
   var donorToggle = el("donor-toggle");
   if (donorToggle) {
     donorToggle.addEventListener("change", function () {
@@ -253,7 +253,6 @@
     });
   }
 
-  // Enregistrement / effacement d'une référence Pack Supporter
   var keyForm = el("key-form");
   if (keyForm) {
     keyForm.addEventListener("submit", function (e) {
@@ -284,7 +283,6 @@
     });
   }
 
-  // Export & effacement complet
   var exportBtn = el("export-data-btn");
   if (exportBtn) {
     exportBtn.addEventListener("click", function () {

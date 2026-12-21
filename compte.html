@@ -11,261 +11,237 @@
 <meta name="referrer" content="no-referrer">
 <title>Lustr · Mon compte</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261221h">
+<link rel="stylesheet" href="site.css?v=20261221m">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <div id="wrapper">
-
-  <div id="main">
-    <div class="inner">
-
-      <header id="header">
-        <a href="index.html" class="logo">
-          <img src="icone.svg" alt="" width="28" height="28">
-          <span><strong>Lustr</strong> · Compte</span>
-          <span class="pill-version">4.2</span>
-        </a>
-        <div class="header-actions">
-          <a class="bridge-pill" id="bridge-pill" href="#pont-local">App PC hors ligne</a>
-          <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
-          <a class="account-pill" id="header-account" href="compte.html" aria-current="page">Mon compte</a>
-          <a class="button primary small" href="telecharger.html">Télécharger</a>
-        </div>
-      </header>
-
-      <!-- Vue déconnectée -->
-      <section id="auth-section">
-        <header class="major">
-          <p class="kicker">Espace personnel · Sans mot de passe</p>
-          <h1>Connexion à ton espace <span class="sky">Lustr</span></h1>
-        </header>
-        <p class="lead">
-          Connecte ton identifiant <strong>GitHub</strong> (lecture publique uniquement, aucun mot de passe demandé) ou crée un <strong>profil local</strong> sur cet appareil pour centraliser tes liens de dons GitHub Sponsors, tes futures clés Pack Supporter et tes préférences.
-        </p>
-
-        <div class="grille-2">
-          <article class="carte">
-            <h3>Connexion avec GitHub</h3>
-            <p class="aide">Entre ton pseudo GitHub public (ex. <code>Kuroi1998</code>) pour lier ton profil GitHub Sponsors et retrouver tes signalements.</p>
-            <form id="login-github-form" class="account-form">
-              <label for="gh-username">Nom d'utilisateur GitHub</label>
-              <input type="text" id="gh-username" placeholder="ex. mon-pseudo" autocomplete="username" maxlength="39" required>
-              <ul class="actions mt-1">
-                <li><button type="submit" class="button primary small" id="gh-submit">Se connecter</button></li>
-              </ul>
-            </form>
-            <p class="etat mt-1" id="gh-status" role="status" aria-live="polite"></p>
-          </article>
-
-          <article class="carte">
-            <h3>Profil local rapide</h3>
-            <p class="aide">Sans compte GitHub ? Choisis simplement un prénom ou un pseudo : tout reste stocké localement dans ton navigateur, sans aucun cookie ni serveur tiers.</p>
-            <form id="login-local-form" class="account-form">
-              <label for="local-name">Pseudo ou prénom</label>
-              <input type="text" id="local-name" placeholder="ex. Alex" autocomplete="nickname" maxlength="40" required>
-              <label for="local-email">E-mail de reçu (optionnel, local uniquement)</label>
-              <input type="email" id="local-email" placeholder="ex. alex@exemple.fr" autocomplete="email" maxlength="80">
-              <ul class="actions mt-1">
-                <li><button type="submit" class="button small">Ouvrir mon espace local</button></li>
-              </ul>
-            </form>
-          </article>
-        </div>
-      </section>
-
-      <!-- Vue connectée -->
-      <section id="dashboard-section" hidden>
-        <header class="major">
-          <p class="kicker">Espace membre</p>
-          <h1>Mon compte <span class="sky">Lustr</span></h1>
-        </header>
-
-        <div class="profile-banner carte">
-          <div class="profile-id">
-            <div class="profile-avatar" id="acc-avatar" aria-hidden="true">LU</div>
-            <div>
-              <div class="profile-id-row">
-                <h2 id="acc-name">Utilisateur</h2>
-                <span class="badge ok" id="acc-supporter-pill" hidden>★ Supporter</span>
-              </div>
-              <p class="aide mb-0" id="acc-meta">Profil local</p>
-            </div>
-          </div>
-          <div class="profile-actions">
-            <a class="button small" id="acc-gh-link" href="https://github.com/sponsors/Kuroi1998" hidden>Profil GitHub</a>
-            <button type="button" class="button small" id="logout-btn">Se déconnecter</button>
-          </div>
-        </div>
-
-        <div class="grille-2 mt-1">
-          <!-- Dons -->
-          <article class="carte">
-            <p class="kicker">Soutien &amp; Dons</p>
-            <h3>Mes dons GitHub Sponsors</h3>
-            <p class="aide">Lustr est gratuit et open source (licence MIT). Les dons ponctuels ou mensuels passent par GitHub Sponsors, sans que Lustr ne stocke jamais tes coordonnées bancaires.</p>
-            <div class="status-row">
-              <span>Statut enregistré</span>
-              <span class="badge leger" id="donor-badge">Aucun don enregistré localement</span>
-            </div>
-            <label class="check-row">
-              <input type="checkbox" id="donor-toggle">
-              <span>Je soutiens Lustr sur GitHub Sponsors</span>
-            </label>
-            <ul class="actions actions-bottom">
-              <li><a class="button primary small" href="https://github.com/sponsors/Kuroi1998">Faire un don / Gérer sur GitHub</a></li>
-              <li><a class="button small" href="https://github.com/settings/billing/summary">Mes reçus GitHub</a></li>
-            </ul>
-          </article>
-
-          <!-- Achats & Pack Supporter -->
-          <article class="carte">
-            <p class="kicker">Bientôt disponible · D-039</p>
-            <h3>Mes achats &amp; Pack « Supporter »</h3>
-            <p class="aide">Un futur pack cosmétique à achat unique (thèmes, icônes, extras de confort) est prévu avec vérification hors ligne par clé signée RSA. Aucune fonction gratuite ne sera jamais retirée.</p>
-            <div class="status-row">
-              <span>Pack Supporter</span>
-              <span class="badge moyen" id="pack-badge">En préparation</span>
-            </div>
-            <form id="key-form" class="account-form mt-1">
-              <label for="license-key">Enregistrer une référence / clé (stockage local)</label>
-              <input type="text" id="license-key" placeholder="LUSTR-XXXX-XXXX" maxlength="64" autocomplete="off">
-              <ul class="actions mt-1">
-                <li><button type="submit" class="button small">Enregistrer</button></li>
-                <li><button type="button" class="button small" id="clear-key-btn">Effacer</button></li>
-              </ul>
-            </form>
-            <p class="etat mt-1" id="key-status" role="status" aria-live="polite"></p>
-          </article>
-        </div>
-
-        <div class="grille-2 mt-1">
-          <article class="carte">
-            <p class="kicker">Historique</p>
-            <h3>Journal des contributions &amp; achats</h3>
-            <ul class="liste" id="acc-history"></ul>
-          </article>
-
-          <article class="carte">
-            <p class="kicker">Confidentialité &amp; Préférences</p>
-            <h3>Mes données locales</h3>
-            <p class="aide">Ce site est hébergé statiquement sur GitHub Pages : ton profil, ton thème et tes références enregistrées restent uniquement dans <code>localStorage</code> sur ce navigateur.</p>
-            <ul class="actions actions-bottom">
-              <li><button type="button" class="button small" id="export-data-btn">Copier mes infos (JSON)</button></li>
-              <li><button type="button" class="button small" id="wipe-data-btn">Tout effacer localement</button></li>
-            </ul>
-            <p class="etat mt-1" id="pref-status" role="status" aria-live="polite"></p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Pont local temps réel avec l'application Lustr PC -->
-      <section id="pont-local">
-        <header class="major">
-          <p class="kicker">Liaison locale · 127.0.0.1:47291</p>
-          <h2>Communication en direct avec <span class="sky">Lustr PC</span></h2>
-        </header>
-        <p class="aide">Lorsque Lustr tourne sur ton PC Windows avec le pont local activé, le site détecte automatiquement le logiciel sur la boucle locale (aucune donnée ne passe par un serveur externe).</p>
-
-        <div class="grille-2">
-          <article class="carte">
-            <div class="status-row">
-              <span>État du pont local</span>
-              <span class="badge leger" id="bridge-badge">Hors ligne</span>
-            </div>
-            <dl class="demo-dl mt-1">
-              <div><dt>Version détectée</dt><dd id="bridge-version">–</dd></div>
-              <div><dt>Moteur</dt><dd id="bridge-engine">–</dd></div>
-              <div><dt>Mode macOS</dt><dd id="bridge-macos">–</dd></div>
-              <div><dt>Synchronisation</dt><dd id="bridge-last">En attente</dd></div>
-            </dl>
-            <ul class="actions actions-bottom">
-              <li><button type="button" class="button small" id="bridge-retry">Tester la connexion</button></li>
-            </ul>
-          </article>
-
-          <article class="carte">
-            <h3>Actions directes vers le logiciel</h3>
-            <p class="aide">Dès que Lustr répond en local, tu peux piloter ces actions directement depuis ton navigateur :</p>
-            <ul class="actions mt-1">
-              <li><button type="button" class="button primary small" data-bridge-action="open-panel" disabled>Ouvrir le panneau</button></li>
-              <li><button type="button" class="button small" data-bridge-action="open-settings" disabled>Paramètres Lustr</button></li>
-              <li><button type="button" class="button small" data-bridge-action="sync-theme" disabled>Synchroniser le thème</button></li>
-              <li><button type="button" class="button small" data-bridge-action="check-update" disabled>Vérifier les mises à jour</button></li>
-            </ul>
-            <p class="etat mt-1" id="bridge-msg" role="status" aria-live="polite"></p>
-          </article>
-        </div>
-      </section>
-
-      <footer class="site-footer">
-        <div class="site-footer-links">
-          <a href="index.html">Accueil</a>
-          <a href="telecharger.html">Télécharger</a>
-          <a href="guide.html">Guide</a>
-          <a href="roadmap.html">Roadmap</a>
-          <a href="demo.html">Démo</a>
-          <a href="problemes.html">Problèmes</a>
-          <a href="compte.html">Mon compte</a>
-          <a href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
-        </div>
-        <p class="discret mb-0">Lustr (projet Kuroi1998 / BureauCache) · Licence MIT · Aucun cookie, aucun traceur.</p>
-      </footer>
-
-    </div>
-  </div>
-
-  <!-- Sidebar -->
-  <div id="sidebar">
-    <button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <div class="inner">
-      <section id="search" class="alt">
-        <form id="sidebar-search-form">
-          <input type="search" id="sidebar-query" maxlength="100" placeholder="Aller dans le guide…" autocomplete="off" aria-label="Rechercher dans le site">
-        </form>
-      </section>
-
-      <nav id="menu" aria-label="Menu principal">
-        <header class="major"><h2>Menu</h2></header>
-        <ul>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="telecharger.html">Télécharger</a></li>
-          <li><a href="index.html#macos">Interface macOS</a></li>
-          <li><a href="index.html#simulateur">Simulateur en direct</a></li>
-          <li><a href="demo.html">Démo interactive</a></li>
-          <li><a href="guide.html">Guide complet</a></li>
-          <li><a href="roadmap.html">Roadmap</a></li>
-          <li><a href="problemes.html">Problèmes connus</a></li>
-          <li><a href="compte.html" aria-current="page">Mon compte</a></li>
-        </ul>
-      </nav>
-
-      <section>
-        <header class="major"><h2>Sécurité du compte</h2></header>
-        <div class="mini-posts">
-          <article>
-            <h4>Zéro mot de passe stocké</h4>
-            <p>Aucune donnée bancaire ni mot de passe ne transite par ce site statique.</p>
-          </article>
-          <article>
-            <h4>Dons via GitHub Sponsors</h4>
-            <p>Tes dons et reçus officiels sont gérés directement par GitHub.</p>
-          </article>
-        </div>
-      </section>
-
-      <footer id="footer">
-        <p class="copyright">&copy; Lustr (Kuroi1998 / BureauCache) · Licence MIT.</p>
-      </footer>
-    </div>
-  </div>
-
+<div id="main">
+<div class="inner">
+<header id="header">
+<a href="index.html" class="logo">
+<img src="icone.svg" alt="" width="28" height="28">
+<span><strong>Lustr</strong> · 4.2</span>
+</a>
+<nav class="header-nav" aria-label="Navigation principale">
+<a href="telecharger.html">Télécharger</a>
+<a href="guide.html">Guide</a>
+<a href="demo.html">Démo</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="problemes.html">Problèmes</a>
+</nav>
+<div class="header-actions">
+<a class="bridge-pill" id="bridge-pill" href="#pont-local">App PC hors ligne</a>
+<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
+<a class="account-pill" id="header-account" href="compte.html" aria-current="page">Mon compte</a>
 </div>
-<script src="theme.js?v=20261221h"></script>
-<script src="site.js?v=20261221h"></script>
-<script src="compte.js?v=20261221h"></script>
-<script src="bridge.js?v=20261221h"></script>
+</header>
+<section id="account-hero">
+<header class="major">
+<p class="kicker" id="account-kicker">Espace personnel · Sans mot de passe</p>
+<h1 id="account-title"><span id="account-prefix">Connexion à ton espace</span> <span class="sky">Lustr</span></h1>
+</header>
+</section>
+<section id="auth-section">
+<p class="lead">
+Connecte ton identifiant <strong>GitHub</strong> (lecture publique uniquement, aucun mot de passe demandé) ou crée un <strong>profil local</strong> sur cet appareil pour centraliser tes liens de dons GitHub Sponsors, tes futures clés Pack Supporter et tes préférences.
+</p>
+<div class="grille-2">
+<article class="carte">
+<h3>Connexion avec GitHub</h3>
+<p class="aide">Entre ton pseudo GitHub public (ex. <code>Kuroi1998</code>) pour lier ton profil GitHub Sponsors et retrouver tes signalements.</p>
+<form id="login-github-form" class="account-form">
+<label for="gh-username">Nom d'utilisateur GitHub</label>
+<input type="text" id="gh-username" placeholder="ex. mon-pseudo" autocomplete="username" maxlength="39" required>
+<ul class="actions mt-1">
+<li><button type="submit" class="button primary small" id="gh-submit">Se connecter</button></li>
+</ul>
+</form>
+<p class="etat mt-1" id="gh-status" role="status" aria-live="polite"></p>
+</article>
+<article class="carte">
+<h3>Profil local rapide</h3>
+<p class="aide">Sans compte GitHub ? Choisis simplement un prénom ou un pseudo : tout reste stocké localement dans ton navigateur, sans aucun cookie ni serveur tiers.</p>
+<form id="login-local-form" class="account-form">
+<label for="local-name">Pseudo ou prénom</label>
+<input type="text" id="local-name" placeholder="ex. Alex" autocomplete="nickname" maxlength="40" required>
+<label for="local-email">E-mail de reçu (optionnel, local uniquement)</label>
+<input type="email" id="local-email" placeholder="ex. alex@exemple.fr" autocomplete="email" maxlength="80">
+<ul class="actions mt-1">
+<li><button type="submit" class="button small">Ouvrir mon espace local</button></li>
+</ul>
+</form>
+</article>
+</div>
+</section>
+<section id="dashboard-section" hidden>
+<div class="profile-banner carte">
+<div class="profile-id">
+<div class="profile-avatar" id="acc-avatar" aria-hidden="true">LU</div>
+<div>
+<div class="profile-id-row">
+<h2 id="acc-name">Utilisateur</h2>
+<span class="badge ok" id="acc-supporter-pill" hidden>★ Supporter</span>
+</div>
+<p class="aide mb-0" id="acc-meta">Profil local</p>
+</div>
+</div>
+<div class="profile-actions">
+<a class="button small" id="acc-gh-link" href="https://github.com/sponsors/Kuroi1998" hidden>Profil GitHub</a>
+<button type="button" class="button small" id="logout-btn">Se déconnecter</button>
+</div>
+</div>
+<div class="grille-2 mt-1">
+<article class="carte">
+<p class="kicker">Soutien &amp; Dons</p>
+<h3>Mes dons GitHub Sponsors</h3>
+<p class="aide">Lustr est gratuit et open source (licence MIT). Les dons ponctuels ou mensuels passent par GitHub Sponsors, sans que Lustr ne stocke jamais tes coordonnées bancaires.</p>
+<div class="status-row">
+<span>Statut enregistré</span>
+<span class="badge leger" id="donor-badge">Aucun don enregistré localement</span>
+</div>
+<label class="check-row">
+<input type="checkbox" id="donor-toggle">
+<span>Je soutiens Lustr sur GitHub Sponsors</span>
+</label>
+<ul class="actions actions-bottom">
+<li><a class="button primary small" href="https://github.com/sponsors/Kuroi1998">Faire un don / Gérer sur GitHub</a></li>
+<li><a class="button small" href="https://github.com/settings/billing/summary">Mes reçus GitHub</a></li>
+</ul>
+</article>
+<article class="carte">
+<p class="kicker">Bientôt disponible · D-039</p>
+<h3>Mes achats &amp; Pack « Supporter »</h3>
+<p class="aide">Un futur pack cosmétique à achat unique (thèmes, icônes, extras de confort) est prévu avec vérification hors ligne par clé signée RSA. Aucune fonction gratuite ne sera jamais retirée.</p>
+<div class="status-row">
+<span>Pack Supporter</span>
+<span class="badge moyen" id="pack-badge">En préparation</span>
+</div>
+<form id="key-form" class="account-form mt-1">
+<label for="license-key">Enregistrer une référence / clé (stockage local)</label>
+<input type="text" id="license-key" placeholder="LUSTR-XXXX-XXXX" maxlength="64" autocomplete="off">
+<ul class="actions mt-1">
+<li><button type="submit" class="button small">Enregistrer</button></li>
+<li><button type="button" class="button small" id="clear-key-btn">Effacer</button></li>
+</ul>
+</form>
+<p class="etat mt-1" id="key-status" role="status" aria-live="polite"></p>
+</article>
+</div>
+<div class="grille-2 mt-1">
+<article class="carte">
+<p class="kicker">Historique</p>
+<h3>Journal des contributions &amp; achats</h3>
+<ul class="liste" id="acc-history"></ul>
+</article>
+<article class="carte">
+<p class="kicker">Confidentialité &amp; Préférences</p>
+<h3>Mes données locales</h3>
+<p class="aide">Ce site est hébergé statiquement sur GitHub Pages : ton profil, ton thème et tes références enregistrées restent uniquement dans <code>localStorage</code> sur ce navigateur.</p>
+<ul class="actions actions-bottom">
+<li><button type="button" class="button small" id="export-data-btn">Copier mes infos (JSON)</button></li>
+<li><button type="button" class="button small" id="wipe-data-btn">Tout effacer localement</button></li>
+</ul>
+<p class="etat mt-1" id="pref-status" role="status" aria-live="polite"></p>
+</article>
+</div>
+</section>
+<section id="pont-local">
+<header class="major">
+<p class="kicker">Liaison locale · 127.0.0.1:47291</p>
+<h2>Communication en direct avec <span class="sky">Lustr PC</span></h2>
+</header>
+<p class="aide">Lorsque Lustr tourne sur ton PC Windows avec le pont local activé, le site détecte automatiquement le logiciel sur la boucle locale (aucune donnée ne passe par un serveur externe).</p>
+<div class="grille-2">
+<article class="carte">
+<div class="status-row">
+<span>État du pont local</span>
+<span class="badge leger" id="bridge-badge">Hors ligne</span>
+</div>
+<dl class="demo-dl mt-1">
+<div><dt>Version détectée</dt><dd id="bridge-version">–</dd></div>
+<div><dt>Moteur</dt><dd id="bridge-engine">–</dd></div>
+<div><dt>Mode macOS</dt><dd id="bridge-macos">–</dd></div>
+<div><dt>Synchronisation</dt><dd id="bridge-last">En attente</dd></div>
+</dl>
+<ul class="actions actions-bottom">
+<li><button type="button" class="button small" id="bridge-retry">Tester la connexion</button></li>
+</ul>
+</article>
+<article class="carte">
+<h3>Actions directes vers le logiciel</h3>
+<p class="aide">Dès que Lustr répond en local, tu peux piloter ces actions directement depuis ton navigateur :</p>
+<ul class="actions mt-1">
+<li><button type="button" class="button primary small" data-bridge-action="open-panel" disabled>Ouvrir le panneau</button></li>
+<li><button type="button" class="button small" data-bridge-action="open-settings" disabled>Paramètres Lustr</button></li>
+<li><button type="button" class="button small" data-bridge-action="sync-theme" disabled>Synchroniser le thème</button></li>
+<li><button type="button" class="button small" data-bridge-action="check-update" disabled>Vérifier les mises à jour</button></li>
+</ul>
+<p class="etat mt-1" id="bridge-msg" role="status" aria-live="polite"></p>
+</article>
+</div>
+</section>
+<footer class="site-footer">
+<div class="site-footer-links">
+<a href="index.html">Accueil</a>
+<a href="telecharger.html">Télécharger</a>
+<a href="guide.html">Guide</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="demo.html">Démo</a>
+<a href="problemes.html">Problèmes</a>
+<a href="compte.html">Mon compte</a>
+<a href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
+</div>
+<p class="discret mb-0">Lustr (projet Kuroi1998 / BureauCache) · Licence MIT · Aucun cookie, aucun traceur.</p>
+</footer>
+</div>
+</div>
+<div id="sidebar">
+<button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="inner">
+<section id="search" class="alt">
+<form id="sidebar-search-form">
+<input type="search" id="sidebar-query" maxlength="100" placeholder="Aller dans le guide…" autocomplete="off" aria-label="Rechercher dans le site">
+</form>
+</section>
+<nav id="menu" aria-label="Menu principal">
+<header class="major"><h2>Menu</h2></header>
+<ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="telecharger.html">Télécharger</a></li>
+<li><a href="index.html#macos">Interface macOS</a></li>
+<li><a href="index.html#simulateur">Simulateur en direct</a></li>
+<li><a href="demo.html">Démo interactive</a></li>
+<li><a href="guide.html">Guide complet</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="problemes.html">Problèmes connus</a></li>
+<li><a href="compte.html" aria-current="page">Mon compte</a></li>
+</ul>
+</nav>
+<section>
+<header class="major"><h2>Sécurité du compte</h2></header>
+<div class="mini-posts">
+<article>
+<h4>Zéro mot de passe stocké</h4>
+<p>Aucune donnée bancaire ni mot de passe ne transite par ce site statique.</p>
+</article>
+<article>
+<h4>Dons via GitHub Sponsors</h4>
+<p>Tes dons et reçus officiels sont gérés directement par GitHub.</p>
+</article>
+</div>
+</section>
+<footer id="footer">
+<p class="copyright">&copy; Lustr (Kuroi1998 / BureauCache) · Licence MIT.</p>
+</footer>
+</div>
+</div>
+</div>
+<script defer src="theme.js?v=20261221m"></script>
+<script defer src="site.js?v=20261221m"></script>
+<script defer src="compte.js?v=20261221m"></script>
+<script defer src="bridge.js?v=20261221m"></script>
 </body>
 </html>

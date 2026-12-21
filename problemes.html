@@ -19,132 +19,121 @@
 <meta name="referrer" content="no-referrer">
 <title>Lustr · Problèmes connus et corrigés</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261221h">
+<link rel="stylesheet" href="site.css?v=20261221m">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <div id="wrapper">
-
-  <div id="main">
-    <div class="inner">
-
-      <header id="header">
-        <a href="index.html" class="logo">
-          <img src="icone.svg" alt="" width="28" height="28">
-          <span><strong>Lustr</strong> · Suivi</span>
-          <span class="pill-version">4.2</span>
-        </a>
-        <div class="header-actions">
-          <a class="bridge-pill" id="bridge-pill" href="compte.html#pont-local">App PC hors ligne</a>
-          <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
-          <a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
-          <a class="button primary small" href="telecharger.html">Télécharger</a>
-        </div>
-      </header>
-
-      <section>
-        <header class="major">
-          <p class="kicker">Transparence &amp; qualité</p>
-          <h1>Problèmes connus et <span class="sky">corrigés</span></h1>
-        </header>
-        <p class="lead">Tous les problèmes connus de Lustr : ceux trouvés par l'équipe et ceux signalés puis reproduits. Chaque fiche renvoie vers son suivi GitHub.</p>
-        <ul class="actions">
-          <li><a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a></li>
-          <li><a class="button small" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml">Proposer une idée</a></li>
-          <li><a class="button small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Dernière version</a></li>
-        </ul>
-
-        <div class="onglets" role="tablist" aria-label="État des problèmes">
-          <button class="onglet" type="button" role="tab" id="onglet-ouverts" aria-controls="panneau-ouverts" aria-selected="true">En cours et connus <span class="compte" id="c-ouverts">–</span></button>
-          <button class="onglet" type="button" role="tab" id="onglet-corriges" aria-controls="panneau-corriges" aria-selected="false" tabindex="-1">Corrigés <span class="compte" id="c-corriges">–</span></button>
-        </div>
-
-        <div class="filtres">
-          <label>Rechercher <input type="search" id="f-texte" maxlength="100" placeholder="luminosité, corbeille…" autocomplete="off"></label>
-          <label>Zone <select id="f-zone"><option value="">Toutes</option></select></label>
-          <label>Trouvé par <select id="f-qui"><option value="">Tout le monde</option></select></label>
-        </div>
-
-        <p class="etat" id="etat" role="status">Chargement…</p>
-        <p class="resultat" id="resultat" role="status" aria-live="polite"></p>
-
-        <section id="panneau-ouverts" role="tabpanel" aria-labelledby="onglet-ouverts" tabindex="0">
-          <p class="aide" id="aide-ouverts"></p>
-          <ul class="liste" id="liste-ouverts"></ul>
-        </section>
-        <section id="panneau-corriges" role="tabpanel" aria-labelledby="onglet-corriges" tabindex="0" hidden>
-          <p class="aide" id="aide-corriges"></p>
-          <ul class="liste" id="liste-corriges"></ul>
-        </section>
-      </section>
-
-      <section>
-        <div class="carte">
-          <h3>Lire cette page</h3>
-          <ul>
-            <li><strong>Connu</strong> : le problème est identifié, pas encore corrigé. Un contournement est indiqué quand il existe.</li>
-            <li><strong>En cours</strong> : une correction est en préparation, ou elle attend d'être confirmée sur du vrai matériel.</li>
-            <li><strong>Corrigé, à paraître</strong> : la correction est faite et sortira dans la prochaine version.</li>
-            <li><strong>Corrigé</strong> : la version indiquée contient la correction. Mets Lustr à jour depuis son menu.</li>
-          </ul>
-          <p class="discret">Les failles de sécurité n'apparaissent ici qu'une fois corrigées et publiées. Pour en signaler une : <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">en privé</a>.</p>
-        </div>
-      </section>
-
-      <footer class="site-footer">
-        <div class="site-footer-links">
-          <a href="index.html">Accueil</a>
-          <a href="telecharger.html">Télécharger</a>
-          <a href="guide.html">Guide</a>
-          <a href="roadmap.html">Roadmap</a>
-          <a href="demo.html">Démo</a>
-          <a href="problemes.html">Problèmes</a>
-          <a href="compte.html">Mon compte</a>
-          <a href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
-        </div>
-        <p class="discret mb-0">Lustr (projet Kuroi1998 / BureauCache) · Licence MIT · Aucun cookie, aucun traceur.</p>
-      </footer>
-
-    </div>
-  </div>
-
-  <!-- Sidebar -->
-  <div id="sidebar">
-    <button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <div class="inner">
-      <section id="search" class="alt">
-        <form id="sidebar-search-form">
-          <input type="search" id="sidebar-query" maxlength="100" placeholder="Aller dans le guide…" autocomplete="off" aria-label="Rechercher dans le site">
-        </form>
-      </section>
-
-      <nav id="menu" aria-label="Menu principal">
-        <header class="major"><h2>Menu</h2></header>
-        <ul>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="telecharger.html">Télécharger</a></li>
-          <li><a href="index.html#macos">Interface macOS</a></li>
-          <li><a href="index.html#simulateur">Simulateur en direct</a></li>
-          <li><a href="demo.html">Démo interactive</a></li>
-          <li><a href="guide.html">Guide complet</a></li>
-          <li><a href="roadmap.html">Roadmap</a></li>
-          <li><a href="problemes.html" aria-current="page">Problèmes connus</a></li>
-          <li><a href="compte.html">Mon compte</a></li>
-        </ul>
-      </nav>
-
-      <footer id="footer">
-        <p class="copyright">&copy; Lustr (Kuroi1998 / BureauCache) · Licence MIT.</p>
-      </footer>
-    </div>
-  </div>
-
+<div id="main">
+<div class="inner">
+<header id="header">
+<a href="index.html" class="logo">
+<img src="icone.svg" alt="" width="28" height="28">
+<span><strong>Lustr</strong> · 4.2</span>
+</a>
+<nav class="header-nav" aria-label="Navigation principale">
+<a href="telecharger.html">Télécharger</a>
+<a href="guide.html">Guide</a>
+<a href="demo.html">Démo</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="problemes.html" aria-current="page">Problèmes</a>
+</nav>
+<div class="header-actions">
+<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
+<a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
 </div>
-<script src="theme.js?v=20261221h"></script>
-<script src="site.js?v=20261221h"></script>
-<script src="problemes.js?v=20261221h"></script>
-<script src="bridge.js?v=20261221h"></script>
+</header>
+<section>
+<header class="major">
+<p class="kicker">Transparence &amp; qualité</p>
+<h1>Problèmes connus et <span class="sky">corrigés</span></h1>
+</header>
+<p class="lead">Tous les problèmes connus de Lustr : ceux trouvés par l'équipe et ceux signalés puis reproduits. Chaque fiche renvoie vers son suivi GitHub.</p>
+<ul class="actions">
+<li><a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml">Signaler un problème</a></li>
+<li><a class="button small" href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml">Proposer une idée</a></li>
+<li><a class="button small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Dernière version</a></li>
+</ul>
+<div class="onglets" role="tablist" aria-label="État des problèmes">
+<button class="onglet" type="button" role="tab" id="onglet-ouverts" aria-controls="panneau-ouverts" aria-selected="true">En cours et connus <span class="compte" id="c-ouverts">–</span></button>
+<button class="onglet" type="button" role="tab" id="onglet-corriges" aria-controls="panneau-corriges" aria-selected="false" tabindex="-1">Corrigés <span class="compte" id="c-corriges">–</span></button>
+</div>
+<div class="filtres">
+<label>Rechercher <input type="search" id="f-texte" maxlength="100" placeholder="luminosité, corbeille…" autocomplete="off"></label>
+<label>Zone <select id="f-zone"><option value="">Toutes</option></select></label>
+<label>Trouvé par <select id="f-qui"><option value="">Tout le monde</option></select></label>
+</div>
+<p class="etat" id="etat" role="status">Chargement…</p>
+<p class="resultat" id="resultat" role="status" aria-live="polite"></p>
+<section id="panneau-ouverts" role="tabpanel" aria-labelledby="onglet-ouverts" tabindex="0">
+<p class="aide" id="aide-ouverts"></p>
+<ul class="liste" id="liste-ouverts"></ul>
+</section>
+<section id="panneau-corriges" role="tabpanel" aria-labelledby="onglet-corriges" tabindex="0" hidden>
+<p class="aide" id="aide-corriges"></p>
+<ul class="liste" id="liste-corriges"></ul>
+</section>
+</section>
+<section>
+<div class="carte">
+<h3>Lire cette page</h3>
+<ul>
+<li><strong>Connu</strong> : le problème est identifié, pas encore corrigé. Un contournement est indiqué quand il existe.</li>
+<li><strong>En cours</strong> : une correction est en préparation, ou elle attend d'être confirmée sur du vrai matériel.</li>
+<li><strong>Corrigé, à paraître</strong> : la correction est faite et sortira dans la prochaine version.</li>
+<li><strong>Corrigé</strong> : la version indiquée contient la correction. Mets Lustr à jour depuis son menu.</li>
+</ul>
+<p class="discret">Les failles de sécurité n'apparaissent ici qu'une fois corrigées et publiées. Pour en signaler une : <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">en privé</a>.</p>
+</div>
+</section>
+<footer class="site-footer">
+<div class="site-footer-links">
+<a href="index.html">Accueil</a>
+<a href="telecharger.html">Télécharger</a>
+<a href="guide.html">Guide</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="demo.html">Démo</a>
+<a href="problemes.html">Problèmes</a>
+<a href="compte.html">Mon compte</a>
+<a href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
+</div>
+<p class="discret mb-0">Lustr (projet Kuroi1998 / BureauCache) · Licence MIT · Aucun cookie, aucun traceur.</p>
+</footer>
+</div>
+</div>
+<div id="sidebar">
+<button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="inner">
+<section id="search" class="alt">
+<form id="sidebar-search-form">
+<input type="search" id="sidebar-query" maxlength="100" placeholder="Aller dans le guide…" autocomplete="off" aria-label="Rechercher dans le site">
+</form>
+</section>
+<nav id="menu" aria-label="Menu principal">
+<header class="major"><h2>Menu</h2></header>
+<ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="telecharger.html">Télécharger</a></li>
+<li><a href="index.html#macos">Interface macOS</a></li>
+<li><a href="index.html#simulateur">Simulateur en direct</a></li>
+<li><a href="demo.html">Démo interactive</a></li>
+<li><a href="guide.html">Guide complet</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="problemes.html" aria-current="page">Problèmes connus</a></li>
+<li><a href="compte.html">Mon compte</a></li>
+</ul>
+</nav>
+<footer id="footer">
+<p class="copyright">&copy; Lustr (Kuroi1998 / BureauCache) · Licence MIT.</p>
+</footer>
+</div>
+</div>
+</div>
+<script defer src="theme.js?v=20261221m"></script>
+<script defer src="site.js?v=20261221m"></script>
+<script defer src="problemes.js?v=20261221m"></script>
+<script defer src="bridge.js?v=20261221m"></script>
 </body>
 </html>

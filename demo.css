@@ -1,4 +1,3 @@
-/* Mêmes couleurs Liquid Glass que le site (site.css) : sombre par défaut, clair avec data-theme="light" */
 :root { color-scheme: dark; --bg:#070b14; --panel:rgba(18,26,42,.58); --card:rgba(28,40,64,.58); --fg:#e8eef7; --dim:#9eb0c7; --edge:rgba(255,255,255,.15); --accent:#38bdf8; --on-accent:#04111d; --sel:rgba(56,189,248,.18); --shine:inset 0 1px 0 rgba(255,255,255,.18); --font:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; --mono:"Cascadia Code",Consolas,ui-monospace,monospace; }
 :root[data-theme="light"] { color-scheme: light; --bg:#edf3fb; --panel:rgba(255,255,255,.72); --card:rgba(235,243,254,.84); --fg:#0f172a; --dim:#52637a; --edge:rgba(15,23,42,.13); --accent:#0284c7; --on-accent:#ffffff; --sel:rgba(2,132,199,.14); --shine:inset 0 1px 0 rgba(255,255,255,.96); }
 html.theme-instant *, html.theme-instant *::before, html.theme-instant *::after { transition:none !important; }
@@ -47,7 +46,6 @@ select { background:var(--card); color:var(--fg); border:1px solid var(--edge); 
 @media (prefers-reduced-motion: no-preference) { .item, .star { transition:background .12s; } }
 [hidden] { display: none !important; }
 
-/* Mobile (T-134) : cibles tactiles plus grandes, liste moins haute pour que la carte de détails reste à portée */
 @media (max-width: 720px) {
   body { background-attachment: scroll; }
   .bar { padding: 12px 14px; gap: 10px; }

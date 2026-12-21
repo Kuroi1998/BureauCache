@@ -19,65 +19,61 @@
 <meta name="referrer" content="no-referrer">
 <title>Démo · Lustr</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="demo.css?v=20261221h">
+<link rel="stylesheet" href="demo.css?v=20261221m">
 </head>
 <body>
 <header class="bar">
-  <a class="back" href="index.html"><img src="icone.svg" alt="" width="22" height="22"> ← Lustr</a>
-  <h1>Essaie le panneau Lustr</h1>
-  <nav class="bar-links" aria-label="Autres pages">
-    <a href="telecharger.html">Télécharger</a>
-    <a href="guide.html">Guide</a>
-    <a href="roadmap.html">Roadmap</a>
-    <a href="problemes.html">Problèmes</a>
-    <a href="compte.html">Mon compte</a>
-  </nav>
-  <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
+<a class="back" href="index.html"><img src="icone.svg" alt="" width="22" height="22"> ← Lustr</a>
+<h1>Essaie le panneau Lustr</h1>
+<nav class="bar-links" aria-label="Autres pages">
+<a href="telecharger.html">Télécharger</a>
+<a href="guide.html">Guide</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="problemes.html">Problèmes</a>
+<a href="compte.html">Mon compte</a>
+</nav>
+<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
 </header>
-
 <main class="stage">
-  <p class="intro">Une maquette : rien n'est installé et rien ne quitte cette page. Clique, ou au clavier&nbsp;: <kbd>↑</kbd> <kbd>↓</kbd> pour choisir, <kbd>Entrée</kbd> pour ouvrir, <kbd>F</kbd> pour mettre en favori, <kbd>Ctrl</kbd>+<kbd>K</kbd> pour chercher. Une manette Xbox branchée marche aussi.</p>
-
-  <div class="layout">
-    <section class="panel" id="panel" aria-label="Panneau Lustr (démo)">
-      <div class="search-wrap">
-        <input id="search" type="search" maxlength="100" placeholder="Rechercher (essaie « note » ou « photo »)" autocomplete="off" aria-label="Rechercher">
-      </div>
-      <div class="options">
-        <label>Tri des listes
-          <select id="sort">
-            <option value="0">Nom</option>
-            <option value="1">Plus utilisés</option>
-            <option value="2">Récents</option>
-          </select>
-        </label>
-        <label>Tri des favoris
-          <select id="favsort">
-            <option value="0">Manuel</option>
-            <option value="1">Nom</option>
-            <option value="2">Plus utilisés</option>
-            <option value="3">Récents</option>
-          </select>
-        </label>
-      </div>
-      <div class="list" id="list" role="listbox" aria-label="Éléments" tabindex="0"></div>
-      <div class="pad-hints" id="padhints" hidden>
-        <span><b class="k a">A</b> Ouvrir</span>
-        <span><b class="k b">B</b> Fermer</span>
-        <span><b class="k x">X</b> Menu</span>
-        <span><b class="k y">Y</b> Favori</span>
-        <span><b class="k l">LB RB</b> Groupe</span>
-      </div>
-      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-    </section>
-
-    <aside class="card" id="card" aria-live="polite">
-      <p class="muted">Choisis un élément : sa carte de détails apparaît ici, comme dans le vrai panneau.</p>
-    </aside>
-  </div>
+<p class="intro">Une maquette : rien n'est installé et rien ne quitte cette page. Clique, ou au clavier&nbsp;: <kbd>↑</kbd> <kbd>↓</kbd> pour choisir, <kbd>Entrée</kbd> pour ouvrir, <kbd>F</kbd> pour mettre en favori, <kbd>Ctrl</kbd>+<kbd>K</kbd> pour chercher. Une manette Xbox branchée marche aussi.</p>
+<div class="layout">
+<section class="panel" id="panel" aria-label="Panneau Lustr (démo)">
+<div class="search-wrap">
+<input id="search" type="search" maxlength="100" placeholder="Rechercher (essaie « note » ou « photo »)" autocomplete="off" aria-label="Rechercher">
+</div>
+<div class="options">
+<label>Tri des listes
+<select id="sort">
+<option value="0">Nom</option>
+<option value="1">Plus utilisés</option>
+<option value="2">Récents</option>
+</select>
+</label>
+<label>Tri des favoris
+<select id="favsort">
+<option value="0">Manuel</option>
+<option value="1">Nom</option>
+<option value="2">Plus utilisés</option>
+<option value="3">Récents</option>
+</select>
+</label>
+</div>
+<div class="list" id="list" role="listbox" aria-label="Éléments" tabindex="0"></div>
+<div class="pad-hints" id="padhints" hidden>
+<span><b class="k a">A</b> Ouvrir</span>
+<span><b class="k b">B</b> Fermer</span>
+<span><b class="k x">X</b> Menu</span>
+<span><b class="k y">Y</b> Favori</span>
+<span><b class="k l">LB RB</b> Groupe</span>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</section>
+<aside class="card" id="card" aria-live="polite">
+<p class="muted">Choisis un élément : sa carte de détails apparaît ici, comme dans le vrai panneau.</p>
+</aside>
+</div>
 </main>
-
-<script src="theme.js?v=20261221h"></script>
-<script src="demo.js?v=20261221h"></script>
+<script defer src="theme.js?v=20261221m"></script>
+<script defer src="demo.js?v=20261221m"></script>
 </body>
 </html>

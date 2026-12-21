@@ -1,5 +1,3 @@
-// Lustr — Navigation Editorial (sidebar, sous-menus, recherche), suivi problemes.json, compteur GitHub et simulateur interactif.
-// Tout texte issu de problemes.json est inséré avec textContent ; aucune ressource ou police externe n'est chargée.
 (function () {
   "use strict";
   var DEPOT = "Kuroi1998/BureauCache";
@@ -9,21 +7,17 @@
   function el(id) { return document.getElementById(id); }
   function texte(v, max) { v = String(v == null ? "" : v); return max && v.length > max ? v.slice(0, max) + "…" : v; }
 
-  // ---------- Sidebar Editorial (toggle, backdrop mobile, Échap, sous-menus, recherche rapide) ----------
   var sidebar = el("sidebar");
   var toggleBtn = el("sidebar-toggle");
+  var headerEl = el("header");
   var backdrop = null;
   if (sidebar && toggleBtn) {
-    // Détache le bouton hors de #sidebar pour qu'un backdrop-filter/transform ne piège jamais position:fixed
-    if (toggleBtn.parentNode !== document.body) {
-      document.body.appendChild(toggleBtn);
-    }
     backdrop = document.createElement("div");
     backdrop.className = "sidebar-backdrop";
     backdrop.setAttribute("aria-hidden", "true");
     document.body.appendChild(backdrop);
 
-    function estMobile() { return window.innerWidth <= 920; }
+    function estMobile() { return window.innerWidth <= 1100; }
 
     var SIDEBAR_CLE = "lustr_sidebar_desktop";
 
@@ -31,6 +25,11 @@
       sidebar.classList.toggle("inactive", !open);
       sidebar.setAttribute("aria-hidden", open ? "false" : "true");
       document.body.classList.toggle("sidebar-closed", !open);
+      if (!open && headerEl) {
+        if (toggleBtn.parentNode !== headerEl) headerEl.insertBefore(toggleBtn, headerEl.firstChild);
+      } else if (toggleBtn.parentNode !== document.body) {
+        document.body.appendChild(toggleBtn);
+      }
       var mobileOpen = open && estMobile();
       document.body.classList.toggle("sidebar-mobile-open", mobileOpen);
       toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -42,9 +41,9 @@
       }
     }
 
-    var desktopOpen = true;
+    var desktopOpen = false;
     try {
-      if (localStorage.getItem(SIDEBAR_CLE) === "0") desktopOpen = false;
+      if (localStorage.getItem(SIDEBAR_CLE) === "1") desktopOpen = true;
     } catch (e) {}
     setSidebarOpen(estMobile() ? false : desktopOpen, false);
 
@@ -74,8 +73,8 @@
       var maintenantMobile = estMobile();
       if (maintenantMobile && !etaitMobile) setSidebarOpen(false, false);
       else if (!maintenantMobile && etaitMobile) {
-        var pref = true;
-        try { if (localStorage.getItem(SIDEBAR_CLE) === "0") pref = false; } catch (e) {}
+        var pref = false;
+        try { if (localStorage.getItem(SIDEBAR_CLE) === "1") pref = true; } catch (e) {}
         setSidebarOpen(pref, false);
       } else if (backdrop) {
         backdrop.classList.toggle("visible", !sidebar.classList.contains("inactive") && maintenantMobile);
@@ -84,7 +83,6 @@
     });
   }
 
-  // ---------- Toast Liquid Glass discret ----------
   var siteToast = document.createElement("div");
   siteToast.className = "site-toast";
   siteToast.setAttribute("role", "status");
@@ -98,7 +96,6 @@
     toastTimer = setTimeout(function () { siteToast.classList.remove("visible"); }, 2600);
   }
 
-  // ---------- Barre de progression de lecture (GPU transform) & bouton Retour en haut ----------
   var readBar = document.createElement("div");
   readBar.className = "read-progress";
   readBar.setAttribute("aria-hidden", "true");
@@ -126,7 +123,6 @@
   window.addEventListener("resize", majScrollUi, { passive: true });
   majScrollUi();
 
-  // ---------- Filtre temps réel dans guide.html ----------
   var guideSearch = el("guide-search");
   var guideStatus = el("guide-search-status");
   if (guideSearch) {
@@ -165,7 +161,6 @@
     });
   }
 
-  // ---------- Scroll-spy léger pour les ancres du menu ----------
   var menuAnchorLinks = Array.prototype.slice.call(document.querySelectorAll('#menu a[href^="#"]'));
   if (menuAnchorLinks.length && "IntersectionObserver" in window) {
     var byId = {};
@@ -188,7 +183,6 @@
     }
   }
 
-  // ---------- Maquette macOS interactive dans la bannière ----------
   var macTitle = el("mac-win-title");
   var macDesc = el("mac-win-desc");
   if (macTitle && macDesc) {
@@ -220,30 +214,84 @@
     return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   }
 
+  var SITE_INDEX = [
+    { titre: "Télécharger Lustr", desc: "Dernière version signée, prérequis et SmartScreen", url: "telecharger.html", mots: "telecharger download exe installer windows 10 11 smartscreen portable" },
+    { titre: "Interface façon macOS & barre", desc: "Barre en haut, Dock centré, Menu Démarrer, sortie audio, zone ^", url: "guide.html#barre", mots: "macos dock barre taches demarrer centre verre flou audio casque son zone ^" },
+    { titre: "Raccourcis clavier & manette Xbox", desc: "Ctrl+Alt+B, Ctrl+Alt+Espace, Ctrl+K, Win+Ctrl+T, PadHints", url: "guide.html#raccourcis", mots: "raccourci clavier touche ctrl alt espace win tab manette xbox padhints" },
+    { titre: "Recherche, jeux & chemins", desc: "Steam, Epic, Xbox, C:\\, ~\\, calculatrice =, conversions, kill", url: "guide.html#recherche", mots: "recherche jeu steam epic xbox chemin dossier c: ~ calcul conversion unite kill web alias" },
+    { titre: "Outils, Tableau de bord & Nettoyage", desc: "Pipette, Locksmith, Modèles, Éveil, CPU/RAM/Disques, Corbeille", url: "guide.html#outils", mots: "outil pipette couleur locksmith modele nouveau eveil veille presse papier tableau bord cpu ram disque nettoyage corbeille meteo" },
+    { titre: "Ouverture & bouton flottant", desc: "Bord d'écran, bouton déplaçable, mode épinglé, carte 450 ms", url: "guide.html#ouverture", mots: "ouverture bord ecran bouton flottant epingle plein ecran carte details" },
+    { titre: "Organisation & rangement auto", desc: "Tri favoris/listes, badge Nouveau, FileId NTFS et annulation", url: "guide.html#organisation", mots: "organisation tri favori liste rangement automatique archive ntfs annuler" },
+    { titre: "Apparence, icônes & langues", desc: "Thèmes, opacité, polices, 12 icônes perso, FR/EN/ES, contraste 7:1", url: "guide.html#personnalisation", mots: "personnalisation personnaliser apparence theme opacite police icone fond couleur langue francais anglais espagnol contraste lecteur" },
+    { titre: "Vie privée, sauvegardes & --restore", desc: "Watchdog, essai 10 s, zéro télémétrie, RSA-3072", url: "guide.html#securite", mots: "securite vie privee sauvegarde watchdog restore signature rsa mise a jour" },
+    { titre: "Roadmap & niveau technologique", desc: "Avancement 89 %, moteur natif Rust, Pack Supporter, idées", url: "roadmap.html", mots: "roadmap feuille route avancement niveau technologique rust futur idee" },
+    { titre: "Démo interactive", desc: "Tester le panneau Lustr dans le navigateur", url: "demo.html", mots: "demo interactive tester essayer simulateur navigateur" },
+    { titre: "Problèmes connus et corrigés", desc: "Suivi QA transparent, contournements et discussions GitHub", url: "problemes.html", mots: "probleme bug connu corrige erreur suivi" },
+    { titre: "Mon compte & Pont PC", desc: "Connexion GitHub/locale, dons Sponsors, Pack Supporter, 127.0.0.1", url: "compte.html", mots: "compte connexion don sponsor achat pack supporter pont pc local" }
+  ];
+
+  function rechercherIndex(qRaw) {
+    var termes = sansAccent(qRaw).split(/\s+/).filter(Boolean);
+    if (!termes.length) return [];
+    return SITE_INDEX.map(function (item) {
+      var t = sansAccent(item.titre);
+      var d = sansAccent(item.desc);
+      var m = sansAccent(item.mots);
+      var score = 0;
+      for (var i = 0; i < termes.length; i++) {
+        var w = termes[i];
+        if (t.indexOf(w) >= 0) score += 10;
+        else if (m.indexOf(w) >= 0) score += 5;
+        else if (d.indexOf(w) >= 0) score += 3;
+      }
+      return { item: item, score: score };
+    }).filter(function (x) { return x.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; })
+      .slice(0, 4)
+      .map(function (x) { return x.item; });
+  }
+
   var sideForm = el("sidebar-search-form");
   var sideInput = el("sidebar-query");
   if (sideForm && sideInput) {
+    var sideResults = document.createElement("ul");
+    sideResults.className = "sidebar-results";
+    sideResults.setAttribute("aria-label", "Suggestions de navigation");
+    sideResults.hidden = true;
+    sideForm.appendChild(sideResults);
+
+    function majSideResults() {
+      var q = sideInput.value.trim().slice(0, 100);
+      sideResults.textContent = "";
+      if (!q) { sideResults.hidden = true; return []; }
+      var hits = rechercherIndex(q);
+      if (!hits.length) { sideResults.hidden = true; return []; }
+      hits.forEach(function (h) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = h.url;
+        var st = document.createElement("strong");
+        st.textContent = h.titre;
+        var sm = document.createElement("small");
+        sm.textContent = h.desc;
+        a.appendChild(st);
+        a.appendChild(sm);
+        li.appendChild(a);
+        sideResults.appendChild(li);
+      });
+      sideResults.hidden = false;
+      return hits;
+    }
+
+    sideInput.addEventListener("input", majSideResults);
     sideForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var q = sansAccent(sideInput.value);
-      if (!q) return;
-      if (/mac|dock|barre|audio|son|zone|demarrer/.test(q)) location.href = "guide.html#barre";
-      else if (/raccourci|ctrl|manette|xbox|clavier|touche/.test(q)) location.href = "guide.html#raccourcis";
-      else if (/jeu|steam|epic|chemin|kill|cherch|calcul|convert|alias/.test(q)) location.href = "guide.html#recherche";
-      else if (/outil|pipette|locksmith|eveil|modele|presse|papier|nettoy|meteo/.test(q)) location.href = "guide.html#outils";
-      else if (/rang|archive|tri|favori|organis/.test(q)) location.href = "guide.html#organisation";
-      else if (/apparen|theme|opacit|icone|police|langue|verre|flou/.test(q)) location.href = "guide.html#personnalisation";
-      else if (/faq|secur|signat|explorer|admin|maj/.test(q)) location.href = "guide.html#faq";
-      else if (/bug|probl|corrig|fiche/.test(q)) location.href = "problemes.html";
-      else if (/demo|essayer|simul/.test(q)) location.href = "demo.html";
-      else if (/road|avanc|niveau|rust|etape|futur|compar/.test(q)) location.href = "roadmap.html";
-      else if (/telecharg|download|install|exe|smartscreen/.test(q)) location.href = "telecharger.html";
-      else if (/compte|connex|don|achat|sponsor|supporter|licence|profil/.test(q)) location.href = "compte.html";
-      else location.href = "guide.html";
+      var hits = majSideResults();
+      if (hits.length) location.href = hits[0].url;
+      else if (sideInput.value.trim()) location.href = "guide.html";
     });
   }
 
-  // ---------- Badge utilisateur connecté dans l'en-tête (synchronisé entre onglets) ----------
   var headerAcc = el("header-account");
   function syncHeaderAccount() {
     if (!headerAcc) return;
@@ -269,7 +317,6 @@
     if (e.key === "lustr_account_v1") syncHeaderAccount();
   });
 
-  // ---------- Raccourci Ctrl+K global vers la recherche de la page ----------
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       var cible = el("guide-search") || el("demo-search") || el("f-texte") || el("sidebar-query");
@@ -280,7 +327,6 @@
     }
   });
 
-  // ---------- Suivi problemes.json & API GitHub ----------
   function span(t, classe) {
     var s = document.createElement("span");
     if (classe) s.className = classe;
@@ -338,7 +384,13 @@
       var probs = (d.problemes || []).filter(function (p) { return p && p.titre; });
       var ouverts = probs.filter(function (p) { return ORDRE.hasOwnProperty(p.statut); });
       var corriges = probs.filter(function (p) { return p.statut === "corrige" || p.statut === "a-paraitre"; });
-      ouverts.sort(function (a, b) { return ORDRE[a.statut] - ORDRE[b.statut] || (GRAVITE[a.gravite] || 2) - (GRAVITE[b.gravite] || 2); });
+      ouverts.sort(function (a, b) {
+        var oa = ORDRE[a.statut], ob = ORDRE[b.statut];
+        if (oa !== ob) return oa - ob;
+        var ga = GRAVITE.hasOwnProperty(a.gravite) ? GRAVITE[a.gravite] : 2;
+        var gb = GRAVITE.hasOwnProperty(b.gravite) ? GRAVITE[b.gravite] : 2;
+        return ga - gb;
+      });
       if (el("n-ouverts")) el("n-ouverts").textContent = ouverts.length;
       if (el("n-corriges")) el("n-corriges").textContent = corriges.length;
       if (d.maj && el("maj-liste")) el("maj-liste").textContent = "Liste mise à jour le " + texte(d.maj, 20) + ".";
@@ -358,7 +410,6 @@
     }
   }
 
-  // ---------- Simulateur interactif Lustr ----------
   var searchInput = el("demo-search");
   var listWrap = el("demo-list");
   var spotK = el("demo-spot-k");
@@ -487,6 +538,11 @@
     "in": ["L", 0.0254, "in"], pouce: ["L", 0.0254, "in"], pouces: ["L", 0.0254, "in"],
     ft: ["L", 0.3048, "ft"], pied: ["L", 0.3048, "ft"], pieds: ["L", 0.3048, "ft"],
     yd: ["L", 0.9144, "yd"], mi: ["L", 1609.344, "mi"], mile: ["L", 1609.344, "miles"], miles: ["L", 1609.344, "miles"],
+    "mm2": ["A", 1e-6, "mm²"], "mm²": ["A", 1e-6, "mm²"],
+    "cm2": ["A", 1e-4, "cm²"], "cm²": ["A", 1e-4, "cm²"],
+    "m2": ["A", 1, "m²"], "m²": ["A", 1, "m²"],
+    "ha": ["A", 1e4, "ha"], "km2": ["A", 1e6, "km²"], "km²": ["A", 1e6, "km²"],
+    "ft2": ["A", 0.09290304, "ft²"], "ft²": ["A", 0.09290304, "ft²"],
     mg: ["M", 1e-6, "mg"], g: ["M", 0.001, "g"], kg: ["M", 1, "kg"], kilo: ["M", 1, "kg"], kilos: ["M", 1, "kg"],
     t: ["M", 1000, "t"], lb: ["M", 0.45359237, "lb"], lbs: ["M", 0.45359237, "lb"], oz: ["M", 0.028349523125, "oz"],
     ml: ["V", 0.001, "ml"], cl: ["V", 0.01, "cl"], dl: ["V", 0.1, "dl"], l: ["V", 1, "l"], gal: ["V", 3.785411784, "gal"],
@@ -500,7 +556,7 @@
   };
 
   function convertDemo(q) {
-    var m = /^\s*([+\-]?\d+(?:[.,]\d+)?)\s*([a-zA-Z°/]+)\s+(?:en|in|to|a|à|->|=>|vers)\s+([a-zA-Z°/]+)\s*$/i.exec(q);
+    var m = /^\s*([+\-]?\d+(?:[.,]\d+)?)\s*([a-zA-Z0-9°²/]+)\s+(?:en|in|to|a|à|->|=>|vers)\s+([a-zA-Z0-9°²/]+)\s*$/i.exec(q);
     if (!m) return null;
     var val = parseFloat(m[1].replace(",", "."));
     var u1 = UNITS[m[2].toLowerCase().replace(/°/g, "")];

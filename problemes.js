@@ -1,6 +1,3 @@
-// Page « Problèmes connus ». Seule source : problemes.json, rédigé et validé par l'équipe à partir du registre QA
-// du code privé (T-079). Le texte des fiches GitHub n'est jamais repris tel quel (revue Codex T079-01) : une entrée
-// ne fait que renvoyer à ses fiches par leur numéro. Aucun texte n'est interprété comme du HTML (textContent).
 (function () {
   "use strict";
   var DEPOT = "Kuroi1998/BureauCache";
@@ -25,10 +22,8 @@
 
   function texte(v, max) { v = String(v == null ? "" : v); return max && v.length > max ? v.slice(0, max) + "…" : v; }
 
-  // Recherche insensible aux accents et à la casse : « luminosite » trouve « luminosité »
   function plat(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 
-  // « 3.10.2 » > « 3.9 » : comparaison par composants numériques, « v » facultatif
   function versionCle(v) { return String(v || "").replace(/^v/i, "").split(".").map(function (n) { return parseInt(n, 10) || 0; }); }
   function compareVersions(a, b) {
     var x = versionCle(a), y = versionCle(b);
@@ -39,7 +34,6 @@
     return 0;
   }
 
-  // Numéro GitHub : entier de 1 à 2 147 483 647 (« 1e21 » ou « 1.5 » donneraient une adresse fausse)
   function entier(n) { return typeof n === "number" && n >= 1 && n <= 2147483647 && Math.floor(n) === n; }
 
   function charger() {
@@ -48,7 +42,7 @@
       return r.json();
     }).then(function (d) {
       return (d.problemes || []).filter(function (p) {
-        // Une correction publiée doit dire dans quelle version
+
         return STATUTS[p.statut] && p.titre && (p.statut !== "corrige" || /^v?\d+(\.\d+){1,2}$/.test(p.version || ""));
       }).map(function (p) {
         return {
@@ -57,9 +51,9 @@
           statut: p.statut, gravite: GRAVITES[p.gravite] ? p.gravite : "leger", zone: texte(p.zone || "Autre", 40),
           qui: (p.trouve_par && p.trouve_par.length ? p.trouve_par : ["Équipe"]).map(function (q) { return texte(q, 30); }),
           version: p.version ? texte(String(p.version).replace(/^v/i, ""), 12) : null, ref: p.ref ? texte(p.ref, 12) : null,
-          // Liens reconstruits ici depuis des numéros entiers : jamais d'adresse venue des données
+
           fiches: (p.fiches || []).filter(entier),
-          // Fil d'entraide GitHub Discussions du problème (T-081)
+
           discussion: entier(p.discussion) ? p.discussion : null
         };
       });
@@ -68,7 +62,6 @@
 
   function dansVue(p, v) { return STATUTS[p.statut].ouvert === (v === "ouverts"); }
 
-  // Les choix de zone et de découvreur sont ceux de l'onglet actif ; un choix absent revient à « tous »
   function remplirChoix(id, valeurs, tousTexte) {
     var s = el(id), garde = s.value;
     s.textContent = "";
@@ -132,7 +125,7 @@
       li.appendChild(c);
     }
     if (p.discussion) {
-      // Échanges de la communauté sur GitHub : le site n'en reprend aucun texte (T-079, T-081)
+
       var a = document.createElement("a");
       a.className = "discuter";
       a.href = "https://github.com/" + DEPOT + "/discussions/" + p.discussion;
@@ -174,7 +167,6 @@
       ul.appendChild(v);
     } else liste.forEach(function (p) { ul.appendChild(carte(p)); });
 
-    // Annoncé aux lecteurs d'écran (role="status")
     el("resultat").textContent = liste.length === deLaVue.length
       ? liste.length + (liste.length > 1 ? " problèmes" : " problème")
       : liste.length + " sur " + deLaVue.length + " problèmes";
@@ -189,7 +181,7 @@
       el(VUES[k]).hidden = !actif;
       if (actif && focus) onglet.focus();
     });
-    try { history.replaceState(null, "", vue === "corriges" ? "#corriges" : "#en-cours"); } catch (e) { /* sans importance */ }
+    try { history.replaceState(null, "", vue === "corriges" ? "#corriges" : "#en-cours"); } catch (e) {  }
     if (tous.length) { majChoix(); afficher(); }
   }
 
@@ -214,7 +206,6 @@
     });
   }
 
-  // L'onglet demandé par l'adresse (#corriges) est choisi avant le chargement
   brancher();
   choisirVue(vue, false);
   charger().then(function (liste) {

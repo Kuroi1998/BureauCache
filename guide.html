@@ -22,379 +22,360 @@
 <meta name="referrer" content="no-referrer">
 <title>Lustr · Guide complet, raccourcis et FAQ</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261221h">
+<link rel="stylesheet" href="site.css?v=20261221m">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <div id="wrapper">
-
-  <div id="main">
-    <div class="inner">
-
-      <header id="header">
-        <a href="index.html" class="logo">
-          <img src="icone.svg" alt="" width="28" height="28">
-          <span><strong>Lustr</strong> · Guide</span>
-          <span class="pill-version">4.2</span>
-        </a>
-        <div class="header-actions">
-          <a class="bridge-pill" id="bridge-pill" href="compte.html#pont-local">App PC hors ligne</a>
-          <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
-          <a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
-          <a class="button primary small" href="telecharger.html">Télécharger</a>
-        </div>
-      </header>
-
-      <section>
-        <header class="major">
-          <p class="kicker">Documentation · Lustr</p>
-          <h1>Guide complet &amp; <span class="sky">raccourcis</span></h1>
-        </header>
-        <p class="lead">Toutes les fonctions de Lustr (anciennement BureauCache) : interface façon macOS, panneau latéral, recherche directe, chemins, jeux, manette Xbox, outils intégrés et dépannage.</p>
-        <ul class="actions">
-          <li><a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger Lustr</a></li>
-          <li><a class="button small" href="demo.html">Essayer la démo</a></li>
-          <li><a class="button small" href="problemes.html">Problèmes connus</a></li>
-        </ul>
-
-        <div class="guide-filter mt-1">
-          <label for="guide-search" class="guide-filter-label">Filtrer le guide en direct (<kbd>Ctrl</kbd>+<kbd>K</kbd>)</label>
-          <input type="search" id="guide-search" maxlength="100" placeholder="ex. macOS, manette, pipette, Ctrl+K, corbeille, sortie audio…" autocomplete="off">
-          <p class="etat mb-0" id="guide-search-status" role="status" aria-live="polite"></p>
-        </div>
-
-        <nav class="sommaire" aria-label="Sommaire du guide">
-          <a href="#ouverture">Ouverture &amp; bouton flottant</a>
-          <a href="#raccourcis">Raccourcis clavier &amp; manette</a>
-          <a href="#recherche">Recherche, jeux &amp; chemins</a>
-          <a href="#organisation">Organisation &amp; rangement</a>
-          <a href="#outils">Outils &amp; presse-papiers</a>
-          <a href="#barre">Interface macOS &amp; barre</a>
-          <a href="#personnalisation">Apparence &amp; langue</a>
-          <a href="#faq">FAQ &amp; dépannage</a>
-          <a href="#securite">Vie privée &amp; récupération</a>
-        </nav>
-      </section>
-
-      <section id="ouverture">
-        <header class="major">
-          <p class="kicker">Chapitre 1</p>
-          <h2>Ouverture du panneau &amp; bouton flottant</h2>
-        </header>
-        <div class="grille-2">
-          <article class="carte">
-            <h3>Cinq façons d'ouvrir Lustr</h3>
-            <ul>
-              <li><strong>Au bord de l'écran</strong> : approche la souris du bord gauche ou droit (tout le bord, haut, milieu ou bas). Délai réglable de <code>0</code> à <code>1000 ms</code>.</li>
-              <li><strong>Bouton flottant</strong> : active <em>Bouton sur le bureau</em> dans <em>Paramètres → Ouverture → Souris</em>. Déplaçable au glisser-déposer, masqué en plein écran.</li>
-              <li><strong>Raccourci principal</strong> : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> par défaut (bascule ouverture/fermeture).</li>
-              <li><strong>Recherche directe</strong> : second raccourci global (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> proposé) qui ouvre la liste champ vide prêt à la frappe, sans jamais la fermer.</li>
-              <li><strong>Icône ou bouton Démarrer</strong> : clic sur l'icône près de l'horloge ou sur Démarrer de la barre Lustr.</li>
-            </ul>
-          </article>
-          <article class="carte">
-            <h3>Mode épinglé &amp; carte de détails</h3>
-            <ul>
-              <li><strong>Épingler (<kbd>Ctrl</kbd>+<kbd>P</kbd>)</strong> : garde le panneau ouvert en permanence et réserve son espace à l'écran.</li>
-              <li><strong>Carte de détails (450 ms)</strong> : s'affiche au survol, au clavier ou à la manette, avec le compteur d'ouvertures (« Ouvert N fois · dernier lancement hier ») et le dossier d'origine.</li>
-              <li><strong>Plein écran respecté</strong> : <em>Désactiver en plein écran</em> évite toute ouverture gênante en jeu ou en vidéo.</li>
-              <li><strong>Largeur libre</strong> : redimensionne le panneau de <code>260</code> à <code>560 px</code> pour afficher Horloge et Météo côte à côte.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="raccourcis">
-        <header class="major">
-          <p class="kicker">Chapitre 2</p>
-          <h2>Raccourcis clavier &amp; manette Xbox</h2>
-        </header>
-        <p class="aide">Dans le panneau, appuie sur <kbd>F1</kbd> pour ouvrir l'aide défilante. Avec une manette Xbox, un bandeau d'aide en bas de liste rappelle les boutons dès le premier appui.</p>
-        <div class="tableau-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Raccourci / Bouton</th>
-                <th>Où</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></td><td>Partout</td><td>Ouvrir / fermer le panneau Lustr</td></tr>
-              <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd></td><td>Partout (option)</td><td>Recherche directe (ouvre et vide le champ)</td></tr>
-              <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Panneau</td><td>Vider et activer la barre de recherche</td></tr>
-              <tr><td><kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Partout</td><td>Garder la fenêtre active au premier plan</td></tr>
-              <tr><td><kbd>Tab</kbd> / <kbd>Maj</kbd>+<kbd>Tab</kbd></td><td>Panneau</td><td>Compléter un chemin / remonter d'un dossier, ou changer de groupe</td></tr>
-              <tr><td><kbd>→</kbd> (fin du texte)</td><td>Panneau</td><td>Parcourir le dossier ou l'élément sélectionné</td></tr>
-              <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>9</kbd></td><td>Panneau</td><td>Lancer directement le favori correspondant</td></tr>
-              <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Panneau</td><td>Mettre en favori / Épingler le panneau</td></tr>
-              <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Entrée</kbd></td><td>Panneau</td><td>Exécuter en tant qu'administrateur</td></tr>
-              <tr><td><strong>Manette Xbox</strong></td><td>Partout / Panneau</td><td><strong>Arrière+Démarrer</strong> ouvre · <strong>A</strong> Ouvre · <strong>B</strong> Ferme · <strong>X</strong> Menu · <strong>Y</strong> Favori · <strong>LB/RB</strong> Groupe</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="recherche">
-        <header class="major">
-          <p class="kicker">Chapitre 3</p>
-          <h2>Recherche universelle, jeux &amp; chemins</h2>
-        </header>
-        <div class="grille-2">
-          <article class="carte">
-            <h3>Préfixes &amp; syntaxes</h3>
-            <ul>
-              <li><code>= 12*7</code> : calculatrice instantanée (<kbd>Entrée</kbd> copie le résultat).</li>
-              <li><code>5 km en miles</code>, <code>30 °C en F</code>, <code>2 Go en Mo</code> : conversions sur 8 dimensions.</li>
-              <li><code>? requête</code> ou mots-clés (<code>yt chat</code>, <code>mail</code>) : recherche web ou alias configurables.</li>
-              <li><code>&gt;</code> : commandes système (verrouiller, veille, redémarrer, vider la corbeille).</li>
-              <li><code>kill chrome</code> : liste les processus correspondants et les ferme après confirmation.</li>
-            </ul>
-          </article>
-          <article class="carte">
-            <h3>Jeux locaux &amp; navigation par chemin</h3>
-            <ul>
-              <li><strong>Jeux Steam, Epic &amp; Xbox</strong> : lus dans leurs fichiers locaux, sans compte ni réseau. Pochettes Steam en cache, temps de jeu et tri par dernière partie.</li>
-              <li><strong>Titres tolérants</strong> : <code>skate3</code> trouve <em>Skate 3</em>, <code>witcher 3</code> trouve <em>The Witcher 3</em>.</li>
-              <li><strong>Chemins</strong> : tape <code>C:\Users\</code>, <code>~\Documents</code> ou <code>%TEMP%\</code> pour parcourir les disques locaux (jusqu'à 40 résultats, dossiers habituels en tête).</li>
-              <li><strong>Contenu des fichiers</strong> : après 300 ms, Windows Search cherche dans tes documents du bureau.</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="tableau-wrap mt-1">
-          <table>
-            <thead>
-              <tr>
-                <th>Ce que tu tapes</th>
-                <th>Ce que fait Lustr</th>
-                <th>Touche Entrée</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>= (18+6)*4</code></td><td>Calcule l'expression hors ligne (virgule ou point)</td><td>Copie le résultat</td></tr>
-              <tr><td><code>5 km en miles</code> · <code>30 °C en F</code> · <code>2 Go en Mo</code></td><td>Convertit sur 8 grandeurs (6 chiffres significatifs)</td><td>Copie le résultat</td></tr>
-              <tr><td><code>C:\Users\</code> · <code>~\Documents</code> · <code>%TEMP%\</code></td><td>Liste les dossiers et fichiers locaux (<kbd>Tab</kbd> complète, <kbd>Maj+Tab</kbd> remonte)</td><td>Ouvre le dossier / fichier</td></tr>
-              <tr><td><code>? météo lyon</code></td><td>Lance une recherche dans ton moteur web configuré</td><td>Ouvre le navigateur</td></tr>
-              <tr><td><code>yt chat</code> · <code>mail</code></td><td>Exécute un mot-clé web ou un alias personnalisé</td><td>Ouvre l'URL / programme</td></tr>
-              <tr><td><code>&gt;veille</code> · <code>&gt;verrouiller</code> · <code>&gt;corbeille</code></td><td>Filtre les commandes système de ta session Windows</td><td>Exécute la commande</td></tr>
-              <tr><td><code>kill chrome</code></td><td>Liste les processus de ta session (hors Windows &amp; Lustr)</td><td>Demande confirmation puis ferme</td></tr>
-              <tr><td><code>witcher 3</code> · <code>final fantasy 7</code></td><td>Retrouve les jeux Steam, Epic et Xbox malgré les variantes</td><td>Lance le jeu</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="organisation">
-        <header class="major">
-          <p class="kicker">Chapitre 4</p>
-          <h2>Organisation, tri &amp; rangement automatique</h2>
-        </header>
-        <div class="grille-2">
-          <article class="carte">
-            <h3>Tri &amp; favoris</h3>
-            <ul>
-              <li><strong>Tri des favoris</strong> : Manuel (glisser-déposer conservé), Nom, Plus utilisés ou Récents.</li>
-              <li><strong>Tri des listes</strong> : Nom, Plus utilisés ou Récents (les éléments déjà ouverts passent en premier).</li>
-              <li><strong>Badge « Nouveau »</strong> : signale les éléments récents du bureau pendant 1, 3 ou 7 jours.</li>
-            </ul>
-          </article>
-          <article class="carte">
-            <h3>Rangement automatique sûr</h3>
-            <ul>
-              <li>Déplace les fichiers inutilisés du bureau vers ton dossier d'archive (jusqu'à 1 000 par passage).</li>
-              <li>Les favoris, les fichiers ouverts dans un programme et les éléments récemment ouverts sont protégés.</li>
-              <li>Chaque déplacement garde l'identité NTFS du fichier pour permettre une <strong>annulation fiable</strong> depuis les Paramètres.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="outils">
-        <header class="major">
-          <p class="kicker">Chapitre 5</p>
-          <h2>Outils intégrés &amp; presse-papiers</h2>
-        </header>
-        <div class="grille-2">
-          <article class="carte">
-            <h3>Outils du panneau</h3>
-            <ul>
-              <li><strong>Pipette couleur</strong> : loupe autour du pointeur, clic copie <code>#RRGGBB</code>, clic droit copie <code>rgb(r, g, b)</code>.</li>
-              <li><strong>Locksmith</strong> : clic droit → <em>Qui utilise ce fichier ?</em> pour fermer ou arrêter le programme qui bloque un fichier.</li>
-              <li><strong>Nouveau (Modèles)</strong> : crée un dossier, un texte ou une copie de tes modèles du dossier <code>modeles\</code>.</li>
-              <li><strong>Éveil</strong> : empêche la mise en veille pour 30 min, 1 h, 2 h, 4 h ou sans limite.</li>
-            </ul>
-          </article>
-          <article class="carte">
-            <h3>Presse-papiers, Tableau de bord &amp; nettoyage</h3>
-            <ul>
-              <li><strong>Collage simple</strong> : clic droit → <em>Coller</em> sur l'historique en texte brut, nettoyé ou sur une seule ligne.</li>
-              <li><strong>Tableau de bord en direct</strong> : courbe CPU, mémoire, débits réseau, disques et espace récupérable (mis en pause quand la fenêtre est réduite).</li>
-              <li><strong>Nettoyage sûr</strong> : fichiers temporaires et caches envoyés à la Corbeille par défaut, fichiers de moins de 24 h protégés, exclusions et journaux dédiés.</li>
-              <li><strong>Météo locale</strong> : position automatique ou manuelle, vent en km/h ou m/s, prévisions sur 3 jours via Open-Meteo.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="barre">
-        <header class="major">
-          <p class="kicker">Chapitre 6</p>
-          <h2>Interface façon macOS &amp; barre des tâches</h2>
-        </header>
-        <div class="grille-2">
-          <article class="carte">
-            <h3>Disposition macOS ou Windows</h3>
-            <ul>
-              <li><strong>4 bords</strong> : place la barre en haut (façon macOS), en bas (Dock centré), à gauche ou à droite. Le panneau s'ouvre automatiquement sur le bord opposé.</li>
-              <li><strong>Icônes &amp; Menu Démarrer centrés</strong> : alignement centré façon Dock / macOS ou Windows 11, avec vignettes DWM en direct au survol.</li>
-              <li><strong>Masquage automatique fluide</strong> : la barre glisse doucement vers le bord et revient au toucher de la souris.</li>
-            </ul>
-          </article>
-          <article class="carte">
-            <h3>Zone de notification &amp; Paramètres rapides</h3>
-            <ul>
-              <li><strong>Sortie audio en 1 clic</strong> : bouton casque dans la carte Volume pour basculer entre casque, haut-parleurs et écran.</li>
-              <li><strong>Icône du son dynamique</strong> : 1 à 3 ondes selon le volume, croix à 0 % ou muet.</li>
-              <li><strong>Bouton « ^ » en grille 4 colonnes</strong> : affiche les icônes cachées avec nom au survol et menu contextuel.</li>
-              <li><strong>Réversible à 100 %</strong> : Explorer n'est jamais modifié ; le Watchdog et <code>--restore</code> rendent la barre Windows d'origine.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="personnalisation">
-        <header class="major">
-          <p class="kicker">Chapitre 7</p>
-          <h2>Apparence, icônes &amp; accessibilité</h2>
-        </header>
-        <div class="carte">
-          <ul>
-            <li><strong>Thèmes &amp; verre</strong> : palettes prêtes (dont Minuit), teinte personnalisée, accent propre à la barre, effet verre et flou en direct.</li>
-            <li><strong>Formes, opacité &amp; police</strong> : coins (carrés à prononcés), opacité (60 à 100 % avec contraste 7:1 garanti), police d'interface, taille des icônes et densité.</li>
-            <li><strong>12 icônes &amp; fond personnalisé</strong> : remplace les icônes principales et ajoute une image de fond dans le panneau.</li>
-            <li><strong>Langues &amp; lecteurs d'écran</strong> : Français, English, Español (changement instantané), mode Contraste élevé et prise en charge Narrateur / NVDA.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="faq">
-        <header class="major">
-          <p class="kicker">Chapitre 8</p>
-          <h2>FAQ &amp; dépannage</h2>
-        </header>
-        <div class="grille-2">
-          <article class="carte">
-            <h3>Lustr modifie-t-il Windows ou Explorer ?</h3>
-            <p>Non. Lustr fonctionne sans droits administrateur dans ton profil utilisateur. Il ne patche aucun fichier système et n'injecte aucune DLL dans Explorer.</p>
-          </article>
-          <article class="carte">
-            <h3>Comment sont vérifiées les mises à jour ?</h3>
-            <p>Chaque mise à jour est téléchargée en HTTPS depuis GitHub Releases, vérifiée par empreinte SHA-256 et signature cryptographique RSA-3072, avec retour arrière automatique en cas d'échec au démarrage.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="securite">
-        <header class="major">
-          <p class="kicker">Chapitre 9</p>
-          <h2>Vie privée, sauvegardes &amp; récupération d'urgence</h2>
-        </header>
-        <div class="grille-2">
-          <article class="carte">
-            <h3>Zéro télémétrie &amp; sauvegardes automatiques</h3>
-            <ul>
-              <li><strong>Réseau minimal</strong> : aucune donnée d'usage n'est envoyée. Les seules connexions possibles sont <code>api.github.com</code> (vérification quotidienne des mises à jour, désactivable) et Open-Meteo (uniquement si tu actives la météo).</li>
-              <li><strong>Sauvegardes sur 7 jours</strong> : avant chaque première réécriture quotidienne, <code>settings.ini</code> est sauvegardé dans <code>sauvegardes\</code>.</li>
-              <li><strong>Protection anti-corruption</strong> : un fichier de réglages tronqué ou vide est conservé sous <code>settings.ini.abime</code> au lieu d'être écrasé silencieusement.</li>
-            </ul>
-          </article>
-          <article class="carte">
-            <h3>Watchdog, <code>--restore</code> &amp; mises à jour à l'essai</h3>
-            <ul>
-              <li><strong>Processus Watchdog</strong> : lancé automatiquement, il réaffiche les icônes du bureau et restaure la barre Windows si Lustr se ferme brutalement.</li>
-              <li><strong>Commande <code>--restore</code></strong> : remet immédiatement le bureau et la barre Windows dans leur état d'origine (lu depuis <code>barre.etat</code>).</li>
-              <li><strong>Essai de 10 secondes</strong> : après une mise à jour, l'ancienne version (<code>.old</code>) est conservée jusqu'à confirmation après 10 s de fonctionnement sain ; en cas de plantage, Lustr revient tout seul en arrière.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <footer class="site-footer">
-        <div class="site-footer-links">
-          <a href="index.html">Accueil</a>
-          <a href="telecharger.html">Télécharger</a>
-          <a href="guide.html">Guide</a>
-          <a href="roadmap.html">Roadmap</a>
-          <a href="demo.html">Démo</a>
-          <a href="problemes.html">Problèmes</a>
-          <a href="compte.html">Mon compte</a>
-          <a href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
-        </div>
-        <p class="discret mb-0">Lustr (projet Kuroi1998 / BureauCache) · Licence MIT · Aucun cookie, aucun traceur.</p>
-      </footer>
-
-    </div>
-  </div>
-
-  <!-- Sidebar -->
-  <div id="sidebar">
-    <button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <div class="inner">
-      <section id="search" class="alt">
-        <form id="sidebar-search-form">
-          <input type="search" id="sidebar-query" maxlength="100" placeholder="Aller à une rubrique…" autocomplete="off" aria-label="Rechercher dans le guide">
-        </form>
-      </section>
-
-      <nav id="menu" aria-label="Menu principal">
-        <header class="major"><h2>Menu</h2></header>
-        <ul>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="telecharger.html">Télécharger</a></li>
-          <li><a href="index.html#macos">Interface macOS</a></li>
-          <li><a href="index.html#simulateur">Simulateur en direct</a></li>
-          <li><a href="demo.html">Démo interactive</a></li>
-          <li>
-            <button type="button" class="opener active" aria-expanded="true">Chapitres du guide</button>
-            <ul>
-              <li><a href="#ouverture">1. Ouverture &amp; bouton flottant</a></li>
-              <li><a href="#raccourcis">2. Raccourcis &amp; manette</a></li>
-              <li><a href="#recherche">3. Recherche, jeux &amp; chemins</a></li>
-              <li><a href="#organisation">4. Organisation &amp; rangement</a></li>
-              <li><a href="#outils">5. Outils &amp; Tableau de bord</a></li>
-              <li><a href="#barre">6. Interface macOS &amp; barre</a></li>
-              <li><a href="#personnalisation">7. Apparence &amp; langue</a></li>
-              <li><a href="#faq">8. FAQ &amp; dépannage</a></li>
-              <li><a href="#securite">9. Vie privée &amp; récupération</a></li>
-            </ul>
-          </li>
-          <li><a href="roadmap.html">Roadmap</a></li>
-          <li><a href="problemes.html">Problèmes connus</a></li>
-          <li><a href="compte.html">Mon compte</a></li>
-        </ul>
-      </nav>
-
-      <section>
-        <header class="major"><h2>Raccourcis clés</h2></header>
-        <div class="mini-posts">
-          <article><h4>Ouvrir / Fermer</h4><p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></p></article>
-          <article><h4>Recherche directe</h4><p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> · <kbd>Ctrl</kbd>+<kbd>K</kbd></p></article>
-          <article><h4>Premier plan</h4><p><kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd></p></article>
-        </div>
-      </section>
-
-      <footer id="footer">
-        <p class="copyright">&copy; Lustr (Kuroi1998 / BureauCache) · Licence MIT.</p>
-      </footer>
-    </div>
-  </div>
-
+<div id="main">
+<div class="inner">
+<header id="header">
+<a href="index.html" class="logo">
+<img src="icone.svg" alt="" width="28" height="28">
+<span><strong>Lustr</strong> · 4.2</span>
+</a>
+<nav class="header-nav" aria-label="Navigation principale">
+<a href="telecharger.html">Télécharger</a>
+<a href="guide.html" aria-current="page">Guide</a>
+<a href="demo.html">Démo</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="problemes.html">Problèmes</a>
+</nav>
+<div class="header-actions">
+<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
+<a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
 </div>
-<script src="theme.js?v=20261221h"></script>
-<script src="site.js?v=20261221h"></script>
-<script src="bridge.js?v=20261221h"></script>
+</header>
+<section>
+<header class="major">
+<p class="kicker">Documentation · Lustr</p>
+<h1>Guide complet &amp; <span class="sky">raccourcis</span></h1>
+</header>
+<p class="lead">Toutes les fonctions de Lustr (anciennement BureauCache) : interface façon macOS, panneau latéral, recherche directe, chemins, jeux, manette Xbox, outils intégrés et dépannage.</p>
+<ul class="actions">
+<li><a class="button primary small" href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger Lustr</a></li>
+<li><a class="button small" href="demo.html">Essayer la démo</a></li>
+<li><a class="button small" href="problemes.html">Problèmes connus</a></li>
+</ul>
+<div class="guide-filter mt-1">
+<label for="guide-search" class="guide-filter-label">Filtrer le guide en direct (<kbd>Ctrl</kbd>+<kbd>K</kbd>)</label>
+<input type="search" id="guide-search" maxlength="100" placeholder="ex. macOS, manette, pipette, Ctrl+K, corbeille, sortie audio…" autocomplete="off">
+<p class="etat mb-0" id="guide-search-status" role="status" aria-live="polite"></p>
+</div>
+<nav class="sommaire" aria-label="Sommaire du guide">
+<a href="#ouverture">Ouverture &amp; bouton flottant</a>
+<a href="#raccourcis">Raccourcis clavier &amp; manette</a>
+<a href="#recherche">Recherche, jeux &amp; chemins</a>
+<a href="#organisation">Organisation &amp; rangement</a>
+<a href="#outils">Outils &amp; presse-papiers</a>
+<a href="#barre">Interface macOS &amp; barre</a>
+<a href="#personnalisation">Apparence &amp; langue</a>
+<a href="#faq">FAQ &amp; dépannage</a>
+<a href="#securite">Vie privée &amp; récupération</a>
+</nav>
+</section>
+<section id="ouverture">
+<header class="major">
+<p class="kicker">Chapitre 1</p>
+<h2>Ouverture du panneau &amp; bouton flottant</h2>
+</header>
+<div class="grille-2">
+<article class="carte">
+<h3>Cinq façons d'ouvrir Lustr</h3>
+<ul>
+<li><strong>Au bord de l'écran</strong> : approche la souris du bord gauche ou droit (tout le bord, haut, milieu ou bas). Délai réglable de <code>0</code> à <code>1000 ms</code>.</li>
+<li><strong>Bouton flottant</strong> : active <em>Bouton sur le bureau</em> dans <em>Paramètres → Ouverture → Souris</em>. Déplaçable au glisser-déposer, masqué en plein écran.</li>
+<li><strong>Raccourci principal</strong> : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> par défaut (bascule ouverture/fermeture).</li>
+<li><strong>Recherche directe</strong> : second raccourci global (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> proposé) qui ouvre la liste champ vide prêt à la frappe, sans jamais la fermer.</li>
+<li><strong>Icône ou bouton Démarrer</strong> : clic sur l'icône près de l'horloge ou sur Démarrer de la barre Lustr.</li>
+</ul>
+</article>
+<article class="carte">
+<h3>Mode épinglé &amp; carte de détails</h3>
+<ul>
+<li><strong>Épingler (<kbd>Ctrl</kbd>+<kbd>P</kbd>)</strong> : garde le panneau ouvert en permanence et réserve son espace à l'écran.</li>
+<li><strong>Carte de détails (450 ms)</strong> : s'affiche au survol, au clavier ou à la manette, avec le compteur d'ouvertures (« Ouvert N fois · dernier lancement hier ») et le dossier d'origine.</li>
+<li><strong>Plein écran respecté</strong> : <em>Désactiver en plein écran</em> évite toute ouverture gênante en jeu ou en vidéo.</li>
+<li><strong>Largeur libre</strong> : redimensionne le panneau de <code>260</code> à <code>560 px</code> pour afficher Horloge et Météo côte à côte.</li>
+</ul>
+</article>
+</div>
+</section>
+<section id="raccourcis">
+<header class="major">
+<p class="kicker">Chapitre 2</p>
+<h2>Raccourcis clavier &amp; manette Xbox</h2>
+</header>
+<p class="aide">Dans le panneau, appuie sur <kbd>F1</kbd> pour ouvrir l'aide défilante. Avec une manette Xbox, un bandeau d'aide en bas de liste rappelle les boutons dès le premier appui.</p>
+<div class="tableau-wrap">
+<table>
+<thead>
+<tr>
+<th>Raccourci / Bouton</th>
+<th>Où</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></td><td>Partout</td><td>Ouvrir / fermer le panneau Lustr</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd></td><td>Partout (option)</td><td>Recherche directe (ouvre et vide le champ)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Panneau</td><td>Vider et activer la barre de recherche</td></tr>
+<tr><td><kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Partout</td><td>Garder la fenêtre active au premier plan</td></tr>
+<tr><td><kbd>Tab</kbd> / <kbd>Maj</kbd>+<kbd>Tab</kbd></td><td>Panneau</td><td>Compléter un chemin / remonter d'un dossier, ou changer de groupe</td></tr>
+<tr><td><kbd>→</kbd> (fin du texte)</td><td>Panneau</td><td>Parcourir le dossier ou l'élément sélectionné</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>9</kbd></td><td>Panneau</td><td>Lancer directement le favori correspondant</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Panneau</td><td>Mettre en favori / Épingler le panneau</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Entrée</kbd></td><td>Panneau</td><td>Exécuter en tant qu'administrateur</td></tr>
+<tr><td><strong>Manette Xbox</strong></td><td>Partout / Panneau</td><td><strong>Arrière+Démarrer</strong> ouvre · <strong>A</strong> Ouvre · <strong>B</strong> Ferme · <strong>X</strong> Menu · <strong>Y</strong> Favori · <strong>LB/RB</strong> Groupe</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="recherche">
+<header class="major">
+<p class="kicker">Chapitre 3</p>
+<h2>Recherche universelle, jeux &amp; chemins</h2>
+</header>
+<div class="grille-2">
+<article class="carte">
+<h3>Préfixes &amp; syntaxes</h3>
+<ul>
+<li><code>= 12*7</code> : calculatrice instantanée (<kbd>Entrée</kbd> copie le résultat).</li>
+<li><code>5 km en miles</code>, <code>30 °C en F</code>, <code>2 Go en Mo</code> : conversions sur 8 dimensions.</li>
+<li><code>? requête</code> ou mots-clés (<code>yt chat</code>, <code>mail</code>) : recherche web ou alias configurables.</li>
+<li><code>&gt;</code> : commandes système (verrouiller, veille, redémarrer, vider la corbeille).</li>
+<li><code>kill chrome</code> : liste les processus correspondants et les ferme après confirmation.</li>
+</ul>
+</article>
+<article class="carte">
+<h3>Jeux locaux &amp; navigation par chemin</h3>
+<ul>
+<li><strong>Jeux Steam, Epic &amp; Xbox</strong> : lus dans leurs fichiers locaux, sans compte ni réseau. Pochettes Steam en cache, temps de jeu et tri par dernière partie.</li>
+<li><strong>Titres tolérants</strong> : <code>skate3</code> trouve <em>Skate 3</em>, <code>witcher 3</code> trouve <em>The Witcher 3</em>.</li>
+<li><strong>Chemins</strong> : tape <code>C:\Users\</code>, <code>~\Documents</code> ou <code>%TEMP%\</code> pour parcourir les disques locaux (jusqu'à 40 résultats, dossiers habituels en tête).</li>
+<li><strong>Contenu des fichiers</strong> : après 300 ms, Windows Search cherche dans tes documents du bureau.</li>
+</ul>
+</article>
+</div>
+<div class="tableau-wrap mt-1">
+<table>
+<thead>
+<tr>
+<th>Ce que tu tapes</th>
+<th>Ce que fait Lustr</th>
+<th>Touche Entrée</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>= (18+6)*4</code></td><td>Calcule l'expression hors ligne (virgule ou point)</td><td>Copie le résultat</td></tr>
+<tr><td><code>5 km en miles</code> · <code>30 °C en F</code> · <code>2 Go en Mo</code></td><td>Convertit sur 8 grandeurs (6 chiffres significatifs)</td><td>Copie le résultat</td></tr>
+<tr><td><code>C:\Users\</code> · <code>~\Documents</code> · <code>%TEMP%\</code></td><td>Liste les dossiers et fichiers locaux (<kbd>Tab</kbd> complète, <kbd>Maj+Tab</kbd> remonte)</td><td>Ouvre le dossier / fichier</td></tr>
+<tr><td><code>? météo lyon</code></td><td>Lance une recherche dans ton moteur web configuré</td><td>Ouvre le navigateur</td></tr>
+<tr><td><code>yt chat</code> · <code>mail</code></td><td>Exécute un mot-clé web ou un alias personnalisé</td><td>Ouvre l'URL / programme</td></tr>
+<tr><td><code>&gt;veille</code> · <code>&gt;verrouiller</code> · <code>&gt;corbeille</code></td><td>Filtre les commandes système de ta session Windows</td><td>Exécute la commande</td></tr>
+<tr><td><code>kill chrome</code></td><td>Liste les processus de ta session (hors Windows &amp; Lustr)</td><td>Demande confirmation puis ferme</td></tr>
+<tr><td><code>witcher 3</code> · <code>final fantasy 7</code></td><td>Retrouve les jeux Steam, Epic et Xbox malgré les variantes</td><td>Lance le jeu</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="organisation">
+<header class="major">
+<p class="kicker">Chapitre 4</p>
+<h2>Organisation, tri &amp; rangement automatique</h2>
+</header>
+<div class="grille-2">
+<article class="carte">
+<h3>Tri &amp; favoris</h3>
+<ul>
+<li><strong>Tri des favoris</strong> : Manuel (glisser-déposer conservé), Nom, Plus utilisés ou Récents.</li>
+<li><strong>Tri des listes</strong> : Nom, Plus utilisés ou Récents (les éléments déjà ouverts passent en premier).</li>
+<li><strong>Badge « Nouveau »</strong> : signale les éléments récents du bureau pendant 1, 3 ou 7 jours.</li>
+</ul>
+</article>
+<article class="carte">
+<h3>Rangement automatique sûr</h3>
+<ul>
+<li>Déplace les fichiers inutilisés du bureau vers ton dossier d'archive (jusqu'à 1 000 par passage).</li>
+<li>Les favoris, les fichiers ouverts dans un programme et les éléments récemment ouverts sont protégés.</li>
+<li>Chaque déplacement garde l'identité NTFS du fichier pour permettre une <strong>annulation fiable</strong> depuis les Paramètres.</li>
+</ul>
+</article>
+</div>
+</section>
+<section id="outils">
+<header class="major">
+<p class="kicker">Chapitre 5</p>
+<h2>Outils intégrés &amp; presse-papiers</h2>
+</header>
+<div class="grille-2">
+<article class="carte">
+<h3>Outils du panneau</h3>
+<ul>
+<li><strong>Pipette couleur</strong> : loupe autour du pointeur, clic copie <code>#RRGGBB</code>, clic droit copie <code>rgb(r, g, b)</code>.</li>
+<li><strong>Locksmith</strong> : clic droit → <em>Qui utilise ce fichier ?</em> pour fermer ou arrêter le programme qui bloque un fichier.</li>
+<li><strong>Nouveau (Modèles)</strong> : crée un dossier, un texte ou une copie de tes modèles du dossier <code>modeles\</code>.</li>
+<li><strong>Éveil</strong> : empêche la mise en veille pour 30 min, 1 h, 2 h, 4 h ou sans limite.</li>
+</ul>
+</article>
+<article class="carte">
+<h3>Presse-papiers, Tableau de bord &amp; nettoyage</h3>
+<ul>
+<li><strong>Collage simple</strong> : clic droit → <em>Coller</em> sur l'historique en texte brut, nettoyé ou sur une seule ligne.</li>
+<li><strong>Tableau de bord en direct</strong> : courbe CPU, mémoire, débits réseau, disques et espace récupérable (mis en pause quand la fenêtre est réduite).</li>
+<li><strong>Nettoyage sûr</strong> : fichiers temporaires et caches envoyés à la Corbeille par défaut, fichiers de moins de 24 h protégés, exclusions et journaux dédiés.</li>
+<li><strong>Météo locale</strong> : position automatique ou manuelle, vent en km/h ou m/s, prévisions sur 3 jours via Open-Meteo.</li>
+</ul>
+</article>
+</div>
+</section>
+<section id="barre">
+<header class="major">
+<p class="kicker">Chapitre 6</p>
+<h2>Interface façon macOS &amp; barre des tâches</h2>
+</header>
+<div class="grille-2">
+<article class="carte">
+<h3>Disposition macOS ou Windows</h3>
+<ul>
+<li><strong>4 bords</strong> : place la barre en haut (façon macOS), en bas (Dock centré), à gauche ou à droite. Le panneau s'ouvre automatiquement sur le bord opposé.</li>
+<li><strong>Icônes &amp; Menu Démarrer centrés</strong> : alignement centré façon Dock / macOS ou Windows 11, avec vignettes DWM en direct au survol.</li>
+<li><strong>Masquage automatique fluide</strong> : la barre glisse doucement vers le bord et revient au toucher de la souris.</li>
+</ul>
+</article>
+<article class="carte">
+<h3>Zone de notification &amp; Paramètres rapides</h3>
+<ul>
+<li><strong>Sortie audio en 1 clic</strong> : bouton casque dans la carte Volume pour basculer entre casque, haut-parleurs et écran.</li>
+<li><strong>Icône du son dynamique</strong> : 1 à 3 ondes selon le volume, croix à 0 % ou muet.</li>
+<li><strong>Bouton « ^ » en grille 4 colonnes</strong> : affiche les icônes cachées avec nom au survol et menu contextuel.</li>
+<li><strong>Réversible à 100 %</strong> : Explorer n'est jamais modifié ; le Watchdog et <code>--restore</code> rendent la barre Windows d'origine.</li>
+</ul>
+</article>
+</div>
+</section>
+<section id="personnalisation">
+<header class="major">
+<p class="kicker">Chapitre 7</p>
+<h2>Apparence, icônes &amp; accessibilité</h2>
+</header>
+<div class="carte">
+<ul>
+<li><strong>Thèmes &amp; verre</strong> : palettes prêtes (dont Minuit), teinte personnalisée, accent propre à la barre, effet verre et flou en direct.</li>
+<li><strong>Formes, opacité &amp; police</strong> : coins (carrés à prononcés), opacité (60 à 100 % avec contraste 7:1 garanti), police d'interface, taille des icônes et densité.</li>
+<li><strong>12 icônes &amp; fond personnalisé</strong> : remplace les icônes principales et ajoute une image de fond dans le panneau.</li>
+<li><strong>Langues &amp; lecteurs d'écran</strong> : Français, English, Español (changement instantané), mode Contraste élevé et prise en charge Narrateur / NVDA.</li>
+</ul>
+</div>
+</section>
+<section id="faq">
+<header class="major">
+<p class="kicker">Chapitre 8</p>
+<h2>FAQ &amp; dépannage</h2>
+</header>
+<div class="grille-2">
+<article class="carte">
+<h3>Lustr modifie-t-il Windows ou Explorer ?</h3>
+<p>Non. Lustr fonctionne sans droits administrateur dans ton profil utilisateur. Il ne patche aucun fichier système et n'injecte aucune DLL dans Explorer.</p>
+</article>
+<article class="carte">
+<h3>Comment sont vérifiées les mises à jour ?</h3>
+<p>Chaque mise à jour est téléchargée en HTTPS depuis GitHub Releases, vérifiée par empreinte SHA-256 et signature cryptographique RSA-3072, avec retour arrière automatique en cas d'échec au démarrage.</p>
+</article>
+</div>
+</section>
+<section id="securite">
+<header class="major">
+<p class="kicker">Chapitre 9</p>
+<h2>Vie privée, sauvegardes &amp; récupération d'urgence</h2>
+</header>
+<div class="grille-2">
+<article class="carte">
+<h3>Zéro télémétrie &amp; sauvegardes automatiques</h3>
+<ul>
+<li><strong>Réseau minimal</strong> : aucune donnée d'usage n'est envoyée. Les seules connexions possibles sont <code>api.github.com</code> (vérification quotidienne des mises à jour, désactivable) et Open-Meteo (uniquement si tu actives la météo).</li>
+<li><strong>Sauvegardes sur 7 jours</strong> : avant chaque première réécriture quotidienne, <code>settings.ini</code> est sauvegardé dans <code>sauvegardes\</code>.</li>
+<li><strong>Protection anti-corruption</strong> : un fichier de réglages tronqué ou vide est conservé sous <code>settings.ini.abime</code> au lieu d'être écrasé silencieusement.</li>
+</ul>
+</article>
+<article class="carte">
+<h3>Watchdog, <code>--restore</code> &amp; mises à jour à l'essai</h3>
+<ul>
+<li><strong>Processus Watchdog</strong> : lancé automatiquement, il réaffiche les icônes du bureau et restaure la barre Windows si Lustr se ferme brutalement.</li>
+<li><strong>Commande <code>--restore</code></strong> : remet immédiatement le bureau et la barre Windows dans leur état d'origine (lu depuis <code>barre.etat</code>).</li>
+<li><strong>Essai de 10 secondes</strong> : après une mise à jour, l'ancienne version (<code>.old</code>) est conservée jusqu'à confirmation après 10 s de fonctionnement sain ; en cas de plantage, Lustr revient tout seul en arrière.</li>
+</ul>
+</article>
+</div>
+</section>
+<footer class="site-footer">
+<div class="site-footer-links">
+<a href="index.html">Accueil</a>
+<a href="telecharger.html">Télécharger</a>
+<a href="guide.html">Guide</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="demo.html">Démo</a>
+<a href="problemes.html">Problèmes</a>
+<a href="compte.html">Mon compte</a>
+<a href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
+</div>
+<p class="discret mb-0">Lustr (projet Kuroi1998 / BureauCache) · Licence MIT · Aucun cookie, aucun traceur.</p>
+</footer>
+</div>
+</div>
+<div id="sidebar">
+<button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="inner">
+<section id="search" class="alt">
+<form id="sidebar-search-form">
+<input type="search" id="sidebar-query" maxlength="100" placeholder="Aller à une rubrique…" autocomplete="off" aria-label="Rechercher dans le guide">
+</form>
+</section>
+<nav id="menu" aria-label="Menu principal">
+<header class="major"><h2>Menu</h2></header>
+<ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="telecharger.html">Télécharger</a></li>
+<li><a href="index.html#macos">Interface macOS</a></li>
+<li><a href="index.html#simulateur">Simulateur en direct</a></li>
+<li><a href="demo.html">Démo interactive</a></li>
+<li>
+<button type="button" class="opener active" aria-expanded="true">Chapitres du guide</button>
+<ul>
+<li><a href="#ouverture">1. Ouverture &amp; bouton flottant</a></li>
+<li><a href="#raccourcis">2. Raccourcis &amp; manette</a></li>
+<li><a href="#recherche">3. Recherche, jeux &amp; chemins</a></li>
+<li><a href="#organisation">4. Organisation &amp; rangement</a></li>
+<li><a href="#outils">5. Outils &amp; Tableau de bord</a></li>
+<li><a href="#barre">6. Interface macOS &amp; barre</a></li>
+<li><a href="#personnalisation">7. Apparence &amp; langue</a></li>
+<li><a href="#faq">8. FAQ &amp; dépannage</a></li>
+<li><a href="#securite">9. Vie privée &amp; récupération</a></li>
+</ul>
+</li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="problemes.html">Problèmes connus</a></li>
+<li><a href="compte.html">Mon compte</a></li>
+</ul>
+</nav>
+<section>
+<header class="major"><h2>Raccourcis clés</h2></header>
+<div class="mini-posts">
+<article><h4>Ouvrir / Fermer</h4><p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></p></article>
+<article><h4>Recherche directe</h4><p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> · <kbd>Ctrl</kbd>+<kbd>K</kbd></p></article>
+<article><h4>Premier plan</h4><p><kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd></p></article>
+</div>
+</section>
+<footer id="footer">
+<p class="copyright">&copy; Lustr (Kuroi1998 / BureauCache) · Licence MIT.</p>
+</footer>
+</div>
+</div>
+</div>
+<script defer src="theme.js?v=20261221m"></script>
+<script defer src="site.js?v=20261221m"></script>
+<script defer src="bridge.js?v=20261221m"></script>
 </body>
 </html>

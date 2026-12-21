@@ -22,548 +22,515 @@
 <meta name="referrer" content="no-referrer">
 <title>Lustr (BureauCache) · Bureau Windows propre &amp; interface façon macOS</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261221h">
+<link rel="stylesheet" href="site.css?v=20261221m">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <div id="wrapper">
-
-  <!-- Main -->
-  <div id="main">
-    <div class="inner">
-
-      <!-- Header -->
-      <header id="header">
-        <a href="index.html" class="logo">
-          <img src="icone.svg" alt="" width="28" height="28">
-          <span><strong>Lustr</strong> · 4.2</span>
-          <span class="pill-version">Interface macOS</span>
-        </a>
-        <div class="header-actions">
-          <a class="bridge-pill" id="bridge-pill" href="compte.html#pont-local">App PC hors ligne</a>
-          <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
-          <a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
-          <a class="button primary small" href="telecharger.html">Télécharger</a>
-        </div>
-      </header>
-
-      <!-- Banner -->
-      <section id="banner" itemscope itemtype="https://schema.org/SoftwareApplication">
-        <div class="content">
-          <meta itemprop="name" content="Lustr">
-          <meta itemprop="alternateName" content="BureauCache">
-          <meta itemprop="applicationCategory" content="UtilitiesApplication">
-          <meta itemprop="operatingSystem" content="Windows 10, Windows 11">
-          <meta itemprop="softwareVersion" content="4.2">
-          <meta itemprop="license" content="https://opensource.org/licenses/MIT">
-          <span itemprop="offers" itemscope itemtype="https://schema.org/Offer" hidden>
-            <meta itemprop="price" content="0">
-            <meta itemprop="priceCurrency" content="EUR">
-          </span>
-          <header>
-            <p class="kicker">Windows 10 / 11 · Gratuit · Licence MIT</p>
-            <h1>Voici <span class="sky">Lustr</span>.<br>Ton bureau Windows, fluide et épuré.</h1>
-            <p class="subtitle">Anciennement BureauCache · Sans droits administrateur</p>
-          </header>
-          <p class="lead">
-            <strong>Lustr</strong> range les icônes de ton bureau dans un panneau en verre dépoli au toucher du bord de l'écran, par un bouton flottant ou avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>. Il offre désormais une <strong>interface complète façon macOS</strong> (Dock centré, barre supérieure, menu Démarrer centré, effet verre en direct), un lanceur universel avec jeux Steam/Epic/Xbox, une navigation par chemin, le pilotage à la manette et des outils inspirés de PowerToys — sans jamais modifier Explorer.
-          </p>
-          <ul class="actions">
-            <li>
-              <a href="telecharger.html" class="button primary big">Télécharger Lustr</a>
-            </li>
-            <li><a href="demo.html" class="button big">Essayer la démo</a></li>
-            <li><a href="guide.html" class="button big">Guide complet</a></li>
-          </ul>
-          <div class="facts-grid" aria-label="Fiche technique de Lustr">
-            <div class="fact-box"><span class="fact-k">Interface</span><span class="fact-v">Mode macOS + Panneau</span></div>
-            <div class="fact-box"><span class="fact-k">Plateforme</span><span class="fact-v">Windows 10 / 11</span></div>
-            <div class="fact-box"><span class="fact-k">Sécurité</span><span class="fact-v">SHA-256 + RSA-3072</span></div>
-          </div>
-        </div>
-
-        <div class="macos-preview" aria-label="Aperçu de l'interface façon macOS et du panneau Lustr">
-          <div class="mac-menubar">
-            <div class="mac-menubar-left">
-              <span>◆ Lustr</span>
-              <span>Fichier</span>
-              <span>Édition</span>
-              <span>Outils</span>
-            </div>
-            <div class="mac-menubar-right">
-              <span>Wi-Fi</span>
-              <span>🔊 72 %</span>
-              <span>21:54</span>
-            </div>
-          </div>
-          <div class="mac-desktop-area">
-            <div class="mac-window-hint">
-              <div class="mac-window-card" aria-live="polite">
-                <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-                <h4 id="mac-win-title">Bureau propre, zéro icône</h4>
-                <p id="mac-win-desc">Clique sur le Dock ou le panneau : barre façon macOS en haut ou Dock centré en bas, verre flouté et vignettes DWM — sans toucher à Explorer.</p>
-              </div>
-            </div>
-            <div class="mac-sidepanel">
-              <div class="mac-sidepanel-head">
-                <span>Lustr</span>
-                <span>14 élém.</span>
-              </div>
-              <div class="mac-sidepanel-search">🔍 Ctrl+K · C:\ · = · ?</div>
-              <button type="button" class="mac-sidepanel-row active" aria-pressed="true" data-mac-title="Favoris & dossiers (Ctrl+1)" data-mac-desc="Tes dossiers favoris sont protégés du rangement automatique. Flèche droite parcourt le contenu sans ouvrir l'Explorateur."><span>📁 Projets</span><span>★</span></button>
-              <button type="button" class="mac-sidepanel-row" aria-pressed="false" data-mac-title="Jeux Steam, Epic & Xbox" data-mac-desc="Lus localement dans leurs manifestes, sans compte ni réseau. Pochettes Steam en cache et jeux récents classés en tête."><span>🎮 Steam / Xbox</span><span>Jeux</span></button>
-              <button type="button" class="mac-sidepanel-row" aria-pressed="false" data-mac-title="Pipette couleur & loupe" data-mac-desc="Un clic copie #RRGGBB, un clic droit copie rgb(r, g, b) sur un écran figé avec loupe autour du pointeur."><span>🎨 Pipette</span><span>#hex</span></button>
-              <button type="button" class="mac-sidepanel-row" aria-pressed="false" data-mac-title="Locksmith · Qui utilise ce fichier ?" data-mac-desc="Liste les programmes qui bloquent un fichier ou un dossier et permet de les fermer proprement sans droits administrateur."><span>🔒 Locksmith</span><span>Outil</span></button>
-            </div>
-          </div>
-          <div class="mac-dock-wrap">
-            <div class="mac-dock" role="toolbar" aria-label="Dock interactif de démonstration">
-              <button type="button" class="dock-icon open" aria-pressed="false" title="Démarrer centré" aria-label="Démarrer centré" data-mac-title="Menu Démarrer centré" data-mac-desc="Un menu Démarrer réagencé façon macOS / Windows 11 avec tuiles alignées, recherche instantanée et actions de session.">🚀</button>
-              <button type="button" class="dock-icon open" aria-pressed="false" title="Explorateur" aria-label="Explorateur" data-mac-title="Icônes de dossiers dynamiques" data-mac-desc="Chaque fenêtre de l'Explorateur affiche l'icône du dossier ouvert (Documents, Téléchargements, Ce PC) et suit tes onglets.">📁</button>
-              <button type="button" class="dock-icon" aria-pressed="false" title="Tableau de bord" aria-label="Tableau de bord" data-mac-title="Tableau de bord en direct" data-mac-desc="Surveille processeur, mémoire, réseau, disques et espace récupérable en temps réel, en pause dès que la fenêtre est réduite.">📊</button>
-              <button type="button" class="dock-icon open" aria-pressed="false" title="Jeux" aria-label="Jeux" data-mac-title="Pilotage à la manette Xbox" data-mac-desc="Navigue depuis le canapé (A Ouvre, B Fermer, X Menu, Y Favori, LB/RB Groupe) avec bandeau d'aide contextuel.">🎮</button>
-              <span class="dock-sep" aria-hidden="true"></span>
-              <button type="button" class="dock-icon" aria-pressed="false" title="Paramètres rapides" aria-label="Paramètres rapides" data-mac-title="Paramètres rapides & sortie audio" data-mac-desc="Wi-Fi, Bluetooth, mode avion, luminosité, volume à la molette et changement de sortie audio en un clic (casque, enceintes).">🎛️</button>
-              <button type="button" class="dock-icon" aria-pressed="false" title="Nettoyage" aria-label="Nettoyage" data-mac-title="Nettoyage sûr (Corbeille & Exclusions)" data-mac-desc="Analyse et nettoie les caches temporaires en passant par la Corbeille par défaut, avec délai de 24 h et exclusions réglables.">🗑️</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Features -->
-      <section id="macos">
-        <header class="major">
-          <p class="kicker">Points forts</p>
-          <h2>Une interface façon macOS, taillée pour Windows</h2>
-        </header>
-        <div class="features">
-          <article>
-            <span class="icon-diamond" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 21h10"/><path d="M8 15h8"/></svg>
-            </span>
-            <div class="content">
-              <h3>Barre &amp; Dock façon macOS</h3>
-              <p>Remplace la barre Windows de façon réversible : place-la en haut ou en bas avec des icônes centrées, un Menu Démarrer centré, un effet verre flouté, des vignettes DWM en direct, la zone <code>^</code> en grille 4 colonnes et le choix de sortie audio en un clic.</p>
-            </div>
-          </article>
-          <article>
-            <span class="icon-diamond" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1.5"/><path d="M14 8h7M14 12h7M14 16h5"/></svg>
-            </span>
-            <div class="content">
-              <h3>Panneau fluide &amp; bouton flottant</h3>
-              <p>Ouvre le panneau au bord de l'écran, par le bouton flottant déplaçable ou via <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>. Utilise <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> (ou <kbd>Ctrl</kbd>+<kbd>K</kbd>) pour une recherche directe immédiate.</p>
-            </div>
-          </article>
-          <article>
-            <span class="icon-diamond" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            </span>
-            <div class="content">
-              <h3>Recherche universelle, jeux &amp; chemins</h3>
-              <p>Trouve tes fichiers, applications, jeux Steam, Epic et Xbox (pochettes et temps de jeu locaux), fenêtres ouvertes, calculs <code>=</code>, conversions d'unités, commandes <code>&gt;</code>, <code>kill</code>, alias web et dossiers tapés (<code>C:\</code>, <code>~\</code>).</p>
-            </div>
-          </article>
-          <article>
-            <span class="icon-diamond" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
-            </span>
-            <div class="content">
-              <h3>Outils intégrés &amp; manette Xbox</h3>
-              <p>Pipette couleur avec loupe (<code>#hex</code> / <code>rgb</code>), Locksmith (« Qui utilise ce fichier ? »), Modèles « Nouveau », Éveil, Garder au premier plan (<kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd>), presse-papiers intelligent et pilotage complet à la manette Xbox.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Simulateur -->
-      <section id="simulateur">
-        <header class="major">
-          <p class="kicker">Aperçu interactif</p>
-          <h2>Essaie Lustr en direct</h2>
-        </header>
-
-        <div class="demo-toolbar">
-          <div class="demo-modes" role="group" aria-label="Scénarios de démonstration">
-            <button class="mode-pill" type="button" data-mode="macos" aria-pressed="true">Interface macOS</button>
-            <button class="mode-pill" type="button" data-mode="panneau" aria-pressed="false">Panneau &amp; favoris</button>
-            <button class="mode-pill" type="button" data-mode="recherche" aria-pressed="false">Recherche, chemins &amp; jeux</button>
-            <button class="mode-pill" type="button" data-mode="outils" aria-pressed="false">Outils &amp; manette</button>
-          </div>
-          <span class="aide">Simulation locale · Aucune donnée envoyée</span>
-        </div>
-
-        <div class="demo-shot">
-          <div class="demo-desktop">
-            <div class="demo-stage">
-              <div class="demo-stage-top">
-                <span class="demo-badge-live"><span class="demo-dot" aria-hidden="true"></span><span id="demo-live-label">Mode macOS · Barre &amp; Dock centré</span></span>
-                <button class="demo-floating-btn" id="demo-float-btn" type="button">
-                  <img src="icone.svg" alt="" width="16" height="16">
-                  Bouton flottant
-                </button>
-              </div>
-
-              <div class="demo-spotlight" aria-live="polite">
-                <div class="demo-spotlight-k" id="demo-spot-k">Interface façon macOS · Barre &amp; Dock</div>
-                <h3 id="demo-spot-title">Barre en haut ou Dock centré, sans toucher Explorer</h3>
-                <p id="demo-spot-desc">Place la barre Lustr en haut ou en bas, centre tes icônes façon Dock, profite du Menu Démarrer centré, des vignettes DWM en direct et du choix de sortie audio en un clic.</p>
-                <dl class="demo-dl" id="demo-spot-dl"></dl>
-              </div>
-
-              <div class="demo-taskbar" aria-label="Aperçu de la barre des tâches Lustr">
-                <div class="demo-tb-left">
-                  <span class="demo-start-btn">◆ Démarrer</span>
-                  <span class="demo-tb-app actif">Explorateur · Projets</span>
-                  <span class="demo-tb-app">Navigateur</span>
-                </div>
-                <div class="demo-tb-right">
-                  <span class="demo-tb-tray">^ &nbsp;🔊 72 % &nbsp;📶 &nbsp;🔔 &nbsp;21:54</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="demo-panel" aria-label="Panneau Lustr simulé">
-              <div class="demo-panel-head">
-                <span class="demo-panel-title">
-                  <img src="icone.svg" alt="" width="18" height="18">
-                  Lustr
-                </span>
-                <div class="demo-panel-btns">
-                  <button class="demo-mini-btn" id="demo-pin" type="button" aria-pressed="false">Épingler</button>
-                  <button class="demo-mini-btn" id="demo-view" type="button" aria-pressed="false">Liste</button>
-                </div>
-              </div>
-
-              <input class="demo-search" id="demo-search" type="search" maxlength="120" placeholder="Chercher, C:\, =12*7, 5 km en miles, >veille, kill…" autocomplete="off" aria-label="Rechercher dans le simulateur">
-
-              <div class="demo-chips">
-                <button class="demo-chip" type="button" data-q="5 km en miles">5 km en miles</button>
-                <button class="demo-chip" type="button" data-q="= 12*7">= 12*7</button>
-                <button class="demo-chip" type="button" data-q="C:\Users\">C:\Users\</button>
-                <button class="demo-chip" type="button" data-q="kill chrome">kill chrome</button>
-                <button class="demo-chip" type="button" data-q=">">Commandes &gt;</button>
-              </div>
-
-              <div class="demo-list" id="demo-list" role="listbox" aria-label="Résultats simulés"></div>
-
-              <div class="demo-quick" aria-label="Tuiles de paramètres rapides">
-                <button class="demo-qtile" type="button" data-title="Wi-Fi" aria-pressed="true">📶 Wi-Fi</button>
-                <button class="demo-qtile" type="button" data-title="Bluetooth" aria-pressed="false">ᛒ Bluetooth</button>
-                <button class="demo-qtile" type="button" data-title="Sortie audio" aria-pressed="true">🎧 Casque</button>
-                <button class="demo-qtile" type="button" data-title="Éveil" aria-pressed="false">☕ Éveil</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Vitrine / Posts -->
-      <section id="fonctionnalites">
-        <header class="major">
-          <p class="kicker">Tour d'horizon</p>
-          <h2>Tout ce que Lustr apporte au quotidien</h2>
-        </header>
-        <div class="posts">
-          <article>
-            <div class="post-visual" aria-hidden="true">
-              <div class="mini-ui-bar"><span>◆ Lustr · Barre en haut</span><span class="mini-ui-tag">macOS</span></div>
-              <div class="mini-ui-bar"><span>🚀 Dock centré · Verre flouté</span><span class="mini-ui-tag">DWM</span></div>
-              <div class="mini-ui-bar"><span>🎧 Casque · Zone ^ 4 col.</span><span class="mini-ui-tag">1 clic</span></div>
-            </div>
-            <h3>Interface façon macOS &amp; Barre</h3>
-            <p>Barre des tâches réversible sur les 4 bords, icônes centrées façon Dock, Menu Démarrer centré, glissement fluide en masquage auto et sortie audio en un clic.</p>
-            <ul class="actions">
-              <li><a href="guide.html#barre" class="button small">En savoir plus</a></li>
-            </ul>
-          </article>
-
-          <article>
-            <div class="post-visual" aria-hidden="true">
-              <div class="mini-ui-bar"><span>🎮 Steam · Epic · Xbox</span><span class="mini-ui-tag">Local</span></div>
-              <div class="mini-ui-bar"><span>📂 C:\Users\ · Tab / Maj+Tab</span><span class="mini-ui-tag">Chemin</span></div>
-              <div class="mini-ui-bar"><span>⚡ Ctrl+Alt+Espace · Ctrl+K</span><span class="mini-ui-tag">Direct</span></div>
-            </div>
-            <h3>Recherche, jeux &amp; chemins</h3>
-            <p>Tolérance aux fautes et aux titres, lecture locale des jeux installés avec pochettes Steam, navigation dans les dossiers, alias web et <code>kill</code> sécurisé.</p>
-            <ul class="actions">
-              <li><a href="guide.html#recherche" class="button small">Voir les syntaxes</a></li>
-            </ul>
-          </article>
-
-          <article>
-            <div class="post-visual" aria-hidden="true">
-              <div class="mini-ui-bar"><span>🎮 A Ouvrir · B Fermer · Y ★</span><span class="mini-ui-tag">Xbox</span></div>
-              <div class="mini-ui-bar"><span>📊 Ouvert 12 fois · Hier</span><span class="mini-ui-tag">450 ms</span></div>
-              <div class="mini-ui-bar"><span>↕ Tri : Nom · Usage · Récents</span><span class="mini-ui-tag">Favoris</span></div>
-            </div>
-            <h3>Manette Xbox &amp; carte de détails</h3>
-            <p>Navigue depuis ton canapé avec un bandeau d'aide contextuel. La carte de détails suit au survol, au clavier ou à la manette avec le compteur d'ouvertures.</p>
-            <ul class="actions">
-              <li><a href="demo.html" class="button small">Tester à la manette</a></li>
-            </ul>
-          </article>
-
-          <article>
-            <div class="post-visual" aria-hidden="true">
-              <div class="mini-ui-bar"><span>🎨 Pipette · #38BDF8 / rgb()</span><span class="mini-ui-tag">Loupe</span></div>
-              <div class="mini-ui-bar"><span>🔒 Locksmith · Fermer / Arrêter</span><span class="mini-ui-tag">Fichiers</span></div>
-              <div class="mini-ui-bar"><span>📌 Win+Ctrl+T · ☕ Éveil</span><span class="mini-ui-tag">Outils</span></div>
-            </div>
-            <h3>Outils, Tableau de bord &amp; Nettoyage</h3>
-            <p>Pipette couleur, Locksmith, Modèles « Nouveau », Éveil, Premier plan, Tableau de bord (CPU, mémoire, réseau, disques) et nettoyage sûr par Corbeille.</p>
-            <ul class="actions">
-              <li><a href="guide.html#outils" class="button small">Découvrir les outils</a></li>
-            </ul>
-          </article>
-
-          <article>
-            <div class="post-visual" aria-hidden="true">
-              <div class="mini-ui-bar"><span>🧹 Rangement auto · FileId NTFS</span><span class="mini-ui-tag">Sûr</span></div>
-              <div class="mini-ui-bar"><span>🛡 Watchdog · --restore</span><span class="mini-ui-tag">Garanti</span></div>
-              <div class="mini-ui-bar"><span>🔐 SHA-256 + RSA-3072</span><span class="mini-ui-tag">Signé</span></div>
-            </div>
-            <h3>Rangement sûr &amp; mises à jour signées</h3>
-            <p>Archive les fichiers anciens hors fichiers ouverts avec annulation complète, sauvegarde quotidienne et mises à jour vérifiées par signature RSA-3072.</p>
-            <ul class="actions">
-              <li><a href="guide.html#organisation" class="button small">Sécurité &amp; rangement</a></li>
-            </ul>
-          </article>
-
-          <article>
-            <div class="post-visual" aria-hidden="true">
-              <div class="mini-ui-bar"><span>🎨 Thèmes · Teinte · Opacité</span><span class="mini-ui-tag">7:1</span></div>
-              <div class="mini-ui-bar"><span>🖼 Image de fond · 12 icônes</span><span class="mini-ui-tag">Perso</span></div>
-              <div class="mini-ui-bar"><span>🌍 FR · EN · ES · Contraste</span><span class="mini-ui-tag">A11y</span></div>
-            </div>
-            <h3>Personnalisation sans compromis</h3>
-            <p>Coins, opacité, polices, image de fond et 12 icônes personnalisables. Lustr protège automatiquement le contraste (7:1) et prend en charge les lecteurs d'écran.</p>
-            <ul class="actions">
-              <li><a href="guide.html#personnalisation" class="button small">Options d'apparence</a></li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- Démarrer en 3 étapes -->
-      <section id="demarrer">
-        <header class="major">
-          <p class="kicker">Prise en main rapide</p>
-          <h2>Opérationnel en moins d'une minute</h2>
-        </header>
-        <div class="steps-grid">
-          <article class="carte">
-            <span class="step-num">1</span>
-            <h3>Télécharge un seul exécutable</h3>
-            <p class="aide">Récupère la dernière version signée sur GitHub Releases. Aucune dépendance externe, aucun droit administrateur : utilise-le en mode portable ou clique sur <strong>Installer</strong> dans <em>Paramètres → Général</em>.</p>
-          </article>
-          <article class="carte">
-            <span class="step-num">2</span>
-            <h3>Choisis ton interface</h3>
-            <p class="aide">Active l'<strong>interface façon macOS</strong> (barre supérieure ou Dock centré, Menu Démarrer centré, effet verre) ou garde uniquement le panneau latéral discret avec ouverture au bord ou bouton flottant.</p>
-          </article>
-          <article class="carte">
-            <span class="step-num">3</span>
-            <h3>Pilote tout au clavier ou à la manette</h3>
-            <p class="aide">Ouvre avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>, cherche avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd>, parcours <code>C:\</code> ou lance tes jeux Steam, Epic et Xbox — même depuis ton canapé à la manette Xbox.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- FAQ rapide -->
-      <section id="faq-accueil">
-        <header class="major">
-          <p class="kicker">Questions fréquentes</p>
-          <h2>Tout savoir avant d'installer</h2>
-        </header>
-        <div class="faq-list">
-          <details>
-            <summary>Mes icônes du bureau sont-elles supprimées ou déplacées ?</summary>
-            <p>Jamais. Lustr masque simplement l'affichage natif du bureau Windows et affiche tes éléments dans son panneau. Dès que tu quittes Lustr (ou en cas d'arrêt imprévu grâce au processus de surveillance Watchdog), tes icônes réapparaissent instantanément à leur place.</p>
-          </details>
-          <details>
-            <summary>Comment activer l'interface façon macOS (barre en haut ou Dock centré) ?</summary>
-            <p>Dans <em>Paramètres → Général</em>, active la barre Lustr, puis dans <em>Paramètres → Barre des tâches</em> choisis la position <strong>En haut</strong> ou <strong>En bas</strong>, l'alignement <strong>Centrées</strong> et le fond <strong>Verre</strong>. Le Menu Démarrer se centre automatiquement et la barre Windows d'origine est restaurée dès que tu désactives l'option.</p>
-          </details>
-          <details>
-            <summary>Que se passe-t-il si Lustr plante ou si je veux revenir en arrière ?</summary>
-            <p>Un processus de surveillance (<code>--watchdog</code>) surveille Lustr en arrière-plan : s'il se ferme de façon anormale, les icônes et la barre des tâches Windows sont automatiquement restaurées. Tu peux aussi lancer <code>--restore</code> à tout moment.</p>
-          </details>
-          <details>
-            <summary>Comment Lustr détecte-t-il mes jeux Steam, Epic et Xbox sans compte ?</summary>
-            <p>Lustr lit uniquement les fichiers de manifestes locaux déjà présents sur ton PC (<code>appmanifest_*.acf</code>, <code>.item</code>, <code>MicrosoftGame.config</code>) ainsi que le cache local des pochettes Steam. Aucun identifiant n'est demandé et aucune donnée n'est envoyée sur Internet.</p>
-          </details>
-          <details>
-            <summary>Le rangement automatique risque-t-il de déplacer un fichier important ?</summary>
-            <p>Non : le rangement automatique est désactivé par défaut, ignore tes favoris, les fichiers ouverts dans un programme et les fichiers ouverts récemment. Chaque déplacement conserve son identité NTFS (<code>FileId</code>) pour permettre une annulation exacte en un clic.</p>
-          </details>
-          <details>
-            <summary>Lustr collecte-t-il des données personnelles ou de la télémétrie ?</summary>
-            <p>Aucune télémétrie. Les seules requêtes réseau possibles sont la vérification quotidienne des mises à jour sur <code>api.github.com</code> (désactivable dans <em>Avancé</em>) et la météo Open-Meteo uniquement si tu actives la tuile météo.</p>
-          </details>
-        </div>
-      </section>
-
-      <!-- Retours & Transparence -->
-      <section id="retours">
-        <header class="major">
-          <p class="kicker">Transparence &amp; qualité</p>
-          <h2>Problèmes connus, idées &amp; suivi</h2>
-        </header>
-
-        <div class="compteurs">
-          <div class="compteur"><span class="n" id="n-ouverts">–</span><span class="l">Problèmes connus ouverts</span></div>
-          <div class="compteur"><span class="n" id="n-corriges">–</span><span class="l">Problèmes corrigés</span></div>
-          <div class="compteur"><span class="n" id="n-attente">–</span><span class="l">Signalements à trier (GitHub)</span></div>
-        </div>
-
-        <p class="aide" id="maj-liste"></p>
-        <p class="etat" id="etat" role="status">Chargement du suivi…</p>
-
-        <div class="grille-2">
-          <div class="carte">
-            <h3>En cours et connus</h3>
-            <ul class="liste" id="ouverts"></ul>
-            <p class="mt-1 mb-0"><a href="problemes.html" class="button small">Tout voir et filtrer</a></p>
-          </div>
-          <div class="carte">
-            <h3>Idées retenues</h3>
-            <ul class="liste" id="idees"></ul>
-            <ul class="actions mt-1">
-              <li><a href="roadmap.html" class="button small">Voir la Roadmap (89 %)</a></li>
-              <li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml" class="button small primary">Signaler un bug</a></li>
-              <li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml" class="button small">Proposer une idée</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <footer class="site-footer">
-        <div class="site-footer-links">
-          <a href="index.html">Accueil</a>
-          <a href="telecharger.html">Télécharger</a>
-          <a href="guide.html">Guide</a>
-          <a href="roadmap.html">Roadmap</a>
-          <a href="demo.html">Démo</a>
-          <a href="problemes.html">Problèmes</a>
-          <a href="compte.html">Mon compte</a>
-          <a href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
-        </div>
-        <p class="discret mb-0">Lustr (projet Kuroi1998 / BureauCache) · Licence MIT · Aucun cookie, aucun traceur.</p>
-      </footer>
-
-    </div>
-  </div>
-
-  <!-- Sidebar -->
-  <div id="sidebar">
-    <button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <div class="inner">
-
-      <section id="search" class="alt">
-        <form id="sidebar-search-form">
-          <input type="search" id="sidebar-query" maxlength="100" placeholder="Aller dans le guide (ex. raccourcis, dock)…" autocomplete="off" aria-label="Rechercher dans le site">
-        </form>
-      </section>
-
-      <nav id="menu" aria-label="Menu principal">
-        <header class="major">
-          <h2>Menu</h2>
-        </header>
-        <ul>
-          <li><a href="index.html" aria-current="page">Accueil</a></li>
-          <li><a href="telecharger.html">Télécharger</a></li>
-          <li><a href="#macos">Interface macOS</a></li>
-          <li><a href="#simulateur">Simulateur en direct</a></li>
-          <li><a href="#demarrer">Démarrer en 3 étapes</a></li>
-          <li><a href="#faq-accueil">Questions fréquentes</a></li>
-          <li><a href="roadmap.html">Roadmap</a></li>
-          <li>
-            <button type="button" class="opener" aria-expanded="false">Fonctionnalités</button>
-            <ul>
-              <li><a href="#fonctionnalites">Tour d'horizon</a></li>
-              <li><a href="guide.html#barre">Barre &amp; Dock macOS</a></li>
-              <li><a href="guide.html#recherche">Recherche, jeux &amp; chemins</a></li>
-              <li><a href="guide.html#outils">Outils &amp; manette Xbox</a></li>
-            </ul>
-          </li>
-          <li><a href="demo.html">Démo interactive</a></li>
-          <li>
-            <button type="button" class="opener" aria-expanded="false">Documentation</button>
-            <ul>
-              <li><a href="guide.html">Guide complet</a></li>
-              <li><a href="guide.html#raccourcis">Raccourcis clavier</a></li>
-              <li><a href="guide.html#faq">FAQ &amp; dépannage</a></li>
-            </ul>
-          </li>
-          <li><a href="problemes.html">Problèmes connus</a></li>
-          <li><a href="compte.html">Mon compte</a></li>
-        </ul>
-      </nav>
-
-      <section>
-        <header class="major">
-          <h2>Nouveautés Lustr</h2>
-        </header>
-        <div class="mini-posts">
-          <article>
-            <h4>Interface façon macOS</h4>
-            <p>Barre supérieure, Dock centré, Menu Démarrer centré, sortie audio en 1 clic et zone ^ en grille 4 colonnes.</p>
-          </article>
-          <article>
-            <h4>Jeux, chemins &amp; Recherche directe</h4>
-            <p>Steam, Epic et Xbox lus localement, navigation <code>C:\</code> / <code>~\</code>, <code>Ctrl+Alt+Espace</code> et <code>Ctrl+K</code>.</p>
-          </article>
-          <article>
-            <h4>Manette Xbox &amp; carte 450 ms</h4>
-            <p>Pilotage complet à la manette avec bandeau d'aide et suivi d'ouverture des éléments.</p>
-          </article>
-        </div>
-        <ul class="actions mt-1">
-          <li><a href="guide.html" class="button small">Lire le guide</a></li>
-        </ul>
-      </section>
-
-      <section>
-        <header class="major">
-          <h2>Liens utiles</h2>
-        </header>
-        <ul class="contact">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <a href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger sur GitHub</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <a href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions Q&amp;A</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            <a href="https://github.com/sponsors/Kuroi1998">Soutenir (GitHub Sponsors)</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Signaler une faille (privé)</a>
-          </li>
-        </ul>
-      </section>
-
-      <footer id="footer">
-        <p class="copyright">
-          &copy; Lustr (projet Kuroi1998 / BureauCache) · Licence MIT.<br>
-          Interface inspirée d'Editorial (HTML5 UP). Aucun traceur, aucun cookie.
-        </p>
-      </footer>
-
-    </div>
-  </div>
-
+<div id="main">
+<div class="inner">
+<header id="header">
+<a href="index.html" class="logo">
+<img src="icone.svg" alt="" width="28" height="28">
+<span><strong>Lustr</strong> · 4.2</span>
+</a>
+<nav class="header-nav" aria-label="Navigation principale">
+<a href="telecharger.html">Télécharger</a>
+<a href="guide.html">Guide</a>
+<a href="demo.html">Démo</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="problemes.html">Problèmes</a>
+</nav>
+<div class="header-actions">
+<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Verre clair</button>
+<a class="account-pill" id="header-account" href="compte.html">Mon compte</a>
 </div>
-
-<script src="theme.js?v=20261221h"></script>
-<script src="site.js?v=20261221h"></script>
-<script src="bridge.js?v=20261221h"></script>
+</header>
+<section id="banner" itemscope itemtype="https://schema.org/SoftwareApplication">
+<div class="content">
+<meta itemprop="name" content="Lustr">
+<meta itemprop="alternateName" content="BureauCache">
+<meta itemprop="applicationCategory" content="UtilitiesApplication">
+<meta itemprop="operatingSystem" content="Windows 10, Windows 11">
+<meta itemprop="softwareVersion" content="4.2">
+<meta itemprop="license" content="https://opensource.org/licenses/MIT">
+<span itemprop="offers" itemscope itemtype="https://schema.org/Offer" hidden>
+<meta itemprop="price" content="0">
+<meta itemprop="priceCurrency" content="EUR">
+</span>
+<header>
+<p class="kicker">Windows 10 / 11 · Gratuit · Open Source</p>
+<h1>Voici <span class="sky">Lustr</span>.<br>Ton bureau Windows, pur et fluide.</h1>
+</header>
+<p class="lead">
+<strong>Lustr</strong> range tes icônes dans un panneau en verre dépoli, avec une interface inspirée de macOS (barre supérieure, Dock centré) et un lanceur instantané — sans toucher à Explorer.
+</p>
+<ul class="actions">
+<li><a href="telecharger.html" class="button primary big">Télécharger Lustr</a></li>
+<li><a href="demo.html" class="button big">Essayer la démo</a></li>
+</ul>
+</div>
+<div class="macos-preview" aria-label="Aperçu de l'interface façon macOS et du panneau Lustr">
+<div class="mac-menubar">
+<div class="mac-menubar-left">
+<span>◆ Lustr</span>
+<span>Fichier</span>
+<span>Édition</span>
+<span>Outils</span>
+</div>
+<div class="mac-menubar-right">
+<span>Wi-Fi</span>
+<span>🔊 72 %</span>
+<span>21:54</span>
+</div>
+</div>
+<div class="mac-desktop-area">
+<div class="mac-window-hint">
+<div class="mac-window-card" aria-live="polite">
+<div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+<h4 id="mac-win-title">Bureau propre, zéro icône</h4>
+<p id="mac-win-desc">Clique sur le Dock ou le panneau : barre supérieure, Dock centré, verre flouté et vignettes DWM en direct — sans modifier Explorer.</p>
+<div class="mac-win-lines" aria-hidden="true">
+<div class="mac-win-stat"><span>Raccourci panneau</span><code>Ctrl+Alt+B</code></div>
+<div class="mac-win-stat"><span>Effet verre &amp; Dock</span><span>Actif</span></div>
+</div>
+</div>
+</div>
+<div class="mac-sidepanel">
+<div class="mac-sidepanel-head">
+<span>Lustr</span>
+<span>14 élém.</span>
+</div>
+<div class="mac-tiles-mini" aria-hidden="true">
+<div class="mac-tile-mini"><strong>21:54</strong><span>Lun 21 déc.</span></div>
+<div class="mac-tile-mini"><strong>14 °C</strong><span>Éclaircies</span></div>
+</div>
+<div class="mac-sidepanel-search">Ctrl+K · C:\ · = · ?</div>
+<button type="button" class="mac-sidepanel-row active" aria-pressed="true" data-mac-title="Favoris & dossiers (Ctrl+1)" data-mac-desc="Tes dossiers favoris sont protégés du rangement automatique. Flèche droite parcourt le contenu sans ouvrir l'Explorateur."><span>Projets</span><span>★</span></button>
+<button type="button" class="mac-sidepanel-row" aria-pressed="false" data-mac-title="Jeux Steam, Epic & Xbox" data-mac-desc="Lus localement dans leurs manifestes, sans compte ni réseau. Pochettes Steam en cache et jeux récents classés en tête."><span>Steam / Xbox</span><span>Jeux</span></button>
+<button type="button" class="mac-sidepanel-row" aria-pressed="false" data-mac-title="Pipette couleur & loupe" data-mac-desc="Un clic copie #RRGGBB, un clic droit copie rgb(r, g, b) sur un écran figé avec loupe autour du pointeur."><span>Pipette</span><span>#hex</span></button>
+<button type="button" class="mac-sidepanel-row" aria-pressed="false" data-mac-title="Locksmith · Qui utilise ce fichier ?" data-mac-desc="Liste les programmes qui bloquent un fichier ou un dossier et permet de les fermer proprement sans droits administrateur."><span>Locksmith</span><span>Outil</span></button>
+</div>
+</div>
+<div class="mac-dock-wrap">
+<div class="mac-dock" role="toolbar" aria-label="Dock interactif de démonstration">
+<button type="button" class="dock-icon open" aria-pressed="false" title="Démarrer centré" aria-label="Démarrer centré" data-mac-title="Menu Démarrer centré" data-mac-desc="Un menu Démarrer réagencé façon macOS / Windows 11 avec tuiles alignées, recherche instantanée et actions de session.">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+</button>
+<button type="button" class="dock-icon open" aria-pressed="false" title="Explorateur" aria-label="Explorateur" data-mac-title="Icônes de dossiers dynamiques" data-mac-desc="Chaque fenêtre de l'Explorateur affiche l'icône du dossier ouvert (Documents, Téléchargements, Ce PC) et suit tes onglets.">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/></svg>
+</button>
+<button type="button" class="dock-icon" aria-pressed="false" title="Tableau de bord" aria-label="Tableau de bord" data-mac-title="Tableau de bord en direct" data-mac-desc="Surveille processeur, mémoire, réseau, disques et espace récupérable en temps réel, en pause dès que la fenêtre est réduite.">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+</button>
+<button type="button" class="dock-icon open" aria-pressed="false" title="Jeux" aria-label="Jeux" data-mac-title="Pilotage à la manette Xbox" data-mac-desc="Navigue depuis le canapé (A Ouvre, B Fermer, X Menu, Y Favori, LB/RB Groupe) avec bandeau d'aide contextuel.">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+</button>
+<span class="dock-sep" aria-hidden="true"></span>
+<button type="button" class="dock-icon" aria-pressed="false" title="Paramètres rapides" aria-label="Paramètres rapides" data-mac-title="Paramètres rapides & sortie audio" data-mac-desc="Wi-Fi, Bluetooth, mode avion, luminosité, volume à la molette et changement de sortie audio en un clic (casque, enceintes).">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+</button>
+<button type="button" class="dock-icon" aria-pressed="false" title="Nettoyage" aria-label="Nettoyage" data-mac-title="Nettoyage sûr (Corbeille & Exclusions)" data-mac-desc="Analyse et nettoie les caches temporaires en passant par la Corbeille par défaut, avec délai de 24 h et exclusions réglables.">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section id="macos">
+<header class="major">
+<p class="kicker">Points forts</p>
+<h2>Pensé pour la fluidité sur Windows</h2>
+</header>
+<div class="features">
+<article>
+<span class="icon-diamond" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 21h10"/><path d="M8 15h8"/></svg>
+</span>
+<div class="content">
+<h3>Barre supérieure &amp; Dock centré</h3>
+<p>Barre réversible sur les 4 bords avec icônes et Menu Démarrer centrés, effet verre, vignettes DWM et sortie audio en un clic.</p>
+</div>
+</article>
+<article>
+<span class="icon-diamond" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1.5"/><path d="M14 8h7M14 12h7M14 16h5"/></svg>
+</span>
+<div class="content">
+<h3>Panneau fluide &amp; bouton flottant</h3>
+<p>Ouverture au bord de l'écran, par bouton flottant ou via <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>, avec recherche directe <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+</div>
+</article>
+<article>
+<span class="icon-diamond" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+</span>
+<div class="content">
+<h3>Recherche universelle, jeux &amp; chemins</h3>
+<p>Applis, jeux Steam, Epic et Xbox locaux, chemins <code>C:\</code> / <code>~\</code>, calculatrice <code>=</code>, conversions et <code>kill</code>.</p>
+</div>
+</article>
+<article>
+<span class="icon-diamond" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+</span>
+<div class="content">
+<h3>Outils intégrés &amp; manette Xbox</h3>
+<p>Pipette couleur, Locksmith, Modèles, Éveil, <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd>, presse-papiers et pilotage complet à la manette.</p>
+</div>
+</article>
+</div>
+</section>
+<section id="simulateur">
+<header class="major">
+<p class="kicker">Aperçu interactif</p>
+<h2>Essaie Lustr en direct</h2>
+</header>
+<div class="demo-toolbar">
+<div class="demo-modes" role="group" aria-label="Scénarios de démonstration">
+<button class="mode-pill" type="button" data-mode="macos" aria-pressed="true">Interface macOS</button>
+<button class="mode-pill" type="button" data-mode="panneau" aria-pressed="false">Panneau &amp; favoris</button>
+<button class="mode-pill" type="button" data-mode="recherche" aria-pressed="false">Recherche, chemins &amp; jeux</button>
+<button class="mode-pill" type="button" data-mode="outils" aria-pressed="false">Outils &amp; manette</button>
+</div>
+<span class="aide">Simulation locale · Aucune donnée envoyée</span>
+</div>
+<div class="demo-shot">
+<div class="demo-desktop">
+<div class="demo-stage">
+<div class="demo-stage-top">
+<span class="demo-badge-live"><span class="demo-dot" aria-hidden="true"></span><span id="demo-live-label">Mode macOS · Barre &amp; Dock centré</span></span>
+<button class="demo-floating-btn" id="demo-float-btn" type="button">
+<img src="icone.svg" alt="" width="16" height="16">
+Bouton flottant
+</button>
+</div>
+<div class="demo-spotlight" aria-live="polite">
+<div class="demo-spotlight-k" id="demo-spot-k">Interface façon macOS · Barre &amp; Dock</div>
+<h3 id="demo-spot-title">Barre en haut ou Dock centré, sans toucher Explorer</h3>
+<p id="demo-spot-desc">Place la barre Lustr en haut ou en bas, centre tes icônes façon Dock, profite du Menu Démarrer centré, des vignettes DWM en direct et du choix de sortie audio en un clic.</p>
+<dl class="demo-dl" id="demo-spot-dl"></dl>
+</div>
+<div class="demo-taskbar" aria-label="Aperçu de la barre des tâches Lustr">
+<div class="demo-tb-left">
+<span class="demo-start-btn">◆ Démarrer</span>
+<span class="demo-tb-app actif">Explorateur · Projets</span>
+<span class="demo-tb-app">Navigateur</span>
+</div>
+<div class="demo-tb-right">
+<span class="demo-tb-tray">^ &nbsp;🔊 72 % &nbsp;📶 &nbsp;🔔 &nbsp;21:54</span>
+</div>
+</div>
+</div>
+<div class="demo-panel" aria-label="Panneau Lustr simulé">
+<div class="demo-panel-head">
+<span class="demo-panel-title">
+<img src="icone.svg" alt="" width="18" height="18">
+Lustr
+</span>
+<div class="demo-panel-btns">
+<button class="demo-mini-btn" id="demo-pin" type="button" aria-pressed="false">Épingler</button>
+<button class="demo-mini-btn" id="demo-view" type="button" aria-pressed="false">Liste</button>
+</div>
+</div>
+<input class="demo-search" id="demo-search" type="search" maxlength="120" placeholder="Chercher, C:\, =12*7, 5 km en miles, >veille, kill…" autocomplete="off" aria-label="Rechercher dans le simulateur">
+<div class="demo-chips">
+<button class="demo-chip" type="button" data-q="5 km en miles">5 km en miles</button>
+<button class="demo-chip" type="button" data-q="= 12*7">= 12*7</button>
+<button class="demo-chip" type="button" data-q="C:\Users\">C:\Users\</button>
+<button class="demo-chip" type="button" data-q="kill chrome">kill chrome</button>
+<button class="demo-chip" type="button" data-q=">">Commandes &gt;</button>
+</div>
+<div class="demo-list" id="demo-list" role="listbox" aria-label="Résultats simulés"></div>
+<div class="demo-quick" aria-label="Tuiles de paramètres rapides">
+<button class="demo-qtile" type="button" data-title="Wi-Fi" aria-pressed="true">📶 Wi-Fi</button>
+<button class="demo-qtile" type="button" data-title="Bluetooth" aria-pressed="false">ᛒ Bluetooth</button>
+<button class="demo-qtile" type="button" data-title="Sortie audio" aria-pressed="true">🎧 Casque</button>
+<button class="demo-qtile" type="button" data-title="Éveil" aria-pressed="false">☕ Éveil</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="fonctionnalites">
+<header class="major">
+<p class="kicker">Tour d'horizon</p>
+<h2>Tout ce que Lustr apporte au quotidien</h2>
+</header>
+<div class="posts">
+<article>
+<div class="post-visual" aria-hidden="true">
+<div class="mini-ui-bar"><span>◆ Lustr · Barre en haut</span><span class="mini-ui-tag">macOS</span></div>
+<div class="mini-ui-bar"><span>🚀 Dock centré · Verre flouté</span><span class="mini-ui-tag">DWM</span></div>
+<div class="mini-ui-bar"><span>🎧 Casque · Zone ^ 4 col.</span><span class="mini-ui-tag">1 clic</span></div>
+</div>
+<h3>Barre supérieure &amp; Dock</h3>
+<p>Barre réversible sur 4 bords, icônes centrées, Menu Démarrer centré et sortie audio en 1 clic.</p>
+<ul class="actions">
+<li><a href="guide.html#barre" class="button small">En savoir plus</a></li>
+</ul>
+</article>
+<article>
+<div class="post-visual" aria-hidden="true">
+<div class="mini-ui-bar"><span>🎮 Steam · Epic · Xbox</span><span class="mini-ui-tag">Local</span></div>
+<div class="mini-ui-bar"><span>📂 C:\Users\ · Tab / Maj+Tab</span><span class="mini-ui-tag">Chemin</span></div>
+<div class="mini-ui-bar"><span>⚡ Ctrl+Alt+Espace · Ctrl+K</span><span class="mini-ui-tag">Direct</span></div>
+</div>
+<h3>Recherche, jeux &amp; chemins</h3>
+<p>Tolérance aux fautes et aux titres, lecture locale des jeux installés avec pochettes Steam, navigation dans les dossiers, alias web et <code>kill</code> sécurisé.</p>
+<ul class="actions">
+<li><a href="guide.html#recherche" class="button small">Voir les syntaxes</a></li>
+</ul>
+</article>
+<article>
+<div class="post-visual" aria-hidden="true">
+<div class="mini-ui-bar"><span>🎮 A Ouvrir · B Fermer · Y ★</span><span class="mini-ui-tag">Xbox</span></div>
+<div class="mini-ui-bar"><span>📊 Ouvert 12 fois · Hier</span><span class="mini-ui-tag">450 ms</span></div>
+<div class="mini-ui-bar"><span>↕ Tri : Nom · Usage · Récents</span><span class="mini-ui-tag">Favoris</span></div>
+</div>
+<h3>Manette Xbox &amp; carte de détails</h3>
+<p>Navigue depuis ton canapé avec un bandeau d'aide contextuel. La carte de détails suit au survol, au clavier ou à la manette avec le compteur d'ouvertures.</p>
+<ul class="actions">
+<li><a href="demo.html" class="button small">Tester à la manette</a></li>
+</ul>
+</article>
+<article>
+<div class="post-visual" aria-hidden="true">
+<div class="mini-ui-bar"><span>🎨 Pipette · #38BDF8 / rgb()</span><span class="mini-ui-tag">Loupe</span></div>
+<div class="mini-ui-bar"><span>🔒 Locksmith · Fermer / Arrêter</span><span class="mini-ui-tag">Fichiers</span></div>
+<div class="mini-ui-bar"><span>📌 Win+Ctrl+T · ☕ Éveil</span><span class="mini-ui-tag">Outils</span></div>
+</div>
+<h3>Outils, Tableau de bord &amp; Nettoyage</h3>
+<p>Pipette couleur, Locksmith, Modèles « Nouveau », Éveil, Premier plan, Tableau de bord (CPU, mémoire, réseau, disques) et nettoyage sûr par Corbeille.</p>
+<ul class="actions">
+<li><a href="guide.html#outils" class="button small">Découvrir les outils</a></li>
+</ul>
+</article>
+<article>
+<div class="post-visual" aria-hidden="true">
+<div class="mini-ui-bar"><span>🧹 Rangement auto · FileId NTFS</span><span class="mini-ui-tag">Sûr</span></div>
+<div class="mini-ui-bar"><span>🛡 Watchdog · --restore</span><span class="mini-ui-tag">Garanti</span></div>
+<div class="mini-ui-bar"><span>🔐 SHA-256 + RSA-3072</span><span class="mini-ui-tag">Signé</span></div>
+</div>
+<h3>Rangement sûr &amp; mises à jour signées</h3>
+<p>Archive les fichiers anciens hors fichiers ouverts avec annulation complète, sauvegarde quotidienne et mises à jour vérifiées par signature RSA-3072.</p>
+<ul class="actions">
+<li><a href="guide.html#organisation" class="button small">Sécurité &amp; rangement</a></li>
+</ul>
+</article>
+<article>
+<div class="post-visual" aria-hidden="true">
+<div class="mini-ui-bar"><span>🎨 Thèmes · Teinte · Opacité</span><span class="mini-ui-tag">7:1</span></div>
+<div class="mini-ui-bar"><span>🖼 Image de fond · 12 icônes</span><span class="mini-ui-tag">Perso</span></div>
+<div class="mini-ui-bar"><span>🌍 FR · EN · ES · Contraste</span><span class="mini-ui-tag">A11y</span></div>
+</div>
+<h3>Personnalisation sans compromis</h3>
+<p>Coins, opacité, polices, image de fond et 12 icônes personnalisables. Lustr protège automatiquement le contraste (7:1) et prend en charge les lecteurs d'écran.</p>
+<ul class="actions">
+<li><a href="guide.html#personnalisation" class="button small">Options d'apparence</a></li>
+</ul>
+</article>
+</div>
+</section>
+<section id="demarrer">
+<header class="major">
+<p class="kicker">Prise en main rapide</p>
+<h2>Opérationnel en moins d'une minute</h2>
+</header>
+<div class="steps-grid">
+<article class="carte">
+<span class="step-num">1</span>
+<h3>Télécharge un seul exécutable</h3>
+<p class="aide">Récupère la dernière version signée sur GitHub Releases. Aucune dépendance externe, aucun droit administrateur : utilise-le en mode portable ou clique sur <strong>Installer</strong> dans <em>Paramètres → Général</em>.</p>
+</article>
+<article class="carte">
+<span class="step-num">2</span>
+<h3>Choisis ton interface</h3>
+<p class="aide">Active l'<strong>interface façon macOS</strong> (barre supérieure ou Dock centré, Menu Démarrer centré, effet verre) ou garde uniquement le panneau latéral discret avec ouverture au bord ou bouton flottant.</p>
+</article>
+<article class="carte">
+<span class="step-num">3</span>
+<h3>Pilote tout au clavier ou à la manette</h3>
+<p class="aide">Ouvre avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>, cherche avec <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd>, parcours <code>C:\</code> ou lance tes jeux Steam, Epic et Xbox — même depuis ton canapé à la manette Xbox.</p>
+</article>
+</div>
+</section>
+<section id="faq-accueil">
+<header class="major">
+<p class="kicker">Questions fréquentes</p>
+<h2>Tout savoir avant d'installer</h2>
+</header>
+<div class="faq-list">
+<details>
+<summary>Mes icônes du bureau sont-elles supprimées ou déplacées ?</summary>
+<p>Jamais. Lustr masque simplement l'affichage natif du bureau Windows et affiche tes éléments dans son panneau. Dès que tu quittes Lustr (ou en cas d'arrêt imprévu grâce au processus de surveillance Watchdog), tes icônes réapparaissent instantanément à leur place.</p>
+</details>
+<details>
+<summary>Comment activer l'interface façon macOS (barre en haut ou Dock centré) ?</summary>
+<p>Dans <em>Paramètres → Général</em>, active la barre Lustr, puis dans <em>Paramètres → Barre des tâches</em> choisis la position <strong>En haut</strong> ou <strong>En bas</strong>, l'alignement <strong>Centrées</strong> et le fond <strong>Verre</strong>. Le Menu Démarrer se centre automatiquement et la barre Windows d'origine est restaurée dès que tu désactives l'option.</p>
+</details>
+<details>
+<summary>Que se passe-t-il si Lustr plante ou si je veux revenir en arrière ?</summary>
+<p>Un processus de surveillance (<code>--watchdog</code>) surveille Lustr en arrière-plan : s'il se ferme de façon anormale, les icônes et la barre des tâches Windows sont automatiquement restaurées. Tu peux aussi lancer <code>--restore</code> à tout moment.</p>
+</details>
+<details>
+<summary>Comment Lustr détecte-t-il mes jeux Steam, Epic et Xbox sans compte ?</summary>
+<p>Lustr lit uniquement les fichiers de manifestes locaux déjà présents sur ton PC (<code>appmanifest_*.acf</code>, <code>.item</code>, <code>MicrosoftGame.config</code>) ainsi que le cache local des pochettes Steam. Aucun identifiant n'est demandé et aucune donnée n'est envoyée sur Internet.</p>
+</details>
+<details>
+<summary>Le rangement automatique risque-t-il de déplacer un fichier important ?</summary>
+<p>Non : le rangement automatique est désactivé par défaut, ignore tes favoris, les fichiers ouverts dans un programme et les fichiers ouverts récemment. Chaque déplacement conserve son identité NTFS (<code>FileId</code>) pour permettre une annulation exacte en un clic.</p>
+</details>
+<details>
+<summary>Lustr collecte-t-il des données personnelles ou de la télémétrie ?</summary>
+<p>Aucune télémétrie. Les seules requêtes réseau possibles sont la vérification quotidienne des mises à jour sur <code>api.github.com</code> (désactivable dans <em>Avancé</em>) et la météo Open-Meteo uniquement si tu actives la tuile météo.</p>
+</details>
+</div>
+</section>
+<section id="retours">
+<header class="major">
+<p class="kicker">Transparence &amp; qualité</p>
+<h2>Problèmes connus, idées &amp; suivi</h2>
+</header>
+<div class="compteurs">
+<div class="compteur"><span class="n" id="n-ouverts">–</span><span class="l">Problèmes connus ouverts</span></div>
+<div class="compteur"><span class="n" id="n-corriges">–</span><span class="l">Problèmes corrigés</span></div>
+<div class="compteur"><span class="n" id="n-attente">–</span><span class="l">Signalements à trier (GitHub)</span></div>
+</div>
+<p class="aide" id="maj-liste"></p>
+<p class="etat" id="etat" role="status">Chargement du suivi…</p>
+<div class="grille-2">
+<div class="carte">
+<h3>En cours et connus</h3>
+<ul class="liste" id="ouverts"></ul>
+<p class="mt-1 mb-0"><a href="problemes.html" class="button small">Tout voir et filtrer</a></p>
+</div>
+<div class="carte">
+<h3>Idées retenues</h3>
+<ul class="liste" id="idees"></ul>
+<ul class="actions mt-1">
+<li><a href="roadmap.html" class="button small">Voir la Roadmap (89 %)</a></li>
+<li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=bug.yml" class="button small primary">Signaler un bug</a></li>
+<li><a href="https://github.com/Kuroi1998/BureauCache/issues/new?template=idee.yml" class="button small">Proposer une idée</a></li>
+</ul>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+<div class="site-footer-links">
+<a href="index.html">Accueil</a>
+<a href="telecharger.html">Télécharger</a>
+<a href="guide.html">Guide</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="demo.html">Démo</a>
+<a href="problemes.html">Problèmes</a>
+<a href="compte.html">Mon compte</a>
+<a href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
+</div>
+<p class="discret mb-0">Lustr (projet Kuroi1998 / BureauCache) · Licence MIT · Aucun cookie, aucun traceur.</p>
+</footer>
+</div>
+</div>
+<div id="sidebar">
+<button class="toggle" id="sidebar-toggle" type="button" aria-label="Afficher ou masquer le menu" aria-expanded="true">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="inner">
+<section id="search" class="alt">
+<form id="sidebar-search-form">
+<input type="search" id="sidebar-query" maxlength="100" placeholder="Aller dans le guide (ex. raccourcis, dock)…" autocomplete="off" aria-label="Rechercher dans le site">
+</form>
+</section>
+<nav id="menu" aria-label="Menu principal">
+<header class="major">
+<h2>Menu</h2>
+</header>
+<ul>
+<li><a href="index.html" aria-current="page">Accueil</a></li>
+<li><a href="telecharger.html">Télécharger</a></li>
+<li><a href="#macos">Interface macOS</a></li>
+<li><a href="#simulateur">Simulateur en direct</a></li>
+<li><a href="#demarrer">Démarrer en 3 étapes</a></li>
+<li><a href="#faq-accueil">Questions fréquentes</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li>
+<button type="button" class="opener" aria-expanded="false">Fonctionnalités</button>
+<ul>
+<li><a href="#fonctionnalites">Tour d'horizon</a></li>
+<li><a href="guide.html#barre">Barre &amp; Dock macOS</a></li>
+<li><a href="guide.html#recherche">Recherche, jeux &amp; chemins</a></li>
+<li><a href="guide.html#outils">Outils &amp; manette Xbox</a></li>
+</ul>
+</li>
+<li><a href="demo.html">Démo interactive</a></li>
+<li>
+<button type="button" class="opener" aria-expanded="false">Documentation</button>
+<ul>
+<li><a href="guide.html">Guide complet</a></li>
+<li><a href="guide.html#raccourcis">Raccourcis clavier</a></li>
+<li><a href="guide.html#faq">FAQ &amp; dépannage</a></li>
+</ul>
+</li>
+<li><a href="problemes.html">Problèmes connus</a></li>
+<li><a href="compte.html">Mon compte</a></li>
+</ul>
+</nav>
+<section>
+<header class="major">
+<h2>Nouveautés Lustr</h2>
+</header>
+<div class="mini-posts">
+<article>
+<h4>Interface façon macOS</h4>
+<p>Barre supérieure, Dock centré, Menu Démarrer centré, sortie audio en 1 clic et zone ^ en grille 4 colonnes.</p>
+</article>
+<article>
+<h4>Jeux, chemins &amp; Recherche directe</h4>
+<p>Steam, Epic et Xbox lus localement, navigation <code>C:\</code> / <code>~\</code>, <code>Ctrl+Alt+Espace</code> et <code>Ctrl+K</code>.</p>
+</article>
+<article>
+<h4>Manette Xbox &amp; carte 450 ms</h4>
+<p>Pilotage complet à la manette avec bandeau d'aide et suivi d'ouverture des éléments.</p>
+</article>
+</div>
+<ul class="actions mt-1">
+<li><a href="guide.html" class="button small">Lire le guide</a></li>
+</ul>
+</section>
+<section>
+<header class="major">
+<h2>Liens utiles</h2>
+</header>
+<ul class="contact">
+<li>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+<a href="https://github.com/Kuroi1998/BureauCache/releases/latest">Télécharger sur GitHub</a>
+</li>
+<li>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+<a href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions Q&amp;A</a>
+</li>
+<li>
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+<a href="https://github.com/sponsors/Kuroi1998">Soutenir (GitHub Sponsors)</a>
+</li>
+<li>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+<a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Signaler une faille (privé)</a>
+</li>
+</ul>
+</section>
+<footer id="footer">
+<p class="copyright">
+&copy; Lustr (projet Kuroi1998 / BureauCache) · Licence MIT.<br>
+Interface inspirée d'Editorial (HTML5 UP). Aucun traceur, aucun cookie.
+</p>
+</footer>
+</div>
+</div>
+</div>
+<script defer src="theme.js?v=20261221m"></script>
+<script defer src="site.js?v=20261221m"></script>
+<script defer src="bridge.js?v=20261221m"></script>
 </body>
 </html>

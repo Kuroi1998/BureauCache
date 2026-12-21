@@ -1,10 +1,9 @@
-// Démo de BureauCache : tout est local (aucune requête, aucun stockage). Les noms sont fictifs.
 (function () {
   'use strict';
 
   var COLORS = { app: '#3a7bd5', file: '#7a5ac8', game: '#d2691e', folder: '#2e9e6b' };
   var CATS = [['app', 'Applications'], ['file', 'Fichiers'], ['folder', 'Dossiers'], ['game', 'Jeux']];
-  // uses : nombre d'ouvertures ; ago : il y a combien de jours la dernière (null = jamais) ; fav : en favori
+
   var items = [
     { id: 1, name: 'Navigateur Web', cat: 'app', uses: 48, ago: 0, fav: true, where: 'C:\\Programmes\\Navigateur' },
     { id: 2, name: 'Éditeur de texte', cat: 'app', uses: 31, ago: 1, fav: true, where: 'C:\\Programmes\\Editeur' },
@@ -21,7 +20,7 @@
     { id: 13, name: 'Aventure étoilée', cat: 'game', uses: 14, ago: 4, fav: false, where: 'C:\\Jeux\\Aventure' },
     { id: 14, name: 'Course de nuit', cat: 'game', uses: 0, ago: null, fav: false, where: 'C:\\Jeux\\Course' }
   ];
-  var favOrder = [1, 2, 6];            // ordre manuel des favoris
+  var favOrder = [1, 2, 6];
 
   var $ = function (id) { return document.getElementById(id); };
   var listEl = $('list'), searchEl = $('search'), cardEl = $('card'), toastEl = $('toast'), padEl = $('padhints');
@@ -29,7 +28,6 @@
 
   function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
 
-  // Mêmes règles que le vrai programme (ItemOrder) : jamais ouvert en dernier, puis nombre d'ouvertures, puis récence
   function cmpUse(mode, a, b) {
     if (mode === 0) return 0;
     var ua = a.uses > 0, ub = b.uses > 0;
@@ -110,7 +108,6 @@
 
   function ago(days) { return days === 0 ? 'aujourd\'hui' : days === 1 ? 'hier' : days < 31 ? 'il y a ' + days + ' jours' : days < 365 ? 'il y a ' + Math.max(1, Math.round(days / 30)) + ' mois' : 'il y a ' + Math.max(1, Math.round(days / 365)) + ' an(s)'; }
 
-  // La carte vient 450 ms après le dernier déplacement, comme dans le vrai panneau
   function scheduleCard() { clearTimeout(cardTimer); cardTimer = setTimeout(function () { showCard(current()); }, 450); }
 
   function showCard(it) {
@@ -158,7 +155,6 @@
     else if (!typing && e.key === 'Tab' && e.target === listEl) { e.preventDefault(); jumpGroup(e.shiftKey ? -1 : 1); }
   });
 
-  // ---------- Manette (Gamepad API) : boucle active uniquement lorsqu'une manette est connectée ----------
   var prev = {}, repeatAt = {}, padRaf = 0;
   function hasConnectedPad() {
     var pads = navigator.getGamepads ? navigator.getGamepads() : [];
@@ -191,7 +187,7 @@
   window.addEventListener('gamepaddisconnected', function () {
     if (!hasConnectedPad() && padRaf) { cancelAnimationFrame(padRaf); padRaf = 0; padEl.hidden = true; }
   });
-  // Une vraie souris reprend la main : le bandeau disparaît, comme dans le programme
+
   document.addEventListener('mousemove', function () { padEl.hidden = true; });
   startPadLoop();
 
