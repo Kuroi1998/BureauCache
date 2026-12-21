@@ -5,12 +5,21 @@
   var CLE = "lustr_account_v1";
 
   var LOGIN_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
+  var NAME_RE = /^[^<>{}`;\\]{1,40}$/;
+  var EMAIL_RE = /^[^\s<>'";`\\]+@[^\s<>'";`\\]+\.[^\s<>'";`\\]{2,}$/;
   var KEY_RE = /^[A-Za-z0-9._-]{0,64}$/;
 
   function el(id) { return document.getElementById(id); }
 
   function propreTexte(v, max) {
-    return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
+    return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>`]/g, "").trim().slice(0, max);
+  }
+
+  function safeJsonParse(raw) {
+    return JSON.parse(raw, function (k, v) {
+      if (k === "__proto__" || k === "constructor" || k === "prototype") return undefined;
+      return v;
+    });
   }
 
   function normaliserCompte(d) {
@@ -19,8 +28,9 @@
     var login = mode === "github" ? propreTexte(d.login, 39) : "";
     if (mode === "github" && !LOGIN_RE.test(login)) return null;
     var name = propreTexte(d.name || login, 40);
-    if (!name) return null;
-    var email = mode === "local" ? propreTexte(d.email, 80) : "";
+    if (!name || !NAME_RE.test(name)) return null;
+    var rawEmail = mode === "local" ? propreTexte(d.email, 80) : "";
+    var email = rawEmail && EMAIL_RE.test(rawEmail) ? rawEmail : "";
     var rawKey = propreTexte(d.licenseKey, 64);
     var licenseKey = KEY_RE.test(rawKey) ? rawKey : "";
     var since = /^\d{4}-\d{2}-\d{2}$/.test(String(d.since || "")) ? String(d.since) : "";
@@ -38,7 +48,7 @@
   function lireCompte() {
     try {
       var raw = localStorage.getItem(CLE);
-      return raw ? normaliserCompte(JSON.parse(raw)) : null;
+      return raw ? normaliserCompte(safeJsonParse(raw)) : null;
     } catch (e) { return null; }
   }
 
@@ -205,14 +215,15 @@
   if (localForm) {
     localForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = el("local-name").value.trim();
-      var email = el("local-email").value.trim();
-      if (!name) return;
+      var name = propreTexte(el("local-name").value, 40);
+      var email = propreTexte(el("local-email").value, 80);
+      if (!name || !NAME_RE.test(name)) return;
+      if (email && !EMAIL_RE.test(email)) email = "";
       sauverCompte({
         mode: "local",
         login: "",
-        name: name.slice(0, 40),
-        email: email.slice(0, 80),
+        name: name,
+        email: email,
         donor: false,
         licenseKey: "",
         since: new Date().toISOString().slice(0, 10)

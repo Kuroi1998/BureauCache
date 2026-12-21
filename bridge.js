@@ -5,10 +5,11 @@
   "use strict";
   var BASE = "http://127.0.0.1:47291";
   var POLL_ONLINE_MS = 5000;
-  var POLL_OFFLINE_MS = 18000;
+  var POLL_OFFLINE_STEPS = [18000, 45000, 120000];
   var TIMEOUT_MS = 1400;
 
   var timer = null;
+  var offlineMisses = 0;
   var etat = {
     online: false,
     version: "",
@@ -65,7 +66,10 @@
   function planifier() {
     clearTimeout(timer);
     if (document.visibilityState === "hidden") return;
-    timer = setTimeout(sonder, etat.online ? POLL_ONLINE_MS : POLL_OFFLINE_MS);
+    var delai = etat.online
+      ? POLL_ONLINE_MS
+      : POLL_OFFLINE_STEPS[Math.min(offlineMisses, POLL_OFFLINE_STEPS.length - 1)];
+    timer = setTimeout(sonder, delai);
   }
 
   function sonder() {
@@ -82,6 +86,7 @@
     }).then(function (d) {
       if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("bad");
       etat.online = true;
+      offlineMisses = 0;
       etat.version = propre(d.version, 16);
       etat.engine = propre(d.engine, 20);
       etat.theme = d.theme === "light" ? "light" : d.theme === "dark" ? "dark" : "";
@@ -92,13 +97,23 @@
       planifier();
     }).catch(function () {
       etat.online = false;
+      offlineMisses++;
       majInterface();
       planifier();
     });
   }
 
+  var ALLOWED_ACTIONS = {
+    "open-panel": true,
+    "open-settings": true,
+    "set-theme": true,
+    "check-update": true
+  };
+
   function envoyerAction(action, value) {
     var msg = el("bridge-msg");
+    if (!ALLOWED_ACTIONS[action]) return;
+    if (action === "set-theme" && value !== "dark" && value !== "light") return;
     if (!etat.online) {
       if (msg) msg.textContent = "Lustr n'est pas connecté sur ce PC.";
       return;
@@ -138,6 +153,7 @@
   var retryBtn = el("bridge-retry");
   if (retryBtn) {
     retryBtn.addEventListener("click", function () {
+      offlineMisses = 0;
       var msg = el("bridge-msg");
       if (msg) msg.textContent = "Recherche de Lustr sur ce PC…";
       sonder();

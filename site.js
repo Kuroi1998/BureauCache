@@ -14,6 +14,10 @@
   var toggleBtn = el("sidebar-toggle");
   var backdrop = null;
   if (sidebar && toggleBtn) {
+    // Détache le bouton hors de #sidebar pour qu'un backdrop-filter/transform ne piège jamais position:fixed
+    if (toggleBtn.parentNode !== document.body) {
+      document.body.appendChild(toggleBtn);
+    }
     backdrop = document.createElement("div");
     backdrop.className = "sidebar-backdrop";
     backdrop.setAttribute("aria-hidden", "true");
@@ -21,44 +25,77 @@
 
     function estMobile() { return window.innerWidth <= 920; }
 
-    function setSidebarOpen(open) {
+    var SIDEBAR_CLE = "lustr_sidebar_desktop";
+
+    function setSidebarOpen(open, sauver) {
       sidebar.classList.toggle("inactive", !open);
+      sidebar.setAttribute("aria-hidden", open ? "false" : "true");
       document.body.classList.toggle("sidebar-closed", !open);
+      var mobileOpen = open && estMobile();
+      document.body.classList.toggle("sidebar-mobile-open", mobileOpen);
       toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (backdrop) backdrop.classList.toggle("visible", open && estMobile());
+      toggleBtn.setAttribute("aria-label", open ? "Masquer le menu" : "Ouvrir le menu");
+      toggleBtn.title = open ? "Masquer le menu" : "Ouvrir le menu";
+      if (backdrop) backdrop.classList.toggle("visible", mobileOpen);
+      if (sauver && !estMobile()) {
+        try { localStorage.setItem(SIDEBAR_CLE, open ? "1" : "0"); } catch (e) {}
+      }
     }
 
-    setSidebarOpen(!estMobile());
+    var desktopOpen = true;
+    try {
+      if (localStorage.getItem(SIDEBAR_CLE) === "0") desktopOpen = false;
+    } catch (e) {}
+    setSidebarOpen(estMobile() ? false : desktopOpen, false);
 
     toggleBtn.addEventListener("click", function () {
-      setSidebarOpen(sidebar.classList.contains("inactive"));
+      setSidebarOpen(sidebar.classList.contains("inactive"), true);
     });
 
     backdrop.addEventListener("click", function () {
-      setSidebarOpen(false);
+      setSidebarOpen(false, false);
     });
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && estMobile() && !sidebar.classList.contains("inactive")) {
-        setSidebarOpen(false);
+        setSidebarOpen(false, false);
         toggleBtn.focus();
       }
     });
 
     Array.prototype.slice.call(sidebar.querySelectorAll("a[href]")).forEach(function (a) {
       a.addEventListener("click", function () {
-        if (estMobile()) setSidebarOpen(false);
+        if (estMobile()) setSidebarOpen(false, false);
       });
     });
 
     var etaitMobile = estMobile();
     window.addEventListener("resize", function () {
       var maintenantMobile = estMobile();
-      if (maintenantMobile && !etaitMobile) setSidebarOpen(false);
-      else if (!maintenantMobile && etaitMobile) setSidebarOpen(true);
-      else if (backdrop) backdrop.classList.toggle("visible", !sidebar.classList.contains("inactive") && maintenantMobile);
+      if (maintenantMobile && !etaitMobile) setSidebarOpen(false, false);
+      else if (!maintenantMobile && etaitMobile) {
+        var pref = true;
+        try { if (localStorage.getItem(SIDEBAR_CLE) === "0") pref = false; } catch (e) {}
+        setSidebarOpen(pref, false);
+      } else if (backdrop) {
+        backdrop.classList.toggle("visible", !sidebar.classList.contains("inactive") && maintenantMobile);
+      }
       etaitMobile = maintenantMobile;
     });
+  }
+
+  // ---------- Toast Liquid Glass discret ----------
+  var siteToast = document.createElement("div");
+  siteToast.className = "site-toast";
+  siteToast.setAttribute("role", "status");
+  siteToast.setAttribute("aria-live", "polite");
+  document.body.appendChild(siteToast);
+  var toastTimer = null;
+  function showToast(msg) {
+    siteToast.textContent = msg;
+    siteToast.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { siteToast.classList.remove("visible"); }, 2600);
   }
 
   // ---------- Barre de progression de lecture (GPU transform) & bouton Retour en haut ----------
@@ -86,6 +123,7 @@
     readBar.style.transform = "scaleX(" + pct.toFixed(4) + ")";
   }
   window.addEventListener("scroll", majScrollUi, { passive: true });
+  window.addEventListener("resize", majScrollUi, { passive: true });
   majScrollUi();
 
   // ---------- Filtre temps réel dans guide.html ----------
@@ -93,7 +131,7 @@
   var guideStatus = el("guide-search-status");
   if (guideSearch) {
     var chapters = Array.prototype.slice.call(document.querySelectorAll("#main section[id]"));
-    guideSearch.addEventListener("input", function () {
+    function filtrerGuide() {
       var q = sansAccent(guideSearch.value.slice(0, 100));
       var visible = 0;
       chapters.forEach(function (sec) {
@@ -108,6 +146,22 @@
             ? visible + (visible > 1 ? " chapitres correspondent." : " chapitre correspond.")
             : "Aucun chapitre ne correspond à « " + texte(guideSearch.value.trim(), 40) + " ».";
       }
+      majScrollUi();
+    }
+    guideSearch.addEventListener("input", filtrerGuide);
+    guideSearch.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && guideSearch.value) {
+        guideSearch.value = "";
+        filtrerGuide();
+      }
+    });
+    Array.prototype.slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (guideSearch.value) {
+          guideSearch.value = "";
+          filtrerGuide();
+        }
+      });
     });
   }
 
@@ -183,6 +237,7 @@
       else if (/bug|probl|corrig|fiche/.test(q)) location.href = "problemes.html";
       else if (/demo|essayer|simul/.test(q)) location.href = "demo.html";
       else if (/road|avanc|niveau|rust|etape|futur|compar/.test(q)) location.href = "roadmap.html";
+      else if (/telecharg|download|install|exe|smartscreen/.test(q)) location.href = "telecharger.html";
       else if (/compte|connex|don|achat|sponsor|supporter|licence|profil/.test(q)) location.href = "compte.html";
       else location.href = "guide.html";
     });
@@ -194,7 +249,9 @@
     if (!headerAcc) return;
     try {
       var rawAcc = localStorage.getItem("lustr_account_v1");
-      var acc = rawAcc ? JSON.parse(rawAcc) : null;
+      var acc = rawAcc ? JSON.parse(rawAcc, function (k, v) {
+        return (k === "__proto__" || k === "constructor" || k === "prototype") ? undefined : v;
+      }) : null;
       if (acc && typeof acc === "object" && !Array.isArray(acc) && typeof acc.name === "string" && acc.name.trim()) {
         headerAcc.textContent = texte(acc.name.replace(/[\u0000-\u001f\u007f]/g, "").trim(), 22);
         headerAcc.classList.add("connected");
@@ -292,11 +349,13 @@
       if (el("etat")) el("etat").textContent = "Impossible de charger la liste pour l'instant.";
     });
 
-    var q = encodeURIComponent("repo:" + DEPOT + " is:issue is:open label:\"à trier\"");
-    fetch("https://api.github.com/search/issues?per_page=1&q=" + q, { headers: { Accept: "application/vnd.github+json" } })
-      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (d) { if (el("n-attente")) el("n-attente").textContent = d && typeof d.total_count === "number" ? d.total_count : "–"; })
-      .catch(function () { if (el("n-attente")) el("n-attente").textContent = "–"; });
+    if (el("n-attente")) {
+      var q = encodeURIComponent("repo:" + DEPOT + " is:issue is:open label:\"à trier\"");
+      fetch("https://api.github.com/search/issues?per_page=1&q=" + q, { headers: { Accept: "application/vnd.github+json" } })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (d) { el("n-attente").textContent = d && typeof d.total_count === "number" ? d.total_count : "–"; })
+        .catch(function () { el("n-attente").textContent = "–"; });
+    }
   }
 
   // ---------- Simulateur interactif Lustr ----------
@@ -617,6 +676,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(function () {
           if (spotK) spotK.textContent = "Copié dans le presse-papiers : " + val;
+          showToast("Copié : " + val);
         }).catch(function () {});
       }
     }
