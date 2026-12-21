@@ -22,7 +22,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Lustr (BureauCache) · Bureau Windows propre &amp; interface façon macOS</title>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261221p">
+<link rel="stylesheet" href="site.css?v=20261221q">
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
@@ -308,12 +308,12 @@ Lustr
 </article>
 <article>
 <div class="post-visual" aria-hidden="true">
-<div class="mini-ui-bar"><span>🧹 Rangement auto · FileId NTFS</span><span class="mini-ui-tag">Sûr</span></div>
-<div class="mini-ui-bar"><span>🛡 Watchdog · --restore</span><span class="mini-ui-tag">Garanti</span></div>
-<div class="mini-ui-bar"><span>🔐 SHA-256 + RSA-3072</span><span class="mini-ui-tag">Signé</span></div>
+<div class="mini-ui-bar"><span>Rangement auto · Identifiant disque</span><span class="mini-ui-tag">Réversible</span></div>
+<div class="mini-ui-bar"><span>Processus Watchdog · --restore</span><span class="mini-ui-tag">Veille</span></div>
+<div class="mini-ui-bar"><span>Empreinte SHA-256 + clé RSA</span><span class="mini-ui-tag">Vérifié</span></div>
 </div>
-<h3>Rangement sûr &amp; mises à jour signées</h3>
-<p>Archive les fichiers anciens hors fichiers ouverts avec annulation complète, sauvegarde quotidienne et mises à jour vérifiées par signature RSA-3072.</p>
+<h3>Rangement réversible &amp; mises à jour signées</h3>
+<p>Archive les fichiers anciens hors fichiers ouverts en gardant l'identifiant unique du fichier sur le disque (FileId NTFS) pour annuler à l'identique, et vérifie chaque mise à jour par signature cryptographique (RSA-3072).</p>
 <ul class="actions">
 <li><a href="guide.html#organisation" class="button small">Sécurité &amp; rangement</a></li>
 </ul>
@@ -324,8 +324,8 @@ Lustr
 <div class="mini-ui-bar"><span>🖼 Image de fond · 12 icônes</span><span class="mini-ui-tag">Perso</span></div>
 <div class="mini-ui-bar"><span>🌍 FR · EN · ES · Contraste</span><span class="mini-ui-tag">A11y</span></div>
 </div>
-<h3>Personnalisation sans compromis</h3>
-<p>Coins, opacité, polices, image de fond et 12 icônes personnalisables. Lustr protège automatiquement le contraste (7:1) et prend en charge les lecteurs d'écran.</p>
+<h3>Personnalisation avec contraste vérifié</h3>
+<p>Coins, opacité, polices, image de fond et 12 icônes personnalisables. Lustr maintient automatiquement un contraste lisible (7:1) et prend en charge les lecteurs d'écran.</p>
 <ul class="actions">
 <li><a href="guide.html#personnalisation" class="button small">Options d'apparence</a></li>
 </ul>
@@ -379,7 +379,7 @@ Lustr
 </details>
 <details>
 <summary>Le rangement automatique risque-t-il de déplacer un fichier important ?</summary>
-<p>Non : le rangement automatique est désactivé par défaut, ignore tes favoris, les fichiers ouverts dans un programme et les fichiers ouverts récemment. Chaque déplacement conserve son identité NTFS (<code>FileId</code>) pour permettre une annulation exacte en un clic.</p>
+<p>Non : le rangement automatique est désactivé par défaut, ignore tes favoris, les fichiers ouverts dans un programme et les fichiers ouverts récemment. Chaque déplacement garde l'identifiant unique du fichier sur le disque Windows (<code>FileId</code> NTFS) pour permettre une annulation exacte en un clic.</p>
 </details>
 <details>
 <summary>Lustr collecte-t-il des données personnelles ou de la télémétrie ?</summary>
@@ -418,16 +418,12 @@ Lustr
 </section>
 <footer class="site-footer">
 <div class="site-footer-links">
-<a href="index.html">Accueil</a>
-<a href="telecharger.html">Télécharger</a>
-<a href="guide.html">Guide</a>
-<a href="roadmap.html">Roadmap</a>
-<a href="demo.html">Démo</a>
-<a href="problemes.html">Problèmes</a>
-<a href="compte.html">Mon compte</a>
-<a href="https://github.com/sponsors/Kuroi1998">Soutenir</a>
+<a href="https://github.com/Kuroi1998/BureauCache/blob/main/LICENSE">Licence MIT</a>
+<a href="https://github.com/Kuroi1998/BureauCache/security/advisories/new">Sécurité</a>
+<a href="https://github.com/Kuroi1998/BureauCache/discussions">Discussions</a>
+<a href="https://github.com/sponsors/Kuroi1998">Soutenir sur GitHub Sponsors</a>
 </div>
-<p class="discret mb-0">Lustr (projet Kuroi1998 / BureauCache) · Licence MIT · Aucun cookie, aucun traceur.</p>
+<p class="discret mb-0">Lustr (dépôt GitHub <code>Kuroi1998/BureauCache</code>) · Design adapté d'<a href="https://html5up.net">Editorial (HTML5 UP, CCA 3.0)</a> · Aucun cookie, aucun traceur.</p>
 </footer>
 </div>
 </div>
@@ -529,8 +525,8 @@ Interface inspirée d'Editorial (HTML5 UP). Aucun traceur, aucun cookie.
 </div>
 </div>
 </div>
-<script defer src="theme.js?v=20261221p"></script>
-<script defer src="site.js?v=20261221p"></script>
-<script defer src="bridge.js?v=20261221p"></script>
+<script defer src="theme.js?v=20261221q"></script>
+<script defer src="site.js?v=20261221q"></script>
+<script defer src="bridge.js?v=20261221q"></script>
 </body>
 </html>
