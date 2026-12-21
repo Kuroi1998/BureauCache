@@ -29,9 +29,11 @@
   }
 
   function majBouton() {
-    if (!btn) return;
     var clair = themeActuel() === "light";
-    btn.textContent = clair ? "Thème sombre" : "Thème clair";
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", clair ? "#edf3fb" : "#070b14");
+    if (!btn) return;
+    btn.textContent = clair ? "☾ Verre sombre" : "☀ Verre clair";
     btn.setAttribute("aria-pressed", clair ? "true" : "false");
   }
 
