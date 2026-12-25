@@ -183,6 +183,20 @@
     }
   }
 
+  var desktopStage = el("desktop-stage");
+  if (desktopStage) {
+    var stageBtns = Array.prototype.slice.call(document.querySelectorAll(".stage-switch-btn"));
+    stageBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-stage-mode") || "after";
+        desktopStage.setAttribute("data-mode", mode);
+        stageBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+      });
+    });
+  }
+
   var macTitle = el("mac-win-title");
   var macDesc = el("mac-win-desc");
   if (macTitle && macDesc) {
@@ -224,7 +238,7 @@
     { titre: "Organisation & rangement auto", desc: "Tri favoris/listes, badge Nouveau, FileId NTFS et annulation", url: "guide.html#organisation", mots: "organisation tri favori liste rangement automatique archive ntfs annuler" },
     { titre: "Apparence, icônes & langues", desc: "Thèmes, opacité, polices, 12 icônes perso, FR/EN/ES, contraste 7:1", url: "guide.html#personnalisation", mots: "personnalisation personnaliser apparence theme opacite police icone fond couleur langue francais anglais espagnol contraste lecteur" },
     { titre: "Vie privée, sauvegardes & --restore", desc: "Watchdog, essai 10 s, zéro télémétrie, RSA-3072", url: "guide.html#securite", mots: "securite vie privee sauvegarde watchdog restore signature rsa mise a jour" },
-    { titre: "Roadmap & niveau technologique", desc: "Avancement 89 %, moteur natif Rust, Pack Supporter, idées", url: "roadmap.html", mots: "roadmap feuille route avancement niveau technologique rust futur idee" },
+    { titre: "Roadmap & niveau technologique", desc: "Avancement 96 %, Lustr 5.1 publiée, 5.2 Lecteur média intégré, Pack Supporter", url: "roadmap.html", mots: "roadmap feuille route avancement niveau technologique rust futur idee 5.0 5.1 5.2 lecteur media" },
     { titre: "Démo interactive", desc: "Tester le panneau Lustr dans le navigateur", url: "demo.html", mots: "demo interactive tester essayer simulateur navigateur" },
     { titre: "Problèmes connus et corrigés", desc: "Suivi QA transparent, contournements et discussions GitHub", url: "problemes.html", mots: "probleme bug connu corrige erreur suivi" },
     { titre: "Mon compte & Pont PC", desc: "Connexion GitHub/locale, dons Sponsors, Pack Supporter, 127.0.0.1", url: "compte.html", mots: "compte connexion don sponsor achat pack supporter pont pc local" }

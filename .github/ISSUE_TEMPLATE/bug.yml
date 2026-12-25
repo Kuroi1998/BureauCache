@@ -1,5 +1,5 @@
 name: Signaler un problème
-description: Quelque chose ne marche pas comme prévu dans BureauCache.
+description: Quelque chose ne marche pas comme prévu dans Lustr.
 title: "[Problème] "
 labels: ["problème", "à trier"]
 body:
@@ -12,9 +12,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: Version de BureauCache
-      description: Clic droit sur l'icône de BureauCache, première ligne du menu.
-      placeholder: "4.1"
+      label: Version de Lustr
+      description: Clic droit sur l'icône de Lustr, première ligne du menu.
+      placeholder: "5.1"
     validations:
       required: true
   - type: input
@@ -41,7 +41,7 @@ body:
     id: etapes
     attributes:
       label: Étapes pour reproduire
-      description: Depuis le démarrage de BureauCache, une action par ligne.
+      description: Depuis le démarrage de Lustr, une action par ligne.
       placeholder: |
         1. Ouvrir le panneau avec le raccourci
         2. Taper « calc »
@@ -66,7 +66,7 @@ body:
       label: Conséquences
       options:
         - Perte ou déplacement de fichiers
-        - BureauCache plante ou se ferme
+        - Lustr plante ou se ferme
         - Bloquant, je ne peux plus utiliser une fonction
         - Gênant, mais je peux contourner
         - Esthétique (affichage, texte, couleur)
@@ -83,7 +83,7 @@ body:
     id: contexte
     attributes:
       label: Contexte
-      description: Nombre d'écrans, mise à l'échelle, barre BureauCache activée ou non, depuis quand ça arrive (après une mise à jour ?).
+      description: Nombre d'écrans, mise à l'échelle, barre Lustr activée ou non, depuis quand ça arrive (après une mise à jour ?).
   - type: textarea
     id: journal
     attributes:

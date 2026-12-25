@@ -1,13 +1,13 @@
 name: Proposer une amélioration
-description: Une idée pour rendre BureauCache plus utile ou plus agréable.
+description: Une idée pour rendre Lustr plus utile ou plus agréable.
 title: "[Idée] "
 labels: ["idée", "à trier"]
 body:
   - type: input
     id: version
     attributes:
-      label: Version de BureauCache
-      placeholder: "4.1"
+      label: Version de Lustr
+      placeholder: "5.1"
   - type: textarea
     id: besoin
     attributes:

@@ -1,147 +1,715 @@
 {
-  "maj": "2026-12-07",
+  "maj": "2026-12-25",
   "regles": "Seule source publiée par le site (T-079). Textes rédigés et validés par l'équipe, jamais repris automatiquement d'une fiche GitHub ; fiches : numéros des fiches GitHub liées à ce problème ; discussion : numéro du fil GitHub Discussions d’entraide, créé par outils/discussions.ps1 (T-081). Une faille de sécurité n'entre ici qu'une fois corrigée et publiée. statut : connu | en-cours | a-paraitre | corrige (version obligatoire, publiée) ; gravite : grave | moyen | leger ; trouve_par : Développeur | Claude | ChatGPT | Gemini | Utilisateur | Équipe (découvreur non établi).",
   "problemes": [
     {
-      "id": "P-001", "discussion": 1, "ref": "T-077", "statut": "corrige", "version": "4.0", "gravite": "leger", "zone": "Paramètres", "trouve_par": ["Équipe"],
+      "id": "P-001",
+      "discussion": 1,
+      "ref": "T-077",
+      "statut": "corrige",
+      "version": "4.0",
+      "gravite": "leger",
+      "zone": "Paramètres",
+      "trouve_par": [
+        "Équipe"
+      ],
       "titre": "« Flou en direct » paraît éteint quand il ne peut pas agir",
       "detail": "L'interrupteur reste désormais cliquable : il active d'un clic l'effet verre et le masquage dans les captures dont il a besoin, et prévient sous le réglage que le panneau sera aussi retiré des captures."
     },
     {
-      "id": "P-002", "discussion": 2, "ref": "T-040", "statut": "en-cours", "gravite": "leger", "zone": "Paramètres rapides", "trouve_par": ["Équipe"],
+      "id": "P-002",
+      "discussion": 2,
+      "ref": "T-040",
+      "statut": "en-cours",
+      "gravite": "leger",
+      "zone": "Paramètres rapides",
+      "trouve_par": [
+        "Équipe"
+      ],
       "titre": "Luminosité sur deux écrans et appairage Bluetooth : essais sur matériel à faire",
       "detail": "Le réglage de la luminosité avec deux écrans et l'appairage d'un appareil Bluetooth depuis les Paramètres rapides sont codés, mais n'ont pas encore été essayés sur du vrai matériel.",
       "contournement": "En cas de souci, régler la luminosité ou appairer l'appareil depuis les Paramètres de Windows."
     },
     {
-      "id": "P-003", "discussion": 3, "ref": "R-10", "statut": "connu", "gravite": "leger", "zone": "Affichage", "trouve_par": ["Claude", "ChatGPT", "Gemini"],
+      "id": "P-003",
+      "discussion": 3,
+      "ref": "R-10",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Affichage",
+      "trouve_par": [
+        "Claude",
+        "ChatGPT",
+        "Gemini"
+      ],
       "titre": "Mise à l'échelle non réajustée en passant sur un écran d'une autre échelle",
-      "detail": "L'échelle de l'affichage est lue au démarrage. Si le panneau ou les Paramètres passent sur un écran réglé à une autre échelle (100 % et 150 %, par exemple), les tailles ne sont pas réajustées."
+      "detail": "L'échelle de l'affichage était lue au démarrage. Depuis la 5.1, les fenêtres de Lustr prennent l'échelle de l'écran où elles s'ouvrent et restent nettes à 150 % et plus.",
+      "version": "5.1"
     },
     {
-      "id": "P-004", "discussion": 4, "ref": "R-22", "statut": "corrige", "version": "4.0", "gravite": "leger", "zone": "Rangement", "trouve_par": ["ChatGPT", "Claude"],
+      "id": "P-004",
+      "discussion": 4,
+      "ref": "R-22",
+      "statut": "corrige",
+      "version": "4.0",
+      "gravite": "leger",
+      "zone": "Rangement",
+      "trouve_par": [
+        "ChatGPT",
+        "Claude"
+      ],
       "titre": "Un document seulement lu depuis l'Explorateur compte comme inutilisé",
       "detail": "Le rangement automatique tient désormais compte des « éléments récents » de Windows (documents ouverts depuis l'Explorateur ou une boîte Ouvrir) et conserve le document en cas de doute. Un logiciel qui ouvre un fichier sans passer par Windows n'y laisse pas de trace : la détection reste liée à Windows."
     },
     {
-      "id": "P-005", "discussion": 5, "ref": "R-23", "statut": "corrige", "version": "4.0", "gravite": "leger", "zone": "Rangement", "trouve_par": ["ChatGPT"],
+      "id": "P-005",
+      "discussion": 5,
+      "ref": "R-23",
+      "statut": "corrige",
+      "version": "4.0",
+      "gravite": "leger",
+      "zone": "Rangement",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Le rangement travaille sur le fil de l'interface",
-      "detail": "L'analyse et les déplacements du rangement automatique et de « Ranger maintenant » s'exécutent désormais en arrière-plan : BureauCache reste utilisable même sur un bureau chargé ou OneDrive, et un rangement interrompu reste annulable au démarrage suivant."
+      "detail": "L'analyse et les déplacements du rangement automatique et de « Ranger maintenant » s'exécutent désormais en arrière-plan : Lustr reste utilisable même sur un bureau chargé ou OneDrive, et un rangement interrompu reste annulable au démarrage suivant."
     },
     {
-      "id": "P-006", "discussion": 6, "ref": "T-041", "statut": "corrige", "version": "4.0", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["Équipe"],
+      "id": "P-006",
+      "discussion": 6,
+      "ref": "T-041",
+      "statut": "corrige",
+      "version": "4.0",
+      "gravite": "leger",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "Équipe"
+      ],
       "titre": "La pastille de Discord est un compteur approché",
       "detail": "Windows ne permettant pas de lire le vrai compteur d'une autre application, la barre n'affiche plus de nombre approché mais une pastille sans chiffre signalant une nouvelle activité, désormais active dans la version distribuée."
     },
     {
-      "id": "P-007", "discussion": 7, "ref": "CDX-22", "statut": "corrige", "version": "4.0", "gravite": "moyen", "zone": "Mises à jour", "trouve_par": ["ChatGPT"],
+      "id": "P-007",
+      "discussion": 7,
+      "ref": "CDX-22",
+      "statut": "corrige",
+      "version": "4.0",
+      "gravite": "moyen",
+      "zone": "Mises à jour",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Une nouvelle version qui s'arrête dès son lancement n'est pas toujours remplacée automatiquement",
       "detail": "Le filet d'essai est armé avant le premier lancement et l'ancienne version surveille le démarrage : si la nouvelle version s'arrête ou se bloque dès son lancement, la version précédente est remise en place et la version retirée n'est plus proposée."
     },
-
-    { "id": "P-008", "discussion": 8, "ref": "T-070", "statut": "corrige", "version": "3.12", "gravite": "moyen", "zone": "Paramètres rapides", "trouve_par": ["Équipe"],
+    {
+      "id": "P-008",
+      "discussion": 8,
+      "ref": "T-070",
+      "statut": "corrige",
+      "version": "3.12",
+      "gravite": "moyen",
+      "zone": "Paramètres rapides",
+      "trouve_par": [
+        "Équipe"
+      ],
       "titre": "Luminosité : un écran externe muet bloquait le réglage de l'écran intégré",
-      "detail": "Un écran externe qui ne répond pas laisse désormais l'écran intégré répondre." },
-    { "id": "P-009", "discussion": 9, "ref": "T-066", "statut": "corrige", "version": "3.12", "gravite": "leger", "zone": "Paramètres rapides", "trouve_par": ["Équipe"],
+      "detail": "Un écran externe qui ne répond pas laisse désormais l'écran intégré répondre."
+    },
+    {
+      "id": "P-009",
+      "discussion": 9,
+      "ref": "T-066",
+      "statut": "corrige",
+      "version": "3.12",
+      "gravite": "leger",
+      "zone": "Paramètres rapides",
+      "trouve_par": [
+        "Équipe"
+      ],
       "titre": "« Modification non confirmée » affiché alors que la luminosité avait changé",
-      "detail": "Sur les écrans qui refusent la relecture de la luminosité, le réglage était bien appliqué mais l'affichage annonçait un échec. L'affichage est corrigé." },
-    { "id": "P-010", "discussion": 10, "ref": "T-072", "statut": "corrige", "version": "3.12", "gravite": "leger", "zone": "Panneau", "trouve_par": ["Équipe"],
+      "detail": "Sur les écrans qui refusent la relecture de la luminosité, le réglage était bien appliqué mais l'affichage annonçait un échec. L'affichage est corrigé."
+    },
+    {
+      "id": "P-010",
+      "discussion": 10,
+      "ref": "T-072",
+      "statut": "corrige",
+      "version": "3.12",
+      "gravite": "leger",
+      "zone": "Panneau",
+      "trouve_par": [
+        "Équipe"
+      ],
       "titre": "Entrée et Échap faisaient jouer le son d'erreur de Windows dans la recherche",
-      "detail": "Les deux touches agissent sans bruit." },
-    { "id": "P-011", "discussion": 11, "ref": "T-063", "statut": "corrige", "version": "3.12", "gravite": "leger", "zone": "Panneau", "trouve_par": ["ChatGPT"],
+      "detail": "Les deux touches agissent sans bruit."
+    },
+    {
+      "id": "P-011",
+      "discussion": 11,
+      "ref": "T-063",
+      "statut": "corrige",
+      "version": "3.12",
+      "gravite": "leger",
+      "zone": "Panneau",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Un épinglage refusé par Windows apparaissait comme actif",
-      "detail": "Si Windows refuse l'épinglage, le panneau ne l'affiche plus comme fait." },
-
-    { "id": "P-012", "discussion": 12, "ref": "T-047", "statut": "corrige", "version": "3.11.1", "gravite": "moyen", "zone": "Mises à jour", "trouve_par": ["ChatGPT"],
+      "detail": "Si Windows refuse l'épinglage, le panneau ne l'affiche plus comme fait."
+    },
+    {
+      "id": "P-012",
+      "discussion": 12,
+      "ref": "T-047",
+      "statut": "corrige",
+      "version": "3.11.1",
+      "gravite": "moyen",
+      "zone": "Mises à jour",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "La vérification automatique des mises à jour s'arrêtait après un recul de l'horloge",
-      "detail": "Elle reprend normalement, et un numéro de version invalide sur GitHub donne une erreur claire." },
-    { "id": "P-013", "discussion": 13, "ref": "T-047", "statut": "corrige", "version": "3.11.1", "gravite": "leger", "zone": "Notifications", "trouve_par": ["ChatGPT"],
+      "detail": "Elle reprend normalement, et un numéro de version invalide sur GitHub donne une erreur claire."
+    },
+    {
+      "id": "P-013",
+      "discussion": 13,
+      "ref": "T-047",
+      "statut": "corrige",
+      "version": "3.11.1",
+      "gravite": "leger",
+      "zone": "Notifications",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Des notifications effacées réapparaissaient",
-      "detail": "Une lecture en cours de la liste les faisait revenir." },
-    { "id": "P-014", "discussion": 14, "ref": "T-047", "statut": "corrige", "version": "3.11.1", "gravite": "leger", "zone": "Paramètres rapides", "trouve_par": ["ChatGPT"],
+      "detail": "Une lecture en cours de la liste les faisait revenir."
+    },
+    {
+      "id": "P-014",
+      "discussion": 14,
+      "ref": "T-047",
+      "statut": "corrige",
+      "version": "3.11.1",
+      "gravite": "leger",
+      "zone": "Paramètres rapides",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Les listes Wi-Fi et Bluetooth se fermaient quand la barre se déplaçait",
-      "detail": "Elles restent ouvertes, et le panneau reprend sa taille quand la place revient." },
-    { "id": "P-015", "discussion": 15, "ref": "T-047", "statut": "corrige", "version": "3.11.1", "gravite": "leger", "zone": "Recherche", "trouve_par": ["ChatGPT"],
+      "detail": "Elles restent ouvertes, et le panneau reprend sa taille quand la place revient."
+    },
+    {
+      "id": "P-015",
+      "discussion": 15,
+      "ref": "T-047",
+      "statut": "corrige",
+      "version": "3.11.1",
+      "gravite": "leger",
+      "zone": "Recherche",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "La calculatrice acceptait des résultats intermédiaires infinis",
-      "detail": "Ils sont refusés, et les très grands nombres affichés peuvent être relus." },
-
-    { "id": "P-016", "discussion": 16, "ref": "CDX-42", "statut": "corrige", "version": "3.11", "gravite": "moyen", "zone": "Paramètres rapides", "trouve_par": ["ChatGPT"],
+      "detail": "Ils sont refusés, et les très grands nombres affichés peuvent être relus."
+    },
+    {
+      "id": "P-016",
+      "discussion": 16,
+      "ref": "CDX-42",
+      "statut": "corrige",
+      "version": "3.11",
+      "gravite": "moyen",
+      "zone": "Paramètres rapides",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Sur un écran externe de portable, la luminosité réglait l'écran intégré",
-      "detail": "Le curseur règle d'abord l'écran où se trouve la barre. Si ce moniteur externe ne répond pas aux commandes de luminosité, le réglage revient à l'écran intégré." },
-    { "id": "P-017", "discussion": 17, "ref": "CDX-49", "statut": "corrige", "version": "3.11", "gravite": "moyen", "zone": "Paramètres rapides", "trouve_par": ["ChatGPT"],
+      "detail": "Le curseur règle d'abord l'écran où se trouve la barre. Si ce moniteur externe ne répond pas aux commandes de luminosité, le réglage revient à l'écran intégré."
+    },
+    {
+      "id": "P-017",
+      "discussion": 17,
+      "ref": "CDX-49",
+      "statut": "corrige",
+      "version": "3.11",
+      "gravite": "moyen",
+      "zone": "Paramètres rapides",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Une clé Wi-Fi de 64 caractères hexadécimaux était tronquée",
-      "detail": "Le champ accepte la clé complète en WPA2." },
-    { "id": "P-018", "discussion": 18, "ref": "CDX-47", "statut": "corrige", "version": "3.11", "gravite": "leger", "zone": "Paramètres rapides", "trouve_par": ["ChatGPT"],
+      "detail": "Le champ accepte la clé complète en WPA2."
+    },
+    {
+      "id": "P-018",
+      "discussion": 18,
+      "ref": "CDX-47",
+      "statut": "corrige",
+      "version": "3.11",
+      "gravite": "leger",
+      "zone": "Paramètres rapides",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Le mot de passe Wi-Fi restait dans le champ en changeant de fenêtre",
-      "detail": "Le champ est vidé dès qu'on passe à une autre fenêtre." },
-    { "id": "P-019", "discussion": 19, "ref": "CDX-48", "statut": "corrige", "version": "3.11", "gravite": "leger", "zone": "Visite guidée", "trouve_par": ["ChatGPT"],
+      "detail": "Le champ est vidé dès qu'on passe à une autre fenêtre."
+    },
+    {
+      "id": "P-019",
+      "discussion": 19,
+      "ref": "CDX-48",
+      "statut": "corrige",
+      "version": "3.11",
+      "gravite": "leger",
+      "zone": "Visite guidée",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Il fallait deux clics pour réactiver la barre depuis la visite guidée",
-      "detail": "L'interrupteur de la visite suit l'état réel de la barre." },
-    { "id": "P-020", "discussion": 20, "ref": "T-038", "statut": "corrige", "version": "3.11", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["Équipe"],
+      "detail": "L'interrupteur de la visite suit l'état réel de la barre."
+    },
+    {
+      "id": "P-020",
+      "discussion": 20,
+      "ref": "T-038",
+      "statut": "corrige",
+      "version": "3.11",
+      "gravite": "leger",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "Équipe"
+      ],
       "titre": "Une fenêtre réduite revenait en petit au lieu du plein écran",
-      "detail": "Elle revient dans son état d'avant, plein écran compris." },
-
-    { "id": "P-021", "discussion": 21, "ref": "QA-66", "statut": "corrige", "version": "3.10.2", "gravite": "moyen", "zone": "Barre des tâches", "trouve_par": ["Claude", "ChatGPT"],
+      "detail": "Elle revient dans son état d'avant, plein écran compris."
+    },
+    {
+      "id": "P-021",
+      "discussion": 21,
+      "ref": "QA-66",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "moyen",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "Claude",
+        "ChatGPT"
+      ],
       "titre": "« Mettre en veille » ne faisait rien sur les portables à veille moderne",
-      "detail": "Windows y refuse la veille classique : BureauCache éteint alors l'écran, comme le bouton d'alimentation, seulement sur les PC qui annoncent la veille moderne. Correction pas encore essayée sur un portable réel." },
-    { "id": "P-022", "discussion": 22, "ref": "QA-68", "statut": "corrige", "version": "3.10.2", "gravite": "grave", "zone": "Panneau", "trouve_par": ["Claude"],
+      "detail": "Windows y refuse la veille classique : Lustr éteint alors l'écran, comme le bouton d'alimentation, seulement sur les PC qui annoncent la veille moderne. Correction pas encore essayée sur un portable réel."
+    },
+    {
+      "id": "P-022",
+      "discussion": 22,
+      "ref": "QA-68",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "grave",
+      "zone": "Panneau",
+      "trouve_par": [
+        "Claude"
+      ],
       "titre": "Un fichier supprimé puis restauré depuis la Corbeille ne revenait pas sur le bureau",
-      "detail": "Il atterrissait dans un dossier caché de BureauCache. Il revient maintenant à sa place." },
-    { "id": "P-023", "discussion": 23, "ref": "QA-68", "statut": "corrige", "version": "3.10.2", "gravite": "moyen", "zone": "Panneau", "trouve_par": ["Claude"],
+      "detail": "Il atterrissait dans un dossier caché de Lustr. Il revient maintenant à sa place."
+    },
+    {
+      "id": "P-023",
+      "discussion": 23,
+      "ref": "QA-68",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "moyen",
+      "zone": "Panneau",
+      "trouve_par": [
+        "Claude"
+      ],
       "titre": "Renommer un dossier en changeant seulement ses majuscules échouait",
-      "detail": "Le renommage passe par un nom temporaire et remet l'ancien nom en cas d'échec." },
-    { "id": "P-024", "discussion": 24, "ref": "CDX-23", "statut": "corrige", "version": "3.10.2", "gravite": "grave", "zone": "Réglages", "trouve_par": ["ChatGPT"],
+      "detail": "Le renommage passe par un nom temporaire et remet l'ancien nom en cas d'échec."
+    },
+    {
+      "id": "P-024",
+      "discussion": 24,
+      "ref": "CDX-23",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "grave",
+      "zone": "Réglages",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Des réglages momentanément illisibles au démarrage étaient écrasés",
-      "detail": "Si l'antivirus ou la synchronisation bloquait le fichier, les valeurs par défaut le remplaçaient. BureauCache réessaie, puis n'écrit plus rien et le signale." },
-    { "id": "P-025", "discussion": 25, "ref": "CDX-21", "statut": "corrige", "version": "3.10.2", "gravite": "grave", "zone": "Nettoyage", "trouve_par": ["ChatGPT"],
+      "detail": "Si l'antivirus ou la synchronisation bloquait le fichier, les valeurs par défaut le remplaçaient. Lustr réessaie, puis n'écrit plus rien et le signale."
+    },
+    {
+      "id": "P-025",
+      "discussion": 25,
+      "ref": "CDX-21",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "grave",
+      "zone": "Nettoyage",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Le nettoyage pouvait supprimer des fichiers d'un dossier temporaire redirigé",
-      "detail": "Si le dossier temporaire de Windows était redirigé vers un dossier de données, le nettoyage y supprimait les fichiers de plus de 24 h. Seul le vrai dossier temporaire est maintenant nettoyé ; sinon la catégorie est désactivée et l'explique." },
-    { "id": "P-026", "discussion": 26, "ref": "CDX-22", "statut": "corrige", "version": "3.10.2", "gravite": "grave", "zone": "Mises à jour", "trouve_par": ["ChatGPT"],
-      "titre": "Une mise à jour que Windows refusait de lancer rendait BureauCache inutilisable",
-      "detail": "L'ancienne version est remise en place avec un avertissement." },
-    { "id": "P-027", "discussion": 27, "ref": "CDX-25", "statut": "corrige", "version": "3.10.2", "gravite": "moyen", "zone": "Réglages", "trouve_par": ["ChatGPT"],
+      "detail": "Si le dossier temporaire de Windows était redirigé vers un dossier de données, le nettoyage y supprimait les fichiers de plus de 24 h. Seul le vrai dossier temporaire est maintenant nettoyé ; sinon la catégorie est désactivée et l'explique."
+    },
+    {
+      "id": "P-026",
+      "discussion": 26,
+      "ref": "CDX-22",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "grave",
+      "zone": "Mises à jour",
+      "trouve_par": [
+        "ChatGPT"
+      ],
+      "titre": "Une mise à jour que Windows refusait de lancer rendait Lustr inutilisable",
+      "detail": "L'ancienne version est remise en place avec un avertissement."
+    },
+    {
+      "id": "P-027",
+      "discussion": 27,
+      "ref": "CDX-25",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "moyen",
+      "zone": "Réglages",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Avec le rangement automatique actif, un import effaçait les favoris qui protègent les fichiers",
-      "detail": "Quand le rangement automatique est actif sur ce PC, les favoris et les dates d'utilisation locaux sont fusionnés avec ceux importés." },
-    { "id": "P-028", "discussion": 28, "ref": "CDX-26", "statut": "corrige", "version": "3.10.2", "gravite": "moyen", "zone": "Rangement", "trouve_par": ["ChatGPT"],
+      "detail": "Quand le rangement automatique est actif sur ce PC, les favoris et les dates d'utilisation locaux sont fusionnés avec ceux importés."
+    },
+    {
+      "id": "P-028",
+      "discussion": 28,
+      "ref": "CDX-26",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "moyen",
+      "zone": "Rangement",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Annuler un rangement vers un dossier OneDrive était refusé",
-      "detail": "L'annulation fonctionne. Si elle reste bloquée, l'entrée est gardée dans le journal pour un nouvel essai." },
-    { "id": "P-029", "discussion": 29, "ref": "CDX-28", "statut": "corrige", "version": "3.10.2", "gravite": "leger", "zone": "Météo", "trouve_par": ["ChatGPT"],
+      "detail": "L'annulation fonctionne. Si elle reste bloquée, l'entrée est gardée dans le journal pour un nouvel essai."
+    },
+    {
+      "id": "P-029",
+      "discussion": 29,
+      "ref": "CDX-28",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "leger",
+      "zone": "Météo",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Après un import, la météo de l'ancien lieu s'affichait sous le nouveau nom",
-      "detail": "La météo est rechargée quand le lieu change." },
-    { "id": "P-030", "discussion": 30, "ref": "CDX-01", "statut": "corrige", "version": "3.10.2", "gravite": "grave", "zone": "Barre des tâches", "trouve_par": ["ChatGPT"],
+      "detail": "La météo est rechargée quand le lieu change."
+    },
+    {
+      "id": "P-030",
+      "discussion": 30,
+      "ref": "CDX-01",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "grave",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Après un plantage suivi d'un retour à l'ancienne version, la barre Windows restait cachée",
-      "detail": "La barre de Windows est rendue avant l'avertissement, avec plusieurs essais si l'Explorateur tarde." },
-    { "id": "P-031", "discussion": 31, "ref": "CDX-03", "statut": "corrige", "version": "3.10.2", "gravite": "moyen", "zone": "Barre des tâches", "trouve_par": ["ChatGPT"],
+      "detail": "La barre de Windows est rendue avant l'avertissement, avec plusieurs essais si l'Explorateur tarde."
+    },
+    {
+      "id": "P-031",
+      "discussion": 31,
+      "ref": "CDX-03",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "moyen",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Une application figée pouvait geler la barre et le panneau",
-      "detail": "Réduire ou restaurer une fenêtre ne bloque plus BureauCache." },
-    { "id": "P-032", "discussion": 32, "ref": "CDX-08", "statut": "corrige", "version": "3.10.2", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["ChatGPT"],
+      "detail": "Réduire ou restaurer une fenêtre ne bloque plus Lustr."
+    },
+    {
+      "id": "P-032",
+      "discussion": 32,
+      "ref": "CDX-08",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "leger",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "L'ordre choisi des fenêtres était perdu au retour d'un autre bureau virtuel",
-      "detail": "L'ordre est gardé pendant toute la session." },
-    { "id": "P-033", "discussion": 33, "ref": "CDX-10", "statut": "corrige", "version": "3.10.2", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["ChatGPT"],
+      "detail": "L'ordre est gardé pendant toute la session."
+    },
+    {
+      "id": "P-033",
+      "discussion": 33,
+      "ref": "CDX-10",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "leger",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Fermer une fenêtre lancée en administrateur échouait sans rien dire",
-      "detail": "La barre explique pourquoi Windows refuse." },
-    { "id": "P-034", "discussion": 34, "ref": "CDX-06", "statut": "corrige", "version": "3.10.2", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["ChatGPT"],
+      "detail": "La barre explique pourquoi Windows refuse."
+    },
+    {
+      "id": "P-034",
+      "discussion": 34,
+      "ref": "CDX-06",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "leger",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "ChatGPT"
+      ],
       "titre": "Un arrêt ou un redémarrage refusé par Windows ne donnait aucun message",
-      "detail": "La raison du refus est affichée." },
-    { "id": "P-035", "discussion": 35, "ref": "QA-66", "statut": "corrige", "version": "3.10.2", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["Claude"],
+      "detail": "La raison du refus est affichée."
+    },
+    {
+      "id": "P-035",
+      "discussion": 35,
+      "ref": "QA-66",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "leger",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "Claude"
+      ],
       "titre": "Une fenêtre gardait l'icône générique toute la session",
-      "detail": "Quand l'icône n'était pas prête à l'ouverture, elle n'était jamais rechargée. BureauCache réessaie quelques secondes." },
-    { "id": "P-036", "discussion": 36, "ref": "QA-66", "statut": "corrige", "version": "3.10.2", "gravite": "leger", "zone": "Barre des tâches", "trouve_par": ["Claude"],
+      "detail": "Quand l'icône n'était pas prête à l'ouverture, elle n'était jamais rechargée. Lustr réessaie quelques secondes."
+    },
+    {
+      "id": "P-036",
+      "discussion": 36,
+      "ref": "QA-66",
+      "statut": "corrige",
+      "version": "3.10.2",
+      "gravite": "leger",
+      "zone": "Barre des tâches",
+      "trouve_par": [
+        "Claude"
+      ],
       "titre": "Une épingle d'application du Store prenait le titre de la fenêtre comme nom",
-      "detail": "Le nom vient de Windows (le titre d'un morceau de musique ne remplace plus le nom du lecteur)." },
-    { "id": "P-037", "discussion": 38, "ref": "T-142", "statut": "a-paraitre", "gravite": "leger", "zone": "Rangement", "trouve_par": ["Claude"],
+      "detail": "Le nom vient de Windows (le titre d'un morceau de musique ne remplace plus le nom du lecteur)."
+    },
+    {
+      "id": "P-037",
+      "discussion": 38,
+      "ref": "T-142",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Rangement",
+      "trouve_par": [
+        "Claude"
+      ],
       "titre": "Un dossier avec un point dans son nom pouvait être mal renommé au rangement",
-      "detail": "Quand le nom existait déjà à l'arrivée, « projet v1.2 » devenait « projet v1 (2).2 ». Il devient « projet v1.2 (2) ». Rien n'était perdu et l'annulation rendait le nom d'origine." },
-    { "id": "P-038", "discussion": 39, "ref": "T-141", "statut": "connu", "gravite": "leger", "zone": "Panneau", "trouve_par": ["Claude"],
-      "titre": "L'aperçu d'un élément disparu annonce une modification en 1601",
-      "detail": "Si un fichier est supprimé ou déplacé alors que le panneau le montre encore, son aperçu au survol affiche « Modifié le 01/01/1601 ». Rien n'est abîmé : la liste se remet à jour ensuite." },
-    { "id": "P-039", "discussion": 40, "ref": "T-141", "statut": "connu", "gravite": "leger", "zone": "Panneau", "trouve_par": ["Claude"],
-      "titre": "Un message important peut disparaître avec le panneau qui se ferme",
-      "detail": "Quand dix minuteurs tournent déjà, ou quand Windows refuse de placer une fenêtre en grille, le panneau se ferme avant de montrer le message qui l'explique : on le voit à peine, ou pas du tout si les animations sont coupées. La demande semble alors sans effet. Un panneau épinglé n'est pas concerné." },
-    { "id": "P-040", "discussion": 41, "ref": "T-141", "statut": "connu", "gravite": "leger", "zone": "Paramètres", "trouve_par": ["Claude"],
-      "titre": "La météo coupée ne se rallume plus avec son interrupteur",
-      "detail": "Une fois la météo désactivée, l'interrupteur « Météo » de Paramètres > Apparence > Panneau ne la réactive pas, même si une ville est déjà enregistrée : il demande de chercher un lieu. Le lieu enregistré n'est pas effacé.",
-      "contournement": "Chercher à nouveau la ville dans « Lieu de la météo », juste en dessous, puis la choisir : la météo revient." }
+      "detail": "Quand le nom existait déjà à l'arrivée, « projet v1.2 » devenait « projet v1 (2).2 ». Depuis la 5.0, il devient « projet v1.2 (2) ». Rien n'était perdu et l'annulation rendait le nom d'origine.",
+      "version": "5.0"
+    },
+    {
+      "id": "P-038",
+      "discussion": 39,
+      "ref": "T-141",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Panneau",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "L'aperçu d'un élément disparu annonçait une modification en 1601",
+      "detail": "Si un fichier était supprimé ou déplacé alors que le panneau le montrait encore, son aperçu au survol affichait « Modifié le 01/01/1601 ». Corrigé dans la 5.0.",
+      "version": "5.0"
+    },
+    {
+      "id": "P-039",
+      "discussion": 40,
+      "ref": "T-141",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Panneau",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "Un message important pouvait disparaître avec le panneau qui se ferme",
+      "detail": "Quand dix minuteurs tournaient déjà, ou quand Windows refusait de placer une fenêtre en grille, le panneau se fermait avant de montrer le message qui l'expliquait. Depuis la 5.0, un refus passe près de l'horloge quand le panneau se ferme.",
+      "version": "5.0"
+    },
+    {
+      "id": "P-040",
+      "discussion": 41,
+      "ref": "T-141",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Paramètres",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "La météo coupée ne se rallumait plus avec son interrupteur",
+      "detail": "Une fois la météo désactivée, l'interrupteur « Météo » de Paramètres > Apparence > Panneau ne la réactivait pas, même si une ville était déjà enregistrée. Depuis la 5.0, l'interrupteur réactive directement la météo avec le lieu enregistré.",
+      "version": "5.0"
+    },
+    {
+      "id": "P-041",
+      "ref": "T-149",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Paramètres rapides",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "La tuile et la liste Bluetooth restaient vides une trentaine de secondes",
+      "detail": "La tuile Bluetooth affichait « … » et la liste des appareils restait vide le temps que Windows cherche les appareils à proximité. Depuis la 5.0, les appareils déjà connus sont comptés et affichés aussitôt.",
+      "version": "5.0"
+    },
+    {
+      "id": "P-042",
+      "ref": "T-150",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Panneau",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "Juste après le démarrage, des listes du panneau étaient annoncées vides",
+      "detail": "Pendant les premières secondes, tant que les icônes des applications se chargeaient, les listes des applications, des jeux et des fichiers récents pouvaient afficher « Ton bureau est vide ». Depuis la 5.0, elles se chargent plus vite et affichent « Chargement… » en attendant.",
+      "version": "5.0"
+    },
+    {
+      "id": "P-043",
+      "ref": "T-203",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Widgets",
+      "trouve_par": [
+        "Utilisateur"
+      ],
+      "titre": "Un widget décoché dans le menu du bureau reste affiché",
+      "detail": "Quand on décochait un widget (la note, par exemple) depuis le clic droit sur le bureau, le réglage était bien enregistré mais le widget restait à l'écran jusqu'au prochain démarrage. Depuis la 5.0, il disparaît aussitôt.",
+      "version": "5.0"
+    },
+    {
+      "id": "P-044",
+      "ref": "T-203",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Capture d'écran",
+      "trouve_par": [
+        "Utilisateur"
+      ],
+      "titre": "La capture d'écran entière ouvre le panneau Lustr",
+      "detail": "En choisissant la zone de capture, la souris pouvait aller jusqu'au bord de l'écran : le panneau Lustr s'y ouvrait par-dessus. Depuis la 5.0, le bord est ignoré pendant la capture.",
+      "version": "5.0"
+    },
+    {
+      "id": "P-045",
+      "ref": "QA-127",
+      "statut": "corrige",
+      "gravite": "grave",
+      "zone": "Finder",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "Une copie longtemps bloquée pouvait remplacer un fichier du même nom",
+      "detail": "Si une copie ou un déplacement restait bloqué (disque ou réseau qui ne répond plus) puis repartait, il remplaçait sans prévenir un fichier arrivé entre-temps sous le même nom dans le dossier. Depuis la 5.1, le fichier copié prend un autre nom et l'autre reste intact.",
+      "version": "5.1"
+    },
+    {
+      "id": "P-046",
+      "ref": "QA-127",
+      "statut": "corrige",
+      "gravite": "moyen",
+      "zone": "Finder",
+      "trouve_par": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "titre": "Un dossier réseau qui ne répond pas figeait le Finder",
+      "detail": "Lustr attendait la réponse du disque avant de réagir de nouveau. Depuis la 5.1, la lecture se fait à part : la fenêtre affiche « Lecture du dossier… » et se remplit seule.",
+      "version": "5.1"
+    },
+    {
+      "id": "P-047",
+      "ref": "QA-127",
+      "statut": "corrige",
+      "gravite": "moyen",
+      "zone": "Finder",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "Une compression ratée pouvait effacer une archive du même nom",
+      "detail": "Dans un cas rare, si un autre programme créait une archive du même nom pendant la compression et que celle-ci échouait, l'archive de l'autre programme était effacée. Depuis la 5.1, Lustr prépare la sienne sous un nom à part.",
+      "version": "5.1"
+    },
+    {
+      "id": "P-048",
+      "ref": "QA-127",
+      "statut": "connu",
+      "gravite": "leger",
+      "zone": "Finder",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "Lustr peut rester ouvert sans fenêtre après une copie bloquée",
+      "detail": "Si tu quittes Lustr pendant une copie vers un disque qui ne répond plus, il reste dans le Gestionnaire des tâches jusqu'à ce que Windows finisse. C'est voulu : l'arrêter de force pourrait laisser un fichier incomplet.",
+      "contournement": "Rebrancher le disque ou rétablir le réseau : la copie se termine et Lustr se ferme seul."
+    },
+    {
+      "id": "P-049",
+      "ref": "T-216",
+      "statut": "corrige",
+      "gravite": "moyen",
+      "zone": "Paramètres",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "Réglages de raccourcis, mises à jour et démarrage parfois sans effet après la bascule Rust",
+      "detail": "Les raccourcis « Recherche directe » et « Garder au premier plan », la coupure des mises à jour automatiques et l'état réel de « Démarrage avec Windows » pouvaient être ignorés ou mal affichés. Corrigé dans la 5.1.",
+      "version": "5.1"
+    },
+    {
+      "id": "P-050",
+      "ref": "T-218",
+      "statut": "corrige",
+      "gravite": "moyen",
+      "zone": "Fiabilité",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "Fermetures inattendues dans les Paramètres, avec le widget du soleil ou au redémarrage d'Explorer",
+      "detail": "Un clic dans les Paramètres, un clic droit sur le widget du soleil ou un redémarrage de l'Explorateur Windows pouvaient fermer Lustr brusquement. Corrigé dans la 5.1.",
+      "version": "5.1"
+    },
+    {
+      "id": "P-051",
+      "ref": "T-212",
+      "statut": "corrige",
+      "gravite": "leger",
+      "zone": "Interface",
+      "trouve_par": [
+        "Claude"
+      ],
+      "titre": "Clics fantômes à la fermeture d'une fenêtre et doubles lancements au double-clic",
+      "detail": "Quand une fenêtre se fermait ou qu'une liste changeait sous la souris, la fin du clic pouvait toucher l'élément dessous, et un double-clic pouvait lancer deux fois la même action. Corrigé dans la 5.1.",
+      "version": "5.1"
+    }
   ],
   "idees": []
 }
